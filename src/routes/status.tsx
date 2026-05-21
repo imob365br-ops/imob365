@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CheckCircle2, XCircle, Activity } from "lucide-react";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 export const Route = createFileRoute("/status")({
   head: () => ({ meta: [{ title: "Status — imob365" }] }),
@@ -29,7 +30,9 @@ function StatusPage() {
   const ok = data?.status === "ok";
 
   return (
-    <div className="mx-auto max-w-2xl p-8">
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-2xl p-8">
       <div className="flex items-center gap-3">
         <Activity className="h-6 w-6 text-primary" />
         <h1 className="text-3xl font-bold tracking-tight">Status do sistema</h1>
