@@ -56,6 +56,7 @@ import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
 import { Route as AppConfiguracoesSegurancaRouteImport } from './routes/app.configuracoes.seguranca'
+import { Route as AppConfiguracoesScoringRouteImport } from './routes/app.configuracoes.scoring'
 import { Route as AppConfiguracoesPrivacidadeRouteImport } from './routes/app.configuracoes.privacidade'
 import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
@@ -318,6 +319,11 @@ const AppConfiguracoesSegurancaRoute =
     path: '/seguranca',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesScoringRoute = AppConfiguracoesScoringRouteImport.update({
+  id: '/scoring',
+  path: '/scoring',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesPrivacidadeRoute =
   AppConfiguracoesPrivacidadeRouteImport.update({
     id: '/privacidade',
@@ -491,6 +497,7 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -561,6 +568,7 @@ export interface FileRoutesByTo {
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -635,6 +643,7 @@ export interface FileRoutesById {
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -710,6 +719,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -780,6 +790,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -853,6 +864,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -1243,6 +1255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesSegurancaRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/scoring': {
+      id: '/app/configuracoes/scoring'
+      path: '/scoring'
+      fullPath: '/app/configuracoes/scoring'
+      preLoaderRoute: typeof AppConfiguracoesScoringRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/privacidade': {
       id: '/app/configuracoes/privacidade'
       path: '/privacidade'
@@ -1449,6 +1468,7 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
   AppConfiguracoesPrivacidadeRoute: typeof AppConfiguracoesPrivacidadeRoute
+  AppConfiguracoesScoringRoute: typeof AppConfiguracoesScoringRoute
   AppConfiguracoesSegurancaRoute: typeof AppConfiguracoesSegurancaRoute
   AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
@@ -1467,6 +1487,7 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
   AppConfiguracoesPrivacidadeRoute: AppConfiguracoesPrivacidadeRoute,
+  AppConfiguracoesScoringRoute: AppConfiguracoesScoringRoute,
   AppConfiguracoesSegurancaRoute: AppConfiguracoesSegurancaRoute,
   AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
