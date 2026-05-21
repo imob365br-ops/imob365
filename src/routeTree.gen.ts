@@ -47,6 +47,7 @@ import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.config
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
+import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 
@@ -242,6 +243,11 @@ const AppConfiguracoesBrandingRoute =
     path: '/branding',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const SiteSlugPPageSlugRoute = SiteSlugPPageSlugRouteImport.update({
+  id: '/p/$pageSlug',
+  path: '/p/$pageSlug',
+  getParentRoute: () => SiteSlugRoute,
+} as any)
 const AppContratosIdImprimirRoute = AppContratosIdImprimirRouteImport.update({
   id: '/imprimir',
   path: '/imprimir',
@@ -269,7 +275,7 @@ export interface FileRoutesByFullPath {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
-  '/site/$slug': typeof SiteSlugRoute
+  '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -294,6 +300,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesByTo {
@@ -308,7 +315,7 @@ export interface FileRoutesByTo {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
-  '/site/$slug': typeof SiteSlugRoute
+  '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -333,6 +340,7 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesById {
@@ -351,7 +359,7 @@ export interface FileRoutesById {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
-  '/site/$slug': typeof SiteSlugRoute
+  '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -376,6 +384,7 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRouteTypes {
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -459,6 +469,7 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/contratos/$id/imprimir'
+    | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   id:
     | '__root__'
@@ -501,6 +512,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesById: FileRoutesById
 }
@@ -513,7 +525,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
-  SiteSlugRoute: typeof SiteSlugRoute
+  SiteSlugRoute: typeof SiteSlugRouteWithChildren
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 
@@ -785,6 +797,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesBrandingRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/site/$slug/p/$pageSlug': {
+      id: '/site/$slug/p/$pageSlug'
+      path: '/p/$pageSlug'
+      fullPath: '/site/$slug/p/$pageSlug'
+      preLoaderRoute: typeof SiteSlugPPageSlugRouteImport
+      parentRoute: typeof SiteSlugRoute
+    }
     '/app/contratos/$id/imprimir': {
       id: '/app/contratos/$id/imprimir'
       path: '/imprimir'
@@ -897,6 +916,18 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface SiteSlugRouteChildren {
+  SiteSlugPPageSlugRoute: typeof SiteSlugPPageSlugRoute
+}
+
+const SiteSlugRouteChildren: SiteSlugRouteChildren = {
+  SiteSlugPPageSlugRoute: SiteSlugPPageSlugRoute,
+}
+
+const SiteSlugRouteWithChildren = SiteSlugRoute._addFileChildren(
+  SiteSlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -906,7 +937,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
-  SiteSlugRoute: SiteSlugRoute,
+  SiteSlugRoute: SiteSlugRouteWithChildren,
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
     ApiPublicFeedsTenantSlugVrsyncDotxmlRoute,
 }
