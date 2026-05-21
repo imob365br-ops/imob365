@@ -27,15 +27,17 @@ function Landing() {
       </header>
 
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklab,_var(--primary)_18%,_transparent),_transparent_60%)]" />
-        <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-          <span className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+        <div className="absolute inset-1 bg-[url('/hero-bg.jpg')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-background/70 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklab,_var(--primary)_20%,_transparent),_transparent_60%)]" />
+        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+          <span className="inline-flex items-center rounded-full border border-border/60 bg-card/80 px-3 py-1 text-xs font-medium text-muted-foreground backdrop-blur-sm">
             Plataforma all-in-one para imobiliárias brasileiras
           </span>
-          <h1 className="mt-6 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight md:text-6xl">
+          <h1 className="mt-6 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight text-foreground md:text-6xl drop-shadow-sm">
             Todo o seu negócio imobiliário em <span className="text-primary">um só lugar</span>.
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+          <p className="mt-6 max-w-2xl text-lg text-foreground/80 drop-shadow-sm">
             Catálogo público, CRM, gestão de corretores, jurídico, financeiro e integração nativa com OLX, VivaReal e ZAP — totalmente modular, white-label e pronto para hospedar na sua infraestrutura.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -45,7 +47,7 @@ function Landing() {
               </Button>
             </Link>
             <Link to="/buscar">
-              <Button size="lg" variant="outline">Explorar marketplace</Button>
+              <Button size="lg" variant="outline" className="bg-background/60 backdrop-blur-sm">Explorar marketplace</Button>
             </Link>
           </div>
         </div>
