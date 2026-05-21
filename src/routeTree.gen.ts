@@ -58,7 +58,7 @@ import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
-import { Route as ApiPublicSitemapTenantSlugDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug[.]xml'
+import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
@@ -313,10 +313,10 @@ const ApiPublicWebhooksDeliverRoute =
     path: '/api/public/webhooks/deliver',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ApiPublicSitemapTenantSlugDotxmlRoute =
-  ApiPublicSitemapTenantSlugDotxmlRouteImport.update({
-    id: '/api/public/sitemap/$tenantSlug.xml',
-    path: '/api/public/sitemap/$tenantSlug.xml',
+const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
+  ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
+    id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
+    path: '/api/public/sitemap/$tenantSlug/sitemap.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
@@ -376,7 +376,6 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
-  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -385,6 +384,7 @@ export interface FileRoutesByFullPath {
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
+  '/api/public/sitemap/$tenantSlug/sitemap.xml': typeof ApiPublicSitemapTenantSlugSitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -427,7 +427,6 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
-  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -436,6 +435,7 @@ export interface FileRoutesByTo {
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
+  '/api/public/sitemap/$tenantSlug/sitemap.xml': typeof ApiPublicSitemapTenantSlugSitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -482,7 +482,6 @@ export interface FileRoutesById {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
-  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -491,6 +490,7 @@ export interface FileRoutesById {
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
+  '/api/public/sitemap/$tenantSlug/sitemap.xml': typeof ApiPublicSitemapTenantSlugSitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -538,7 +538,6 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
-    | '/api/public/sitemap/$tenantSlug.xml'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -547,6 +546,7 @@ export interface FileRouteTypes {
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
+    | '/api/public/sitemap/$tenantSlug/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -589,7 +589,6 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
-    | '/api/public/sitemap/$tenantSlug.xml'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -598,6 +597,7 @@ export interface FileRouteTypes {
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
+    | '/api/public/sitemap/$tenantSlug/sitemap.xml'
   id:
     | '__root__'
     | '/'
@@ -643,7 +643,6 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
-    | '/api/public/sitemap/$tenantSlug.xml'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -652,6 +651,7 @@ export interface FileRouteTypes {
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
+    | '/api/public/sitemap/$tenantSlug/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -665,13 +665,13 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
-  ApiPublicSitemapTenantSlugDotxmlRoute: typeof ApiPublicSitemapTenantSlugDotxmlRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   ApiPublicFeedsTenantSlugOlxDotxmlRoute: typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
+  ApiPublicSitemapTenantSlugSitemapDotxmlRoute: typeof ApiPublicSitemapTenantSlugSitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1019,11 +1019,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksDeliverRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/sitemap/$tenantSlug.xml': {
-      id: '/api/public/sitemap/$tenantSlug.xml'
-      path: '/api/public/sitemap/$tenantSlug.xml'
-      fullPath: '/api/public/sitemap/$tenantSlug.xml'
-      preLoaderRoute: typeof ApiPublicSitemapTenantSlugDotxmlRouteImport
+    '/api/public/sitemap/$tenantSlug/sitemap.xml': {
+      id: '/api/public/sitemap/$tenantSlug/sitemap.xml'
+      path: '/api/public/sitemap/$tenantSlug/sitemap.xml'
+      fullPath: '/api/public/sitemap/$tenantSlug/sitemap.xml'
+      preLoaderRoute: typeof ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/feeds/$tenantSlug/vrsync.xml': {
@@ -1169,7 +1169,6 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
-  ApiPublicSitemapTenantSlugDotxmlRoute: ApiPublicSitemapTenantSlugDotxmlRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
@@ -1178,7 +1177,19 @@ const rootRouteChildren: RootRouteChildren = {
     ApiPublicFeedsTenantSlugOlxDotxmlRoute,
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
     ApiPublicFeedsTenantSlugVrsyncDotxmlRoute,
+  ApiPublicSitemapTenantSlugSitemapDotxmlRoute:
+    ApiPublicSitemapTenantSlugSitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
