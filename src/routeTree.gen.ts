@@ -105,6 +105,7 @@ import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contrat
 import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
 import { Route as ApiPublicV1LeadsRouteImport } from './routes/api.public.v1.leads'
 import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
+import { Route as ApiPublicCronVisitasNotificacoesRouteImport } from './routes/api.public.cron.visitas-notificacoes'
 import { Route as ApiPublicCronSnapshotRouteImport } from './routes/api/public/cron.snapshot'
 import { Route as ApiPublicCronBuscasAlertasRouteImport } from './routes/api.public.cron.buscas-alertas'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
@@ -605,6 +606,12 @@ const ApiPublicV1ImoveisRoute = ApiPublicV1ImoveisRouteImport.update({
   path: '/api/public/v1/imoveis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronVisitasNotificacoesRoute =
+  ApiPublicCronVisitasNotificacoesRouteImport.update({
+    id: '/api/public/cron/visitas-notificacoes',
+    path: '/api/public/cron/visitas-notificacoes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicCronSnapshotRoute = ApiPublicCronSnapshotRouteImport.update({
   id: '/api/public/cron/snapshot',
   path: '/api/public/cron/snapshot',
@@ -726,6 +733,7 @@ export interface FileRoutesByFullPath {
   '/app/locacao/': typeof AppLocacaoIndexRoute
   '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
+  '/api/public/cron/visitas-notificacoes': typeof ApiPublicCronVisitasNotificacoesRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -826,6 +834,7 @@ export interface FileRoutesByTo {
   '/app/locacao': typeof AppLocacaoIndexRoute
   '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
+  '/api/public/cron/visitas-notificacoes': typeof ApiPublicCronVisitasNotificacoesRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -930,6 +939,7 @@ export interface FileRoutesById {
   '/app/locacao/': typeof AppLocacaoIndexRoute
   '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
+  '/api/public/cron/visitas-notificacoes': typeof ApiPublicCronVisitasNotificacoesRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -1035,6 +1045,7 @@ export interface FileRouteTypes {
     | '/app/locacao/'
     | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
+    | '/api/public/cron/visitas-notificacoes'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1135,6 +1146,7 @@ export interface FileRouteTypes {
     | '/app/locacao'
     | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
+    | '/api/public/cron/visitas-notificacoes'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1238,6 +1250,7 @@ export interface FileRouteTypes {
     | '/app/locacao/'
     | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
+    | '/api/public/cron/visitas-notificacoes'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1280,6 +1293,7 @@ export interface RootRouteChildren {
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicCronBuscasAlertasRoute: typeof ApiPublicCronBuscasAlertasRoute
   ApiPublicCronSnapshotRoute: typeof ApiPublicCronSnapshotRoute
+  ApiPublicCronVisitasNotificacoesRoute: typeof ApiPublicCronVisitasNotificacoesRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
@@ -1965,6 +1979,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1ImoveisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/visitas-notificacoes': {
+      id: '/api/public/cron/visitas-notificacoes'
+      path: '/api/public/cron/visitas-notificacoes'
+      fullPath: '/api/public/cron/visitas-notificacoes'
+      preLoaderRoute: typeof ApiPublicCronVisitasNotificacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/cron/snapshot': {
       id: '/api/public/cron/snapshot'
       path: '/api/public/cron/snapshot'
@@ -2224,6 +2245,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicCronBuscasAlertasRoute: ApiPublicCronBuscasAlertasRoute,
   ApiPublicCronSnapshotRoute: ApiPublicCronSnapshotRoute,
+  ApiPublicCronVisitasNotificacoesRoute: ApiPublicCronVisitasNotificacoesRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
