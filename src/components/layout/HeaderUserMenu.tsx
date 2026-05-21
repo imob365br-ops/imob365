@@ -50,32 +50,37 @@ export function HeaderUserMenu() {
   }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button className="flex items-center gap-2 rounded-full border border-border bg-card px-2 py-1 transition hover:bg-muted">
-          <Avatar className="h-7 w-7">
-            {avatar && <AvatarImage src={avatar} alt={nome} />}
-            <AvatarFallback className="text-xs">{initials(profile?.nome, user.email)}</AvatarFallback>
-          </Avatar>
-          <span className="hidden max-w-[140px] truncate text-sm font-medium md:inline">{nome}</span>
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="flex flex-col">
-          <span className="truncate text-sm font-medium">{nome}</span>
-          <span className="truncate text-xs font-normal text-muted-foreground">{user.email}</span>
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem asChild>
-          <Link to="/app" className="flex items-center gap-2">
-            <LayoutDashboard className="h-4 w-4" /> Painel
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleSignOut} className="flex items-center gap-2 text-destructive focus:text-destructive">
-          <LogOut className="h-4 w-4" /> Sair
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <div className="flex items-center gap-2">
+      <Link to="/app">
+        <Button size="sm">Anunciar imóvel</Button>
+      </Link>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button className="flex items-center gap-2 rounded-full border border-border bg-card px-2 py-1 transition hover:bg-muted">
+            <Avatar className="h-7 w-7">
+              {avatar && <AvatarImage src={avatar} alt={nome} />}
+              <AvatarFallback className="text-xs">{initials(profile?.nome, user.email)}</AvatarFallback>
+            </Avatar>
+            <span className="hidden max-w-[140px] truncate text-sm font-medium md:inline">{nome}</span>
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel className="flex flex-col">
+            <span className="truncate text-sm font-medium">{nome}</span>
+            <span className="truncate text-xs font-normal text-muted-foreground">{user.email}</span>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/app" className="flex items-center gap-2">
+              <LayoutDashboard className="h-4 w-4" /> Painel
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={handleSignOut} className="flex items-center gap-2 text-destructive focus:text-destructive">
+            <LogOut className="h-4 w-4" /> Sair
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
   );
 }
