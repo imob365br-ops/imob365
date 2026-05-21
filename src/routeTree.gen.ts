@@ -55,6 +55,8 @@ import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.nov
 import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.modelos'
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
+import { Route as AppConfiguracoesSegurancaRouteImport } from './routes/app.configuracoes.seguranca'
+import { Route as AppConfiguracoesPrivacidadeRouteImport } from './routes/app.configuracoes.privacidade'
 import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
@@ -309,6 +311,18 @@ const AppConfiguracoesWebhooksRoute =
     path: '/webhooks',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesSegurancaRoute =
+  AppConfiguracoesSegurancaRouteImport.update({
+    id: '/seguranca',
+    path: '/seguranca',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
+const AppConfiguracoesPrivacidadeRoute =
+  AppConfiguracoesPrivacidadeRouteImport.update({
+    id: '/privacidade',
+    path: '/privacidade',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesNotificacoesRoute =
   AppConfiguracoesNotificacoesRouteImport.update({
     id: '/notificacoes',
@@ -469,6 +483,8 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -536,6 +552,8 @@ export interface FileRoutesByTo {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -607,6 +625,8 @@ export interface FileRoutesById {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -679,6 +699,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -746,6 +768,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -816,6 +840,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -1198,6 +1224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesWebhooksRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/seguranca': {
+      id: '/app/configuracoes/seguranca'
+      path: '/seguranca'
+      fullPath: '/app/configuracoes/seguranca'
+      preLoaderRoute: typeof AppConfiguracoesSegurancaRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/privacidade': {
+      id: '/app/configuracoes/privacidade'
+      path: '/privacidade'
+      fullPath: '/app/configuracoes/privacidade'
+      preLoaderRoute: typeof AppConfiguracoesPrivacidadeRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/notificacoes': {
       id: '/app/configuracoes/notificacoes'
       path: '/notificacoes'
@@ -1388,6 +1428,8 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
+  AppConfiguracoesPrivacidadeRoute: typeof AppConfiguracoesPrivacidadeRoute
+  AppConfiguracoesSegurancaRoute: typeof AppConfiguracoesSegurancaRoute
   AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
 }
@@ -1403,6 +1445,8 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
+  AppConfiguracoesPrivacidadeRoute: AppConfiguracoesPrivacidadeRoute,
+  AppConfiguracoesSegurancaRoute: AppConfiguracoesSegurancaRoute,
   AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
 }
