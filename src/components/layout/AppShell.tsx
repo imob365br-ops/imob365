@@ -274,6 +274,7 @@ function AdminLayout({
   email: string;
   onSignOut: () => void;
 }) {
+  // placeholder anchor
   return (
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground md:flex">
