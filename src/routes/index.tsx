@@ -452,6 +452,7 @@ function SiteFooter() {
               { label: "Recursos da plataforma", to: "/#recursos" },
               { label: "Anunciar imóvel", to: "/signup" },
               { label: "Acessar plataforma", to: "/login" },
+              { label: "Calculadoras (ITBI, financiamento)", to: "/calculadoras" },
             ]}
           />
           <div>
