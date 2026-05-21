@@ -869,6 +869,57 @@ export type Database = {
           },
         ]
       }
+      lead_mensagens: {
+        Row: {
+          autor_nome: string | null
+          autor_tipo: string
+          autor_user_id: string | null
+          conteudo: string
+          created_at: string
+          id: string
+          lead_id: string
+          lida_em: string | null
+          tenant_id: string
+        }
+        Insert: {
+          autor_nome?: string | null
+          autor_tipo?: string
+          autor_user_id?: string | null
+          conteudo: string
+          created_at?: string
+          id?: string
+          lead_id: string
+          lida_em?: string | null
+          tenant_id: string
+        }
+        Update: {
+          autor_nome?: string | null
+          autor_tipo?: string
+          autor_user_id?: string | null
+          conteudo?: string
+          created_at?: string
+          id?: string
+          lead_id?: string
+          lida_em?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_mensagens_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_mensagens_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           corretor_id: string | null
