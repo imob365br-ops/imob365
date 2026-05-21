@@ -38,6 +38,7 @@ import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as ContaVisitasRouteImport } from './routes/conta.visitas'
 import { Route as ContaPerfilRouteImport } from './routes/conta.perfil'
+import { Route as ContaFavoritosRouteImport } from './routes/conta.favoritos'
 import { Route as ContaChatRouteImport } from './routes/conta.chat'
 import { Route as AvaliacaoTenantSlugRouteImport } from './routes/avaliacao.$tenantSlug'
 import { Route as AppVisitasRouteImport } from './routes/app.visitas'
@@ -259,6 +260,11 @@ const ContaVisitasRoute = ContaVisitasRouteImport.update({
 const ContaPerfilRoute = ContaPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => ContaRoute,
+} as any)
+const ContaFavoritosRoute = ContaFavoritosRouteImport.update({
+  id: '/favoritos',
+  path: '/favoritos',
   getParentRoute: () => ContaRoute,
 } as any)
 const ContaChatRoute = ContaChatRouteImport.update({
@@ -703,6 +709,7 @@ export interface FileRoutesByFullPath {
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/conta/chat': typeof ContaChatRouteWithChildren
+  '/conta/favoritos': typeof ContaFavoritosRoute
   '/conta/perfil': typeof ContaPerfilRoute
   '/conta/visitas': typeof ContaVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
@@ -807,6 +814,7 @@ export interface FileRoutesByTo {
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/conta/chat': typeof ContaChatRouteWithChildren
+  '/conta/favoritos': typeof ContaFavoritosRoute
   '/conta/perfil': typeof ContaPerfilRoute
   '/conta/visitas': typeof ContaVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
@@ -916,6 +924,7 @@ export interface FileRoutesById {
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/conta/chat': typeof ContaChatRouteWithChildren
+  '/conta/favoritos': typeof ContaFavoritosRoute
   '/conta/perfil': typeof ContaPerfilRoute
   '/conta/visitas': typeof ContaVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
@@ -1026,6 +1035,7 @@ export interface FileRouteTypes {
     | '/app/visitas'
     | '/avaliacao/$tenantSlug'
     | '/conta/chat'
+    | '/conta/favoritos'
     | '/conta/perfil'
     | '/conta/visitas'
     | '/corretor/$slug'
@@ -1130,6 +1140,7 @@ export interface FileRouteTypes {
     | '/app/visitas'
     | '/avaliacao/$tenantSlug'
     | '/conta/chat'
+    | '/conta/favoritos'
     | '/conta/perfil'
     | '/conta/visitas'
     | '/corretor/$slug'
@@ -1238,6 +1249,7 @@ export interface FileRouteTypes {
     | '/app/visitas'
     | '/avaliacao/$tenantSlug'
     | '/conta/chat'
+    | '/conta/favoritos'
     | '/conta/perfil'
     | '/conta/visitas'
     | '/corretor/$slug'
@@ -1554,6 +1566,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/conta/perfil'
       preLoaderRoute: typeof ContaPerfilRouteImport
+      parentRoute: typeof ContaRoute
+    }
+    '/conta/favoritos': {
+      id: '/conta/favoritos'
+      path: '/favoritos'
+      fullPath: '/conta/favoritos'
+      preLoaderRoute: typeof ContaFavoritosRouteImport
       parentRoute: typeof ContaRoute
     }
     '/conta/chat': {
@@ -2280,6 +2299,7 @@ const ContaChatRouteWithChildren = ContaChatRoute._addFileChildren(
 
 interface ContaRouteChildren {
   ContaChatRoute: typeof ContaChatRouteWithChildren
+  ContaFavoritosRoute: typeof ContaFavoritosRoute
   ContaPerfilRoute: typeof ContaPerfilRoute
   ContaVisitasRoute: typeof ContaVisitasRoute
   ContaIndexRoute: typeof ContaIndexRoute
@@ -2287,6 +2307,7 @@ interface ContaRouteChildren {
 
 const ContaRouteChildren: ContaRouteChildren = {
   ContaChatRoute: ContaChatRouteWithChildren,
+  ContaFavoritosRoute: ContaFavoritosRoute,
   ContaPerfilRoute: ContaPerfilRoute,
   ContaVisitasRoute: ContaVisitasRoute,
   ContaIndexRoute: ContaIndexRoute,
