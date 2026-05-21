@@ -24,6 +24,7 @@ import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
+import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -100,6 +101,11 @@ const AppImoveisIdRoute = AppImoveisIdRouteImport.update({
   path: '/imoveis/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCorretoresNovoRoute = AppCorretoresNovoRouteImport.update({
+  id: '/corretores/novo',
+  path: '/corretores/novo',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
@@ -128,6 +135,7 @@ export interface FileRoutesByTo {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
@@ -146,6 +154,7 @@ export interface FileRoutesById {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
@@ -165,6 +174,7 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/corretores/'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin'
     | '/app'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/corretores'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/corretores/'
@@ -320,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/corretores/novo': {
+      id: '/app/corretores/novo'
+      path: '/corretores/novo'
+      fullPath: '/app/corretores/novo'
+      preLoaderRoute: typeof AppCorretoresNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -339,6 +358,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
@@ -347,6 +367,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppCorretoresNovoRoute: AppCorretoresNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
@@ -367,3 +388,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
