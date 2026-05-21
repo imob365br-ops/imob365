@@ -102,6 +102,42 @@ export type Database = {
           },
         ]
       }
+      contrato_templates: {
+        Row: {
+          ativo: boolean
+          conteudo: string
+          created_at: string
+          created_by: string | null
+          id: string
+          nome: string
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          conteudo?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          nome: string
+          tenant_id: string
+          tipo?: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          conteudo?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          nome?: string
+          tenant_id?: string
+          tipo?: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
       contratos: {
         Row: {
           arquivo_path: string | null
