@@ -58,6 +58,113 @@ export type Database = {
           },
         ]
       }
+      contrato_partes: {
+        Row: {
+          contrato_id: string
+          created_at: string
+          documento: string | null
+          email: string | null
+          id: string
+          nome: string
+          papel: Database["public"]["Enums"]["parte_papel"]
+          telefone: string | null
+          tenant_id: string
+        }
+        Insert: {
+          contrato_id: string
+          created_at?: string
+          documento?: string | null
+          email?: string | null
+          id?: string
+          nome: string
+          papel: Database["public"]["Enums"]["parte_papel"]
+          telefone?: string | null
+          tenant_id: string
+        }
+        Update: {
+          contrato_id?: string
+          created_at?: string
+          documento?: string | null
+          email?: string | null
+          id?: string
+          nome?: string
+          papel?: Database["public"]["Enums"]["parte_papel"]
+          telefone?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contrato_partes_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contratos: {
+        Row: {
+          arquivo_path: string | null
+          comissao_percentual: number | null
+          comissao_valor: number | null
+          corretor_id: string | null
+          created_at: string
+          created_by: string | null
+          data_fim: string | null
+          data_inicio: string | null
+          id: string
+          imovel_id: string | null
+          lead_id: string | null
+          numero: string | null
+          observacoes: string | null
+          status: Database["public"]["Enums"]["contrato_status"]
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at: string
+          valor: number
+        }
+        Insert: {
+          arquivo_path?: string | null
+          comissao_percentual?: number | null
+          comissao_valor?: number | null
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_fim?: string | null
+          data_inicio?: string | null
+          id?: string
+          imovel_id?: string | null
+          lead_id?: string | null
+          numero?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["contrato_status"]
+          tenant_id: string
+          tipo?: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at?: string
+          valor?: number
+        }
+        Update: {
+          arquivo_path?: string | null
+          comissao_percentual?: number | null
+          comissao_valor?: number | null
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_fim?: string | null
+          data_inicio?: string | null
+          id?: string
+          imovel_id?: string | null
+          lead_id?: string | null
+          numero?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["contrato_status"]
+          tenant_id?: string
+          tipo?: Database["public"]["Enums"]["contrato_tipo"]
+          updated_at?: string
+          valor?: number
+        }
+        Relationships: []
+      }
       corretores: {
         Row: {
           ativo: boolean
@@ -368,6 +475,71 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lancamentos_financeiros: {
+        Row: {
+          categoria: string | null
+          contrato_id: string | null
+          corretor_id: string | null
+          created_at: string
+          created_by: string | null
+          data_pagamento: string | null
+          data_vencimento: string
+          descricao: string
+          id: string
+          imovel_id: string | null
+          observacoes: string | null
+          status: Database["public"]["Enums"]["financeiro_status"]
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["financeiro_tipo"]
+          updated_at: string
+          valor: number
+        }
+        Insert: {
+          categoria?: string | null
+          contrato_id?: string | null
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_pagamento?: string | null
+          data_vencimento?: string
+          descricao: string
+          id?: string
+          imovel_id?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["financeiro_status"]
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["financeiro_tipo"]
+          updated_at?: string
+          valor?: number
+        }
+        Update: {
+          categoria?: string | null
+          contrato_id?: string | null
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_pagamento?: string | null
+          data_vencimento?: string
+          descricao?: string
+          id?: string
+          imovel_id?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["financeiro_status"]
+          tenant_id?: string
+          tipo?: Database["public"]["Enums"]["financeiro_tipo"]
+          updated_at?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lancamentos_financeiros_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
             referencedColumns: ["id"]
           },
         ]
@@ -823,6 +995,10 @@ export type Database = {
         | "juridico"
         | "financeiro"
         | "atendente"
+      contrato_status: "rascunho" | "ativo" | "encerrado" | "cancelado"
+      contrato_tipo: "venda" | "locacao" | "permuta" | "outro"
+      financeiro_status: "pendente" | "pago" | "atrasado" | "cancelado"
+      financeiro_tipo: "receita" | "despesa"
       imovel_finalidade: "venda" | "aluguel" | "temporada"
       imovel_status:
         | "rascunho"
@@ -870,6 +1046,14 @@ export type Database = {
         | "proposta"
         | "ganho"
         | "perdido"
+      parte_papel:
+        | "comprador"
+        | "vendedor"
+        | "locador"
+        | "locatario"
+        | "fiador"
+        | "procurador"
+        | "outro"
       tenant_status: "trial" | "active" | "suspended" | "cancelled"
     }
     CompositeTypes: {
@@ -1006,6 +1190,10 @@ export const Constants = {
         "financeiro",
         "atendente",
       ],
+      contrato_status: ["rascunho", "ativo", "encerrado", "cancelado"],
+      contrato_tipo: ["venda", "locacao", "permuta", "outro"],
+      financeiro_status: ["pendente", "pago", "atrasado", "cancelado"],
+      financeiro_tipo: ["receita", "despesa"],
       imovel_finalidade: ["venda", "aluguel", "temporada"],
       imovel_status: [
         "rascunho",
@@ -1057,6 +1245,15 @@ export const Constants = {
         "proposta",
         "ganho",
         "perdido",
+      ],
+      parte_papel: [
+        "comprador",
+        "vendedor",
+        "locador",
+        "locatario",
+        "fiador",
+        "procurador",
+        "outro",
       ],
       tenant_status: ["trial", "active", "suspended", "cancelled"],
     },
