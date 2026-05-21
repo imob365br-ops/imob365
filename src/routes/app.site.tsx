@@ -32,6 +32,12 @@ type Settings = {
   linkedin_url: string | null;
   cor_destaque: string | null;
   meta_description: string | null;
+  ga4_id: string | null;
+  gtm_id: string | null;
+  fb_pixel_id: string | null;
+  google_ads_id: string | null;
+  hotjar_id: string | null;
+  head_custom_html: string | null;
 };
 
 type Page = {
@@ -50,6 +56,7 @@ const EMPTY: Settings = {
   sobre_html: "", contato_telefone: "", contato_whatsapp: "", contato_email: "",
   endereco: "", instagram_url: "", facebook_url: "", youtube_url: "", linkedin_url: "",
   cor_destaque: "", meta_description: "",
+  ga4_id: "", gtm_id: "", fb_pixel_id: "", google_ads_id: "", hotjar_id: "", head_custom_html: "",
 };
 
 function SitePage() {
