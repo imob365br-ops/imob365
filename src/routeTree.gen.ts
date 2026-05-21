@@ -39,11 +39,13 @@ import { Route as AppFinanceiroIdRouteImport } from './routes/app.financeiro.$id
 import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
 import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id'
 import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.novo'
+import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.modelos'
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
+import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 
 const SignupRoute = SignupRouteImport.update({
@@ -196,6 +198,11 @@ const AppContratosNovoRoute = AppContratosNovoRouteImport.update({
   path: '/contratos/novo',
   getParentRoute: () => AppRoute,
 } as any)
+const AppContratosModelosRoute = AppContratosModelosRouteImport.update({
+  id: '/contratos/modelos',
+  path: '/contratos/modelos',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppContratosIdRoute = AppContratosIdRouteImport.update({
   id: '/contratos/$id',
   path: '/contratos/$id',
@@ -223,6 +230,11 @@ const AppConfiguracoesBrandingRoute =
     path: '/branding',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppContratosIdImprimirRoute = AppContratosIdImprimirRouteImport.update({
+  id: '/imprimir',
+  path: '/imprimir',
+  getParentRoute: () => AppContratosIdRoute,
+} as any)
 const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
   ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport.update({
     id: '/api/public/feeds/$tenantSlug/vrsync.xml',
@@ -250,7 +262,8 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
-  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
+  '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
@@ -266,6 +279,7 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesByTo {
@@ -285,7 +299,8 @@ export interface FileRoutesByTo {
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
-  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
+  '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
@@ -301,6 +316,7 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesById {
@@ -324,7 +340,8 @@ export interface FileRoutesById {
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
-  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
+  '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
@@ -340,6 +357,7 @@ export interface FileRoutesById {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRouteTypes {
@@ -365,6 +383,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
     | '/app/contratos/$id'
+    | '/app/contratos/modelos'
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
@@ -380,6 +399,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/app/contratos/$id/imprimir'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -400,6 +420,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
     | '/app/contratos/$id'
+    | '/app/contratos/modelos'
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
@@ -415,6 +436,7 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
+    | '/app/contratos/$id/imprimir'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   id:
     | '__root__'
@@ -438,6 +460,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
     | '/app/contratos/$id'
+    | '/app/contratos/modelos'
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
@@ -453,6 +476,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/app/contratos/$id/imprimir'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesById: FileRoutesById
 }
@@ -680,6 +704,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppContratosNovoRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/contratos/modelos': {
+      id: '/app/contratos/modelos'
+      path: '/contratos/modelos'
+      fullPath: '/app/contratos/modelos'
+      preLoaderRoute: typeof AppContratosModelosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/contratos/$id': {
       id: '/app/contratos/$id'
       path: '/contratos/$id'
@@ -714,6 +745,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/configuracoes/branding'
       preLoaderRoute: typeof AppConfiguracoesBrandingRouteImport
       parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/contratos/$id/imprimir': {
+      id: '/app/contratos/$id/imprimir'
+      path: '/imprimir'
+      fullPath: '/app/contratos/$id/imprimir'
+      preLoaderRoute: typeof AppContratosIdImprimirRouteImport
+      parentRoute: typeof AppContratosIdRoute
     }
     '/api/public/feeds/$tenantSlug/vrsync.xml': {
       id: '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -758,12 +796,25 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
 const AppConfiguracoesRouteWithChildren =
   AppConfiguracoesRoute._addFileChildren(AppConfiguracoesRouteChildren)
 
+interface AppContratosIdRouteChildren {
+  AppContratosIdImprimirRoute: typeof AppContratosIdImprimirRoute
+}
+
+const AppContratosIdRouteChildren: AppContratosIdRouteChildren = {
+  AppContratosIdImprimirRoute: AppContratosIdImprimirRoute,
+}
+
+const AppContratosIdRouteWithChildren = AppContratosIdRoute._addFileChildren(
+  AppContratosIdRouteChildren,
+)
+
 interface AppRouteChildren {
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppIndexRoute: typeof AppIndexRoute
-  AppContratosIdRoute: typeof AppContratosIdRoute
+  AppContratosIdRoute: typeof AppContratosIdRouteWithChildren
+  AppContratosModelosRoute: typeof AppContratosModelosRoute
   AppContratosNovoRoute: typeof AppContratosNovoRoute
   AppCorretoresIdRoute: typeof AppCorretoresIdRoute
   AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
@@ -785,7 +836,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppIndexRoute: AppIndexRoute,
-  AppContratosIdRoute: AppContratosIdRoute,
+  AppContratosIdRoute: AppContratosIdRouteWithChildren,
+  AppContratosModelosRoute: AppContratosModelosRoute,
   AppContratosNovoRoute: AppContratosNovoRoute,
   AppCorretoresIdRoute: AppCorretoresIdRoute,
   AppCorretoresNovoRoute: AppCorretoresNovoRoute,
