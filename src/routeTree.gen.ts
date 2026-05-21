@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -100,6 +101,11 @@ import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './r
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
@@ -579,6 +585,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -669,6 +676,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -761,6 +769,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -855,6 +864,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -945,6 +955,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -1036,6 +1047,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -1129,6 +1141,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
+  TermosRoute: typeof TermosRoute
   AvaliacaoTenantSlugRoute: typeof AvaliacaoTenantSlugRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
@@ -1152,6 +1165,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/status': {
       id: '/status'
       path: '/status'
@@ -1963,6 +1983,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
+  TermosRoute: TermosRoute,
   AvaliacaoTenantSlugRoute: AvaliacaoTenantSlugRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
