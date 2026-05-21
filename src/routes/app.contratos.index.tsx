@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Plus, FileText, Pencil, Trash2 } from "lucide-react";
+import { Plus, FileText, Pencil, Trash2, LayoutTemplate } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -60,9 +60,14 @@ function ContratosList() {
           <h1 className="text-3xl font-bold tracking-tight">Contratos</h1>
           <p className="mt-1 text-sm text-muted-foreground">Gestão de contratos de venda e locação.</p>
         </div>
-        <Link to="/app/contratos/novo">
-          <Button><Plus className="mr-2 h-4 w-4" /> Novo contrato</Button>
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/app/contratos/modelos">
+            <Button variant="outline"><LayoutTemplate className="mr-2 h-4 w-4" /> Modelos</Button>
+          </Link>
+          <Link to="/app/contratos/novo">
+            <Button><Plus className="mr-2 h-4 w-4" /> Novo contrato</Button>
+          </Link>
+        </div>
       </header>
 
       <div className="mb-4">
