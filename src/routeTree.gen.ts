@@ -14,6 +14,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -114,6 +115,11 @@ const PlanosRoute = PlanosRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalculadorasRoute = CalculadorasRouteImport.update({
+  id: '/calculadoras',
+  path: '/calculadoras',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuscarRoute = BuscarRouteImport.update({
@@ -516,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -597,6 +604,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -680,6 +688,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -765,6 +774,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -846,6 +856,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -928,6 +939,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -1012,6 +1024,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
+  CalculadorasRoute: typeof CalculadorasRoute
   LoginRoute: typeof LoginRoute
   PlanosRoute: typeof PlanosRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -1070,6 +1083,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calculadoras': {
+      id: '/calculadoras'
+      path: '/calculadoras'
+      fullPath: '/calculadoras'
+      preLoaderRoute: typeof CalculadorasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/buscar': {
@@ -1769,6 +1789,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
+  CalculadorasRoute: CalculadorasRoute,
   LoginRoute: LoginRoute,
   PlanosRoute: PlanosRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
