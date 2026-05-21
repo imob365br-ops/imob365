@@ -167,7 +167,7 @@ function ImovelDetail() {
                 </a>
               ) : null;
             })()}
-            <StartChatButton imovelId={imovel.id} titulo={imovel.titulo} />
+            <StartChatButton imovelId={imovel.id} titulo={imovel.titulo} tenantId={imovel.tenant_id} />
             <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
