@@ -25,17 +25,24 @@ import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
+import { Route as AppFinanceiroIndexRouteImport } from './routes/app.financeiro.index'
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
+import { Route as AppContratosIndexRouteImport } from './routes/app.contratos.index'
 import { Route as AppConfiguracoesIndexRouteImport } from './routes/app.configuracoes.index'
 import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
+import { Route as AppFinanceiroNovoRouteImport } from './routes/app.financeiro.novo'
+import { Route as AppFinanceiroIdRouteImport } from './routes/app.financeiro.$id'
 import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
 import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id'
+import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.novo'
+import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
+import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 
 const SignupRoute = SignupRouteImport.update({
@@ -118,9 +125,19 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   path: '/imoveis/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFinanceiroIndexRoute = AppFinanceiroIndexRouteImport.update({
+  id: '/financeiro/',
+  path: '/financeiro/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
   id: '/corretores/',
   path: '/corretores/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContratosIndexRoute = AppContratosIndexRouteImport.update({
+  id: '/contratos/',
+  path: '/contratos/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppConfiguracoesIndexRoute = AppConfiguracoesIndexRouteImport.update({
@@ -148,6 +165,16 @@ const AppImoveisIdRoute = AppImoveisIdRouteImport.update({
   path: '/imoveis/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFinanceiroNovoRoute = AppFinanceiroNovoRouteImport.update({
+  id: '/financeiro/novo',
+  path: '/financeiro/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFinanceiroIdRoute = AppFinanceiroIdRouteImport.update({
+  id: '/financeiro/$id',
+  path: '/financeiro/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCorretoresNovoRoute = AppCorretoresNovoRouteImport.update({
   id: '/corretores/novo',
   path: '/corretores/novo',
@@ -156,6 +183,16 @@ const AppCorretoresNovoRoute = AppCorretoresNovoRouteImport.update({
 const AppCorretoresIdRoute = AppCorretoresIdRouteImport.update({
   id: '/corretores/$id',
   path: '/corretores/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContratosNovoRoute = AppContratosNovoRouteImport.update({
+  id: '/contratos/novo',
+  path: '/contratos/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContratosIdRoute = AppContratosIdRouteImport.update({
+  id: '/contratos/$id',
+  path: '/contratos/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppConfiguracoesModulosRoute = AppConfiguracoesModulosRouteImport.update({
@@ -174,6 +211,12 @@ const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   path: '/equipe',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesBrandingRoute =
+  AppConfiguracoesBrandingRouteImport.update({
+    id: '/branding',
+    path: '/branding',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
   ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport.update({
     id: '/api/public/feeds/$tenantSlug/vrsync.xml',
@@ -196,17 +239,24 @@ export interface FileRoutesByFullPath {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/financeiro/$id': typeof AppFinanceiroIdRoute
+  '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
+  '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
+  '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -223,17 +273,24 @@ export interface FileRoutesByTo {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/financeiro/$id': typeof AppFinanceiroIdRoute
+  '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/configuracoes': typeof AppConfiguracoesIndexRoute
+  '/app/contratos': typeof AppContratosIndexRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
+  '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -254,17 +311,24 @@ export interface FileRoutesById {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/contratos/$id': typeof AppContratosIdRoute
+  '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/financeiro/$id': typeof AppFinanceiroIdRoute
+  '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
+  '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
+  '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -286,17 +350,24 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/branding'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/contratos/$id'
+    | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/financeiro/$id'
+    | '/app/financeiro/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
     | '/app/configuracoes/'
+    | '/app/contratos/'
     | '/app/corretores/'
+    | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -313,17 +384,24 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin'
     | '/app'
+    | '/app/configuracoes/branding'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/contratos/$id'
+    | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/financeiro/$id'
+    | '/app/financeiro/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
     | '/app/configuracoes'
+    | '/app/contratos'
     | '/app/corretores'
+    | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -343,17 +421,24 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/branding'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/contratos/$id'
+    | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/financeiro/$id'
+    | '/app/financeiro/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
     | '/app/configuracoes/'
+    | '/app/contratos/'
     | '/app/corretores/'
+    | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -485,11 +570,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/financeiro/': {
+      id: '/app/financeiro/'
+      path: '/financeiro'
+      fullPath: '/app/financeiro/'
+      preLoaderRoute: typeof AppFinanceiroIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/corretores/': {
       id: '/app/corretores/'
       path: '/corretores'
       fullPath: '/app/corretores/'
       preLoaderRoute: typeof AppCorretoresIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/contratos/': {
+      id: '/app/contratos/'
+      path: '/contratos'
+      fullPath: '/app/contratos/'
+      preLoaderRoute: typeof AppContratosIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/configuracoes/': {
@@ -527,6 +626,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/financeiro/novo': {
+      id: '/app/financeiro/novo'
+      path: '/financeiro/novo'
+      fullPath: '/app/financeiro/novo'
+      preLoaderRoute: typeof AppFinanceiroNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/financeiro/$id': {
+      id: '/app/financeiro/$id'
+      path: '/financeiro/$id'
+      fullPath: '/app/financeiro/$id'
+      preLoaderRoute: typeof AppFinanceiroIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/corretores/novo': {
       id: '/app/corretores/novo'
       path: '/corretores/novo'
@@ -539,6 +652,20 @@ declare module '@tanstack/react-router' {
       path: '/corretores/$id'
       fullPath: '/app/corretores/$id'
       preLoaderRoute: typeof AppCorretoresIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/contratos/novo': {
+      id: '/app/contratos/novo'
+      path: '/contratos/novo'
+      fullPath: '/app/contratos/novo'
+      preLoaderRoute: typeof AppContratosNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/contratos/$id': {
+      id: '/app/contratos/$id'
+      path: '/contratos/$id'
+      fullPath: '/app/contratos/$id'
+      preLoaderRoute: typeof AppContratosIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/configuracoes/modulos': {
@@ -560,6 +687,13 @@ declare module '@tanstack/react-router' {
       path: '/equipe'
       fullPath: '/app/configuracoes/equipe'
       preLoaderRoute: typeof AppConfiguracoesEquipeRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/branding': {
+      id: '/app/configuracoes/branding'
+      path: '/branding'
+      fullPath: '/app/configuracoes/branding'
+      preLoaderRoute: typeof AppConfiguracoesBrandingRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/api/public/feeds/$tenantSlug/vrsync.xml': {
@@ -587,6 +721,7 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppConfiguracoesRouteChildren {
+  AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
@@ -594,6 +729,7 @@ interface AppConfiguracoesRouteChildren {
 }
 
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
+  AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
@@ -607,13 +743,19 @@ interface AppRouteChildren {
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppPortaisRoute: typeof AppPortaisRoute
   AppIndexRoute: typeof AppIndexRoute
+  AppContratosIdRoute: typeof AppContratosIdRoute
+  AppContratosNovoRoute: typeof AppContratosNovoRoute
   AppCorretoresIdRoute: typeof AppCorretoresIdRoute
   AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
+  AppFinanceiroIdRoute: typeof AppFinanceiroIdRoute
+  AppFinanceiroNovoRoute: typeof AppFinanceiroNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppLeadsIdRoute: typeof AppLeadsIdRoute
   AppLeadsConfiguracaoRoute: typeof AppLeadsConfiguracaoRoute
+  AppContratosIndexRoute: typeof AppContratosIndexRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
+  AppFinanceiroIndexRoute: typeof AppFinanceiroIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
   AppLeadsIndexRoute: typeof AppLeadsIndexRoute
 }
@@ -622,13 +764,19 @@ const AppRouteChildren: AppRouteChildren = {
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
   AppPortaisRoute: AppPortaisRoute,
   AppIndexRoute: AppIndexRoute,
+  AppContratosIdRoute: AppContratosIdRoute,
+  AppContratosNovoRoute: AppContratosNovoRoute,
   AppCorretoresIdRoute: AppCorretoresIdRoute,
   AppCorretoresNovoRoute: AppCorretoresNovoRoute,
+  AppFinanceiroIdRoute: AppFinanceiroIdRoute,
+  AppFinanceiroNovoRoute: AppFinanceiroNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppLeadsIdRoute: AppLeadsIdRoute,
   AppLeadsConfiguracaoRoute: AppLeadsConfiguracaoRoute,
+  AppContratosIndexRoute: AppContratosIndexRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
+  AppFinanceiroIndexRoute: AppFinanceiroIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
   AppLeadsIndexRoute: AppLeadsIndexRoute,
 }
