@@ -15,6 +15,7 @@ import {
   BarChart3,
   Globe,
   Calendar,
+  Landmark,
   LogOut,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -32,6 +33,7 @@ const tenantNav: Item[] = [
   { to: "/app/visitas", label: "Visitas", icon: Calendar },
   { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
   { to: "/app/contratos", label: "Contratos", icon: FileText },
+  { to: "/app/cartorios", label: "Cartórios", icon: Landmark },
   { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
   { to: "/app/comissoes", label: "Comissões", icon: Wallet },
   { to: "/app/portais", label: "Portais", icon: Globe2 },
