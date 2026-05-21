@@ -1,19 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ExternalLink, ImagePlus, Star, Trash2 } from "lucide-react";
+import { ChevronLeft, ExternalLink, ImagePlus, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ImovelForm, type ImovelFormData } from "@/components/imoveis/ImovelForm";
 import { ImovelHistorico } from "@/components/imoveis/ImovelHistorico";
+import { FotosManager, type Foto } from "@/components/imoveis/FotosManager";
+import { useServerFn } from "@tanstack/react-start";
+import { geocodeAddress } from "@/lib/geocode.functions";
 import { slugify } from "@/lib/format";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/imoveis/$id")({
   component: EditarImovel,
 });
-
-type Foto = { id: string; storage_path: string; capa: boolean; ordem: number; legenda: string | null };
 
 function EditarImovel() {
   const { id } = Route.useParams();
@@ -24,6 +25,9 @@ function EditarImovel() {
   const [saving, setSaving] = useState(false);
   const [fotos, setFotos] = useState<Foto[]>([]);
   const [uploading, setUploading] = useState(false);
+  const [imovel, setImovel] = useState<any>(null);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const geocode = useServerFn(geocodeAddress);
 
   async function load() {
     setLoading(true);
@@ -36,6 +40,7 @@ function EditarImovel() {
       setLoading(false);
       return;
     }
+    setImovel(imovel);
     setSlug(imovel.slug);
     setInitial({
       titulo: imovel.titulo,
@@ -129,21 +134,24 @@ function EditarImovel() {
     load();
   }
 
-  async function setCapa(fotoId: string) {
-    await supabase.from("imovel_fotos").update({ capa: false }).eq("imovel_id", id);
-    await supabase.from("imovel_fotos").update({ capa: true }).eq("id", fotoId);
-    load();
+  async function geocodeNow() {
+    if (!imovel) return;
+    const parts = [imovel.endereco_logradouro, imovel.endereco_numero, imovel.endereco_bairro, imovel.endereco_cidade, imovel.endereco_uf].filter(Boolean).join(", ");
+    if (!parts) return toast.error("Preencha o endereço primeiro");
+    setGeoLoading(true);
+    try {
+      const r = await geocode({ data: { query: parts } });
+      if (!r.ok) return toast.error(r.error);
+      await supabase.from("imoveis").update({ latitude: r.lat, longitude: r.lon }).eq("id", id);
+      toast.success("Coordenadas atualizadas");
+      load();
+    } finally { setGeoLoading(false); }
   }
 
-  async function deleteFoto(foto: Foto) {
-    if (!confirm("Remover esta foto?")) return;
-    await supabase.storage.from("imovel-fotos").remove([foto.storage_path]);
-    await supabase.from("imovel_fotos").delete().eq("id", foto.id);
+  async function toggleDestaque() {
+    if (!imovel) return;
+    await (supabase as any).from("imoveis").update({ destaque: !imovel.destaque }).eq("id", id);
     load();
-  }
-
-  function publicUrl(path: string) {
-    return supabase.storage.from("imovel-fotos").getPublicUrl(path).data.publicUrl;
   }
 
   if (loading || !initial) {
@@ -175,30 +183,31 @@ function EditarImovel() {
             <input type="file" accept="image/*" multiple className="hidden" onChange={handleUpload} disabled={uploading} />
           </label>
         </div>
-        {fotos.length === 0 ? (
-          <p className="py-8 text-center text-sm text-muted-foreground">Nenhuma foto enviada ainda.</p>
-        ) : (
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            {fotos.map((f) => (
-              <div key={f.id} className="group relative overflow-hidden rounded-lg border border-border">
-                <img src={publicUrl(f.storage_path)} alt="" className="aspect-square w-full object-cover" />
-                {f.capa && (
-                  <span className="absolute left-2 top-2 rounded bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
-                    Capa
-                  </span>
-                )}
-                <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-black/60 p-1.5 opacity-0 transition-opacity group-hover:opacity-100">
-                  <Button size="sm" variant="ghost" className="text-white" onClick={() => setCapa(f.id)} disabled={f.capa}>
-                    <Star className="h-3 w-3" />
-                  </Button>
-                  <Button size="sm" variant="ghost" className="text-white" onClick={() => deleteFoto(f)}>
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <FotosManager fotos={fotos} imovelId={id} onChange={load} />
+      </section>
+
+      <section className="mb-8 rounded-xl border border-border bg-card p-6">
+        <h2 className="mb-3 text-lg font-semibold">Destaque & localização</h2>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant={imovel?.destaque ? "default" : "outline"} onClick={toggleDestaque}>
+            <Sparkles className="mr-2 h-4 w-4" />
+            {imovel?.destaque ? "Em destaque" : "Marcar como destaque"}
+          </Button>
+          <Button variant="outline" onClick={geocodeNow} disabled={geoLoading}>
+            <MapPin className="mr-2 h-4 w-4" />
+            {geoLoading ? "Buscando…" : "Atualizar coordenadas (mapa)"}
+          </Button>
+          {imovel?.latitude && imovel?.longitude && (
+            <span className="text-xs text-muted-foreground">{Number(imovel.latitude).toFixed(5)}, {Number(imovel.longitude).toFixed(5)}</span>
+          )}
+          {imovel?.selos?.length > 0 && (
+            <div className="flex gap-1">
+              {imovel.selos.map((s: string) => (
+                <span key={s} className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">{s.replace("_", " ")}</span>
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       <ImovelForm initial={initial} onSubmit={save} submitLabel="Salvar alterações" submitting={saving} mode="edit" />

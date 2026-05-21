@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronLeft, Plus, Trash2 } from "lucide-react";
+import { ChevronLeft, Plus, Trash2, Calculator, Radio } from "lucide-react";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/empreendimentos/$id")({
@@ -19,6 +19,9 @@ function EmpDetail() {
   const [unidades, setUnidades] = useState<any[]>([]);
   const [reservas, setReservas] = useState<any[]>([]);
   const [nova, setNova] = useState({ bloco: "", numero: "", andar: "", area: "", preco: "" });
+  const [simUnit, setSimUnit] = useState<any>(null);
+  const [sim, setSim] = useState({ entrada: 20, prazoMeses: 360, juroAnual: 11 });
+  const [liveSync, setLiveSync] = useState(false);
 
   async function load() {
     const { data: e } = await (supabase as any).from("empreendimentos").select("*").eq("id", id).maybeSingle();
@@ -29,6 +32,16 @@ function EmpDetail() {
     setReservas(r ?? []);
   }
   useEffect(() => { load(); }, [id]);
+
+  useEffect(() => {
+    if (!emp?.tenant_id) return;
+    const ch = supabase
+      .channel(`emp_${id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "empreendimento_unidades", filter: `empreendimento_id=eq.${id}` }, () => { setLiveSync(true); load(); setTimeout(() => setLiveSync(false), 800); })
+      .on("postgres_changes", { event: "*", schema: "public", table: "empreendimento_reservas" }, () => { load(); })
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [emp?.tenant_id, id]);
 
   async function patchEmp(p: any) {
     await (supabase as any).from("empreendimentos").update(p).eq("id", id);
@@ -59,6 +72,16 @@ function EmpDetail() {
     load();
   }
 
+  function calcSAC(valor: number, entradaPct: number, prazoMeses: number, juroAnual: number) {
+    const principal = valor * (1 - entradaPct / 100);
+    const i = Math.pow(1 + juroAnual / 100, 1 / 12) - 1;
+    const amort = principal / prazoMeses;
+    const primeira = amort + principal * i;
+    const ultima = amort + amort * i;
+    const total = (primeira + ultima) / 2 * prazoMeses;
+    return { principal, entrada: valor - principal, primeira, ultima, total };
+  }
+
   if (!emp) return <div className="p-8 text-sm text-muted-foreground">Carregando…</div>;
 
   return (
@@ -83,7 +106,10 @@ function EmpDetail() {
       </section>
 
       <section className="rounded-xl border bg-card p-6">
-        <h2 className="mb-3 text-sm font-semibold">Espelho de unidades</h2>
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold">
+          Espelho de unidades
+          {liveSync && <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800"><Radio className="h-3 w-3 animate-pulse" /> ao vivo</span>}
+        </h2>
         <div className="grid grid-cols-[80px,80px,80px,80px,1fr,auto] gap-2">
           <Input placeholder="Bloco" value={nova.bloco} onChange={(e) => setNova({ ...nova, bloco: e.target.value })} />
           <Input placeholder="Nº" value={nova.numero} onChange={(e) => setNova({ ...nova, numero: e.target.value })} />
@@ -109,13 +135,43 @@ function EmpDetail() {
                     {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
                   </select>
                 </td>
-                <td><Button size="sm" variant="ghost" onClick={() => delUn(u.id)}><Trash2 className="h-3.5 w-3.5 text-destructive" /></Button></td>
+                <td className="flex gap-1">
+                  <Button size="sm" variant="ghost" onClick={() => setSimUnit(u)} title="Simular financiamento"><Calculator className="h-3.5 w-3.5" /></Button>
+                  <Button size="sm" variant="ghost" onClick={() => delUn(u.id)}><Trash2 className="h-3.5 w-3.5 text-destructive" /></Button>
+                </td>
               </tr>
             ))}
             {unidades.length === 0 && <tr><td colSpan={7} className="py-3 text-center text-muted-foreground">Sem unidades cadastradas.</td></tr>}
           </tbody>
         </table>
       </section>
+
+      {simUnit && (
+        <section className="rounded-xl border bg-card p-6">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-sm font-semibold">Simulador SAC — unidade {simUnit.bloco ? simUnit.bloco + "/" : ""}{simUnit.numero}</h2>
+            <Button size="sm" variant="ghost" onClick={() => setSimUnit(null)}>Fechar</Button>
+          </div>
+          <div className="mb-4 grid gap-2 sm:grid-cols-3">
+            <div><label className="text-xs">Entrada (%)</label><Input type="number" value={sim.entrada} onChange={(e) => setSim({ ...sim, entrada: Number(e.target.value) })} /></div>
+            <div><label className="text-xs">Prazo (meses)</label><Input type="number" value={sim.prazoMeses} onChange={(e) => setSim({ ...sim, prazoMeses: Number(e.target.value) })} /></div>
+            <div><label className="text-xs">Juros a.a. (%)</label><Input type="number" value={sim.juroAnual} onChange={(e) => setSim({ ...sim, juroAnual: Number(e.target.value) })} /></div>
+          </div>
+          {(() => {
+            const r = calcSAC(Number(simUnit.preco ?? 0), sim.entrada, sim.prazoMeses, sim.juroAnual);
+            const fmt = (n: number) => "R$ " + n.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
+            return (
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 text-sm">
+                <div className="rounded border p-3"><div className="text-xs text-muted-foreground">Entrada</div><div className="font-semibold">{fmt(r.entrada)}</div></div>
+                <div className="rounded border p-3"><div className="text-xs text-muted-foreground">Financiado</div><div className="font-semibold">{fmt(r.principal)}</div></div>
+                <div className="rounded border p-3"><div className="text-xs text-muted-foreground">1ª parcela</div><div className="font-semibold">{fmt(r.primeira)}</div></div>
+                <div className="rounded border p-3"><div className="text-xs text-muted-foreground">Última parcela</div><div className="font-semibold">{fmt(r.ultima)}</div></div>
+                <div className="rounded border p-3"><div className="text-xs text-muted-foreground">Total pago</div><div className="font-semibold">{fmt(r.total + r.entrada)}</div></div>
+              </div>
+            );
+          })()}
+        </section>
+      )}
 
       <section className="rounded-xl border bg-card p-6">
         <h2 className="mb-3 text-sm font-semibold">Reservas ativas</h2>
