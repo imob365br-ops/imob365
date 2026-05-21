@@ -28,8 +28,8 @@ function GoLivePage() {
         supabase.from("tenant_site_settings").select("publicado").eq("tenant_id", tenantId).maybeSingle(),
       ]);
 
-      const tenant = t.data ?? {};
-      const ss = sset.data ?? {};
+      const tenant: any = t.data ?? {};
+      const ss: any = sset.data ?? {};
       const list: Check[] = [
         { id: "tenant", label: "Dados da imobiliária preenchidos (CNPJ + CRECI)",
           done: !!(tenant.cnpj && tenant.creci_juridico),
