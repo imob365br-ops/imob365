@@ -9,6 +9,7 @@ import { FINALIDADE_LABEL, STATUS_LABEL, TIPO_LABEL, slugify } from "@/lib/forma
 import { CheckCircle2, FileText, Globe } from "lucide-react";
 import { useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { AiImovelPanel } from "./AiImovelPanel";
 
 export type ImovelFormData = {
   titulo: string;
@@ -186,6 +187,11 @@ export function ImovelForm({
         <Field label="Descrição">
           <Textarea rows={5} value={data.descricao} onChange={(e) => update("descricao", e.target.value)} />
         </Field>
+        <AiImovelPanel
+          data={data}
+          onApplyDescricao={(t) => update("descricao", t)}
+          onApplyTitulo={(t) => update("titulo", t)}
+        />
       </Section>
 
       <Section title="Valores e medidas">
