@@ -1769,6 +1769,7 @@ export type Database = {
         | "indicacao"
         | "manual"
         | "outro"
+        | "api"
       lead_status:
         | "novo"
         | "contato"
@@ -1974,6 +1975,7 @@ export const Constants = {
         "indicacao",
         "manual",
         "outro",
+        "api",
       ],
       lead_status: [
         "novo",
