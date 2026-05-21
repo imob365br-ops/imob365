@@ -49,6 +49,8 @@ import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configu
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
+import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
+import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -256,6 +258,16 @@ const LovableEmailQueueProcessRoute =
     path: '/lovable/email/queue/process',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailAuthWebhookRoute = LovableEmailAuthWebhookRouteImport.update({
+  id: '/lovable/email/auth/webhook',
+  path: '/lovable/email/auth/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LovableEmailAuthPreviewRoute = LovableEmailAuthPreviewRouteImport.update({
+  id: '/lovable/email/auth/preview',
+  path: '/lovable/email/auth/preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppContratosIdImprimirRoute = AppContratosIdImprimirRouteImport.update({
   id: '/imprimir',
   path: '/imprimir',
@@ -314,6 +326,8 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
@@ -356,6 +370,8 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
@@ -402,6 +418,8 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
+  '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
   '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
@@ -449,6 +467,8 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
@@ -491,6 +511,8 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
@@ -536,6 +558,8 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/auth/preview'
+    | '/lovable/email/auth/webhook'
     | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
@@ -552,6 +576,8 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
+  LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   ApiPublicFeedsTenantSlugOlxDotxmlRoute: typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -839,6 +865,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/auth/webhook': {
+      id: '/lovable/email/auth/webhook'
+      path: '/lovable/email/auth/webhook'
+      fullPath: '/lovable/email/auth/webhook'
+      preLoaderRoute: typeof LovableEmailAuthWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/auth/preview': {
+      id: '/lovable/email/auth/preview'
+      path: '/lovable/email/auth/preview'
+      fullPath: '/lovable/email/auth/preview'
+      preLoaderRoute: typeof LovableEmailAuthPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/contratos/$id/imprimir': {
       id: '/app/contratos/$id/imprimir'
       path: '/imprimir'
@@ -980,6 +1020,8 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
+  LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   ApiPublicFeedsTenantSlugOlxDotxmlRoute:
     ApiPublicFeedsTenantSlugOlxDotxmlRoute,
