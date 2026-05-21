@@ -9,6 +9,7 @@ import {
   Wallet,
   Globe2,
   Settings,
+  Mail,
   LayoutDashboard,
   ShieldCheck,
   BarChart3,
@@ -43,6 +44,7 @@ const adminNav: Item[] = [
   { to: "/admin/planos", label: "Planos", icon: Banknote },
   { to: "/admin/modulos", label: "Módulos", icon: Globe2 },
   { to: "/admin/integracoes", label: "Integrações", icon: Settings },
+  { to: "/admin/emails", label: "E-mails", icon: Mail },
   { to: "/admin/auditoria", label: "Auditoria", icon: ShieldCheck },
 ];
 
