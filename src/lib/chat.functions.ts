@@ -297,19 +297,16 @@ async function deliverMessage(opts: {
   if (insErr) throw new Error(insErr.message);
 
   const preview = opts.content.slice(0, 140);
-  const updates: Record<string, unknown> = {
+  const baseUpd = {
     last_message_at: new Date().toISOString(),
     last_message_preview: preview,
     last_sender_role: senderRole,
   };
-  if (senderRole === "interessado") {
-    updates.unread_interessado = 0;
-    updates.unread_corretor = (c.unread_corretor ?? 0) + 1;
-  } else {
-    updates.unread_corretor = 0;
-    updates.unread_interessado = (c.unread_interessado ?? 0) + 1;
-  }
-  await supabaseAdmin.from("chat_conversations").update(updates).eq("id", c.id);
+  const upd =
+    senderRole === "interessado"
+      ? { ...baseUpd, unread_interessado: 0, unread_corretor: (c.unread_corretor ?? 0) + 1 }
+      : { ...baseUpd, unread_corretor: 0, unread_interessado: (c.unread_interessado ?? 0) + 1 };
+  await supabaseAdmin.from("chat_conversations").update(upd).eq("id", c.id);
 
   // Notificação para a contraparte
   const recipientId =
