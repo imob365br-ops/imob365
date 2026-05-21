@@ -1,0 +1,127 @@
+import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { useEffect } from "react";
+import {
+  Building2,
+  Users,
+  UserCircle2,
+  FileText,
+  Banknote,
+  Globe2,
+  Settings,
+  LayoutDashboard,
+  ShieldCheck,
+  LogOut,
+} from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+
+type Item = { to: string; label: string; icon: typeof Building2 };
+
+const tenantNav: Item[] = [
+  { to: "/app", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
+  { to: "/app/leads", label: "Leads", icon: Users },
+  { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
+  { to: "/app/contratos", label: "Contratos", icon: FileText },
+  { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
+  { to: "/app/portais", label: "Portais", icon: Globe2 },
+  { to: "/app/configuracoes", label: "Configurações", icon: Settings },
+];
+
+const adminNav: Item[] = [
+  { to: "/admin", label: "Visão geral", icon: LayoutDashboard },
+  { to: "/admin/tenants", label: "Imobiliárias", icon: Building2 },
+  { to: "/admin/planos", label: "Planos", icon: Banknote },
+  { to: "/admin/modulos", label: "Módulos", icon: Globe2 },
+  { to: "/admin/integracoes", label: "Integrações", icon: Settings },
+  { to: "/admin/auditoria", label: "Auditoria", icon: ShieldCheck },
+];
+
+export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
+  const { user, loading, isSuperAdmin } = useAuth();
+  const navigate = useNavigate();
+  const router = useRouterState();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      navigate({ to: "/login" });
+    }
+  }, [user, loading, navigate]);
+
+  useEffect(() => {
+    if (!loading && user && variant === "admin" && !isSuperAdmin) {
+      navigate({ to: "/app" });
+    }
+  }, [user, loading, variant, isSuperAdmin, navigate]);
+
+  if (loading || !user) {
+    return (
+      <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+        Carregando...
+      </div>
+    );
+  }
+
+  const items = variant === "admin" ? adminNav : tenantNav;
+  const current = router.location.pathname;
+
+  async function signOut() {
+    await supabase.auth.signOut();
+    navigate({ to: "/login" });
+  }
+
+  return (
+    <div className="flex min-h-screen bg-muted/30">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground md:flex">
+        <Link to="/" className="px-2 py-1">
+          <Logo className="h-7 w-auto brightness-0 invert" />
+        </Link>
+        {variant === "admin" && (
+          <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
+            Super-admin
+          </span>
+        )}
+        <nav className="mt-8 flex flex-1 flex-col gap-1">
+          {items.map((item) => {
+            const active = current === item.to || (item.to !== "/app" && item.to !== "/admin" && current.startsWith(item.to));
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
+                  active
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
+                }`}
+              >
+                <item.icon className="h-4 w-4" />
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="mt-4 border-t border-sidebar-border pt-4">
+          {variant === "tenant" && isSuperAdmin && (
+            <Link to="/admin" className="mb-2 block rounded-md px-3 py-2 text-xs text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
+              Ir para super-admin →
+            </Link>
+          )}
+          {variant === "admin" && (
+            <Link to="/app" className="mb-2 block rounded-md px-3 py-2 text-xs text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
+              ← Voltar ao app
+            </Link>
+          )}
+          <div className="px-3 py-2 text-xs text-sidebar-foreground/60 truncate">{user.email}</div>
+          <Button variant="ghost" size="sm" onClick={signOut} className="w-full justify-start text-sidebar-foreground/80 hover:bg-sidebar-accent/60">
+            <LogOut className="mr-2 h-4 w-4" /> Sair
+          </Button>
+        </div>
+      </aside>
+      <main className="flex-1 overflow-x-hidden">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
