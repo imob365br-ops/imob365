@@ -36,6 +36,7 @@ import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
+import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -173,6 +174,12 @@ const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   path: '/equipe',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
+  ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport.update({
+    id: '/api/public/feeds/$tenantSlug/vrsync.xml',
+    path: '/api/public/feeds/$tenantSlug/vrsync.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -202,6 +209,7 @@ export interface FileRoutesByFullPath {
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -228,6 +236,7 @@ export interface FileRoutesByTo {
   '/app/corretores': typeof AppCorretoresIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -258,6 +267,7 @@ export interface FileRoutesById {
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -289,6 +299,7 @@ export interface FileRouteTypes {
     | '/app/corretores/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/app/corretores'
     | '/app/imoveis'
     | '/app/leads'
+    | '/api/public/feeds/$tenantSlug/vrsync.xml'
   id:
     | '__root__'
     | '/'
@@ -344,6 +356,7 @@ export interface FileRouteTypes {
     | '/app/corretores/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -355,6 +368,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
+  ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -548,6 +562,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesEquipeRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/api/public/feeds/$tenantSlug/vrsync.xml': {
+      id: '/api/public/feeds/$tenantSlug/vrsync.xml'
+      path: '/api/public/feeds/$tenantSlug/vrsync.xml'
+      fullPath: '/api/public/feeds/$tenantSlug/vrsync.xml'
+      preLoaderRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -623,6 +644,8 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
+  ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
+    ApiPublicFeedsTenantSlugVrsyncDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
