@@ -21,6 +21,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
+import { Route as AppVisitasRouteImport } from './routes/app.visitas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
@@ -50,18 +51,24 @@ import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.nov
 import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.modelos'
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
+import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
+import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
+import { Route as AppConfiguracoesGoliveRouteImport } from './routes/app.configuracoes.golive'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
+import { Route as AppConfiguracoesApiRouteImport } from './routes/app.configuracoes.api'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
+import { Route as ApiPublicV1LeadsRouteImport } from './routes/api.public.v1.leads'
+import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -125,6 +132,11 @@ const CorretorSlugRoute = CorretorSlugRouteImport.update({
   id: '/corretor/$slug',
   path: '/corretor/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppVisitasRoute = AppVisitasRouteImport.update({
+  id: '/visitas',
+  path: '/visitas',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppSiteRoute = AppSiteRouteImport.update({
   id: '/site',
@@ -272,17 +284,34 @@ const AppConfiguracoesWebhooksRoute =
     path: '/webhooks',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesNotificacoesRoute =
+  AppConfiguracoesNotificacoesRouteImport.update({
+    id: '/notificacoes',
+    path: '/notificacoes',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesModulosRoute = AppConfiguracoesModulosRouteImport.update({
   id: '/modulos',
   path: '/modulos',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesImportarRoute =
+  AppConfiguracoesImportarRouteImport.update({
+    id: '/importar',
+    path: '/importar',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesImobiliariaRoute =
   AppConfiguracoesImobiliariaRouteImport.update({
     id: '/imobiliaria',
     path: '/imobiliaria',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesGoliveRoute = AppConfiguracoesGoliveRouteImport.update({
+  id: '/golive',
+  path: '/golive',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
@@ -305,6 +334,11 @@ const AppConfiguracoesBrandingRoute =
     path: '/branding',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesApiRoute = AppConfiguracoesApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const SiteSlugPPageSlugRoute = SiteSlugPPageSlugRouteImport.update({
   id: '/p/$pageSlug',
   path: '/p/$pageSlug',
@@ -337,6 +371,16 @@ const ApiPublicWebhooksDeliverRoute =
     path: '/api/public/webhooks/deliver',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV1LeadsRoute = ApiPublicV1LeadsRouteImport.update({
+  id: '/api/public/v1/leads',
+  path: '/api/public/v1/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1ImoveisRoute = ApiPublicV1ImoveisRouteImport.update({
+  id: '/api/public/v1/imoveis',
+  path: '/api/public/v1/imoveis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
   ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
     id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
@@ -374,17 +418,22 @@ export interface FileRoutesByFullPath {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -404,6 +453,8 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
+  '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -429,17 +480,22 @@ export interface FileRoutesByTo {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -459,6 +515,8 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
+  '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -488,17 +546,22 @@ export interface FileRoutesById {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
@@ -518,6 +581,8 @@ export interface FileRoutesById {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
+  '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -548,17 +613,22 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/visitas'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -578,6 +648,8 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/v1/imoveis'
+    | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -603,17 +675,22 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/visitas'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin'
     | '/app'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -633,6 +710,8 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
+    | '/api/public/v1/imoveis'
+    | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -661,17 +740,22 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/visitas'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
@@ -691,6 +775,8 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/v1/imoveis'
+    | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -713,6 +799,8 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
+  ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -807,6 +895,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/corretor/$slug'
       preLoaderRoute: typeof CorretorSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/app/visitas': {
+      id: '/app/visitas'
+      path: '/visitas'
+      fullPath: '/app/visitas'
+      preLoaderRoute: typeof AppVisitasRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/site': {
       id: '/app/site'
@@ -1011,6 +1106,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesWebhooksRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/notificacoes': {
+      id: '/app/configuracoes/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/app/configuracoes/notificacoes'
+      preLoaderRoute: typeof AppConfiguracoesNotificacoesRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/modulos': {
       id: '/app/configuracoes/modulos'
       path: '/modulos'
@@ -1018,11 +1120,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesModulosRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/importar': {
+      id: '/app/configuracoes/importar'
+      path: '/importar'
+      fullPath: '/app/configuracoes/importar'
+      preLoaderRoute: typeof AppConfiguracoesImportarRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/imobiliaria': {
       id: '/app/configuracoes/imobiliaria'
       path: '/imobiliaria'
       fullPath: '/app/configuracoes/imobiliaria'
       preLoaderRoute: typeof AppConfiguracoesImobiliariaRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/golive': {
+      id: '/app/configuracoes/golive'
+      path: '/golive'
+      fullPath: '/app/configuracoes/golive'
+      preLoaderRoute: typeof AppConfiguracoesGoliveRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/app/configuracoes/equipe': {
@@ -1051,6 +1167,13 @@ declare module '@tanstack/react-router' {
       path: '/branding'
       fullPath: '/app/configuracoes/branding'
       preLoaderRoute: typeof AppConfiguracoesBrandingRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/api': {
+      id: '/app/configuracoes/api'
+      path: '/api'
+      fullPath: '/app/configuracoes/api'
+      preLoaderRoute: typeof AppConfiguracoesApiRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/site/$slug/p/$pageSlug': {
@@ -1093,6 +1216,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/webhooks/deliver'
       fullPath: '/api/public/webhooks/deliver'
       preLoaderRoute: typeof ApiPublicWebhooksDeliverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/leads': {
+      id: '/api/public/v1/leads'
+      path: '/api/public/v1/leads'
+      fullPath: '/api/public/v1/leads'
+      preLoaderRoute: typeof ApiPublicV1LeadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/imoveis': {
+      id: '/api/public/v1/imoveis'
+      path: '/api/public/v1/imoveis'
+      fullPath: '/api/public/v1/imoveis'
+      preLoaderRoute: typeof ApiPublicV1ImoveisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/sitemap/$tenantSlug/sitemap.xml': {
@@ -1142,23 +1279,31 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppConfiguracoesRouteChildren {
+  AppConfiguracoesApiRoute: typeof AppConfiguracoesApiRoute
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
   AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
+  AppConfiguracoesGoliveRoute: typeof AppConfiguracoesGoliveRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
+  AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
+  AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
   AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
 }
 
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
+  AppConfiguracoesApiRoute: AppConfiguracoesApiRoute,
   AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
   AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
+  AppConfiguracoesGoliveRoute: AppConfiguracoesGoliveRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
+  AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
+  AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
   AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
 }
@@ -1183,6 +1328,7 @@ interface AppRouteChildren {
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSiteRoute: typeof AppSiteRoute
+  AppVisitasRoute: typeof AppVisitasRoute
   AppIndexRoute: typeof AppIndexRoute
   AppContratosIdRoute: typeof AppContratosIdRouteWithChildren
   AppContratosModelosRoute: typeof AppContratosModelosRoute
@@ -1208,6 +1354,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSiteRoute: AppSiteRoute,
+  AppVisitasRoute: AppVisitasRoute,
   AppIndexRoute: AppIndexRoute,
   AppContratosIdRoute: AppContratosIdRouteWithChildren,
   AppContratosModelosRoute: AppContratosModelosRoute,
@@ -1253,6 +1400,8 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
+  ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

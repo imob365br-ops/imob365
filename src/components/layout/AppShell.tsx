@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   BarChart3,
   Globe,
+  Calendar,
   LogOut,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -28,6 +29,7 @@ const tenantNav: Item[] = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard },
   { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
   { to: "/app/leads", label: "Leads", icon: Users },
+  { to: "/app/visitas", label: "Visitas", icon: Calendar },
   { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
   { to: "/app/contratos", label: "Contratos", icon: FileText },
   { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
