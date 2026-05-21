@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Plus, Building2, Pencil, Trash2 } from "lucide-react";
+import { Plus, Building2, Pencil, Trash2, GitCompare } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -69,9 +69,14 @@ function ImoveisList() {
           <h1 className="text-3xl font-bold tracking-tight">Imóveis</h1>
           <p className="mt-1 text-sm text-muted-foreground">Catálogo da sua imobiliária</p>
         </div>
-        <Button asChild>
-          <Link to="/app/imoveis/novo"><Plus className="mr-2 h-4 w-4" /> Novo imóvel</Link>
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" asChild>
+            <Link to="/app/imoveis/comparar"><GitCompare className="mr-2 h-4 w-4" /> Comparar</Link>
+          </Button>
+          <Button asChild>
+            <Link to="/app/imoveis/novo"><Plus className="mr-2 h-4 w-4" /> Novo imóvel</Link>
+          </Button>
+        </div>
       </div>
 
       <div className="mt-6">
