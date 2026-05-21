@@ -18,6 +18,7 @@ import { CompararCheckbox } from "@/components/CompararSelector";
 import { SimuladorFinanciamento } from "@/components/imovel/SimuladorFinanciamento";
 import { HistoricoPreco } from "@/components/imovel/HistoricoPreco";
 import { ImoveisSimilares } from "@/components/imovel/ImoveisSimilares";
+import { AgendarVisita } from "@/components/imovel/AgendarVisita";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -191,6 +192,7 @@ function ImovelDetail() {
               ) : null;
             })()}
             <StartChatButton imovelId={imovel.id} titulo={imovel.titulo} tenantId={imovel.tenant_id} />
+            <AgendarVisita imovelId={imovel.id} titulo={imovel.titulo} />
             <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
