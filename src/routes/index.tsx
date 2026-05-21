@@ -524,7 +524,7 @@ function Landing() {
   );
 }
 
-function SiteHeader() {
+export function SiteHeader() {
   return _SiteHeader();
 }
 
@@ -567,7 +567,7 @@ function _SiteHeader() {
   );
 }
 
-function SiteFooter() {
+export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border bg-secondary text-secondary-foreground">
