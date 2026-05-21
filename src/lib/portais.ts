@@ -37,8 +37,8 @@ export const PORTAIS: PortalDef[] = [
     nome: "OLX Imóveis",
     formato: "olx",
     feedSuffix: "olx.xml",
-    descricao: "Adapter dedicado OLX Realty XML. Disponível na próxima fase.",
-    disponivel: false,
+    descricao: "Adapter dedicado OLX Realty XML para classificados.",
+    disponivel: true,
   },
 ];
 
