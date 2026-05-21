@@ -21,6 +21,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as VisitaCheckinTokenRouteImport } from './routes/visita-checkin.$token'
 import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as QueroAnunciarTenantSlugRouteImport } from './routes/quero-anunciar.$tenantSlug'
 import { Route as LSlugRouteImport } from './routes/l.$slug'
@@ -70,6 +71,7 @@ import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.confi
 import { Route as AppConfiguracoesSegurancaRouteImport } from './routes/app.configuracoes.seguranca'
 import { Route as AppConfiguracoesScoringRouteImport } from './routes/app.configuracoes.scoring'
 import { Route as AppConfiguracoesPrivacidadeRouteImport } from './routes/app.configuracoes.privacidade'
+import { Route as AppConfiguracoesPlanoContasRouteImport } from './routes/app.configuracoes.plano-contas'
 import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
@@ -78,6 +80,8 @@ import { Route as AppConfiguracoesGoliveRouteImport } from './routes/app.configu
 import { Route as AppConfiguracoesFunisRouteImport } from './routes/app.configuracoes.funis'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
+import { Route as AppConfiguracoesChecklistRouteImport } from './routes/app.configuracoes.checklist'
+import { Route as AppConfiguracoesCentrosCustoRouteImport } from './routes/app.configuracoes.centros-custo'
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
 import { Route as AppConfiguracoesCadenciasRouteImport } from './routes/app.configuracoes.cadencias'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
@@ -91,6 +95,7 @@ import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contrat
 import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
 import { Route as ApiPublicV1LeadsRouteImport } from './routes/api.public.v1.leads'
 import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
+import { Route as ApiPublicCronSnapshotRouteImport } from './routes/api/public/cron.snapshot'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -154,6 +159,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
+} as any)
+const VisitaCheckinTokenRoute = VisitaCheckinTokenRouteImport.update({
+  id: '/visita-checkin/$token',
+  path: '/visita-checkin/$token',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SiteSlugRoute = SiteSlugRouteImport.update({
   id: '/site/$slug',
@@ -403,6 +413,12 @@ const AppConfiguracoesPrivacidadeRoute =
     path: '/privacidade',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesPlanoContasRoute =
+  AppConfiguracoesPlanoContasRouteImport.update({
+    id: '/plano-contas',
+    path: '/plano-contas',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesNotificacoesRoute =
   AppConfiguracoesNotificacoesRouteImport.update({
     id: '/notificacoes',
@@ -445,6 +461,18 @@ const AppConfiguracoesDominiosRoute =
   AppConfiguracoesDominiosRouteImport.update({
     id: '/dominios',
     path: '/dominios',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
+const AppConfiguracoesChecklistRoute =
+  AppConfiguracoesChecklistRouteImport.update({
+    id: '/checklist',
+    path: '/checklist',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
+const AppConfiguracoesCentrosCustoRoute =
+  AppConfiguracoesCentrosCustoRouteImport.update({
+    id: '/centros-custo',
+    path: '/centros-custo',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
 const AppConfiguracoesCamposRoute = AppConfiguracoesCamposRouteImport.update({
@@ -516,6 +544,11 @@ const ApiPublicV1ImoveisRoute = ApiPublicV1ImoveisRouteImport.update({
   path: '/api/public/v1/imoveis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronSnapshotRoute = ApiPublicCronSnapshotRouteImport.update({
+  id: '/api/public/cron/snapshot',
+  path: '/api/public/cron/snapshot',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
   ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
     id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
@@ -569,6 +602,7 @@ export interface FileRoutesByFullPath {
   '/l/$slug': typeof LSlugRoute
   '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
+  '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
@@ -576,6 +610,8 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/centros-custo': typeof AppConfiguracoesCentrosCustoRoute
+  '/app/configuracoes/checklist': typeof AppConfiguracoesChecklistRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
@@ -584,6 +620,7 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/plano-contas': typeof AppConfiguracoesPlanoContasRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
   '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
@@ -610,6 +647,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -653,6 +691,7 @@ export interface FileRoutesByTo {
   '/l/$slug': typeof LSlugRoute
   '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
+  '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
@@ -660,6 +699,8 @@ export interface FileRoutesByTo {
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/centros-custo': typeof AppConfiguracoesCentrosCustoRoute
+  '/app/configuracoes/checklist': typeof AppConfiguracoesChecklistRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
@@ -668,6 +709,7 @@ export interface FileRoutesByTo {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/plano-contas': typeof AppConfiguracoesPlanoContasRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
   '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
@@ -694,6 +736,7 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/locacao': typeof AppLocacaoIndexRoute
+  '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -741,6 +784,7 @@ export interface FileRoutesById {
   '/l/$slug': typeof LSlugRoute
   '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
+  '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
@@ -748,6 +792,8 @@ export interface FileRoutesById {
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/centros-custo': typeof AppConfiguracoesCentrosCustoRoute
+  '/app/configuracoes/checklist': typeof AppConfiguracoesChecklistRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
@@ -756,6 +802,7 @@ export interface FileRoutesById {
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
+  '/app/configuracoes/plano-contas': typeof AppConfiguracoesPlanoContasRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
   '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
@@ -782,6 +829,7 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -830,6 +878,7 @@ export interface FileRouteTypes {
     | '/l/$slug'
     | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
+    | '/visita-checkin/$token'
     | '/admin/'
     | '/app/'
     | '/api/public/health'
@@ -837,6 +886,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
+    | '/app/configuracoes/centros-custo'
+    | '/app/configuracoes/checklist'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/funis'
@@ -845,6 +896,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/plano-contas'
     | '/app/configuracoes/privacidade'
     | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
@@ -871,6 +923,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -914,6 +967,7 @@ export interface FileRouteTypes {
     | '/l/$slug'
     | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
+    | '/visita-checkin/$token'
     | '/admin'
     | '/app'
     | '/api/public/health'
@@ -921,6 +975,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
+    | '/app/configuracoes/centros-custo'
+    | '/app/configuracoes/checklist'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/funis'
@@ -929,6 +985,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/plano-contas'
     | '/app/configuracoes/privacidade'
     | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
@@ -955,6 +1012,7 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/locacao'
+    | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1001,6 +1059,7 @@ export interface FileRouteTypes {
     | '/l/$slug'
     | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
+    | '/visita-checkin/$token'
     | '/admin/'
     | '/app/'
     | '/api/public/health'
@@ -1008,6 +1067,8 @@ export interface FileRouteTypes {
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
+    | '/app/configuracoes/centros-custo'
+    | '/app/configuracoes/checklist'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/funis'
@@ -1016,6 +1077,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
+    | '/app/configuracoes/plano-contas'
     | '/app/configuracoes/privacidade'
     | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
@@ -1042,6 +1104,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1073,7 +1136,9 @@ export interface RootRouteChildren {
   LSlugRoute: typeof LSlugRoute
   QueroAnunciarTenantSlugRoute: typeof QueroAnunciarTenantSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  VisitaCheckinTokenRoute: typeof VisitaCheckinTokenRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicCronSnapshotRoute: typeof ApiPublicCronSnapshotRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
@@ -1170,6 +1235,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/visita-checkin/$token': {
+      id: '/visita-checkin/$token'
+      path: '/visita-checkin/$token'
+      fullPath: '/visita-checkin/$token'
+      preLoaderRoute: typeof VisitaCheckinTokenRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/site/$slug': {
       id: '/site/$slug'
@@ -1514,6 +1586,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesPrivacidadeRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/plano-contas': {
+      id: '/app/configuracoes/plano-contas'
+      path: '/plano-contas'
+      fullPath: '/app/configuracoes/plano-contas'
+      preLoaderRoute: typeof AppConfiguracoesPlanoContasRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/notificacoes': {
       id: '/app/configuracoes/notificacoes'
       path: '/notificacoes'
@@ -1568,6 +1647,20 @@ declare module '@tanstack/react-router' {
       path: '/dominios'
       fullPath: '/app/configuracoes/dominios'
       preLoaderRoute: typeof AppConfiguracoesDominiosRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/checklist': {
+      id: '/app/configuracoes/checklist'
+      path: '/checklist'
+      fullPath: '/app/configuracoes/checklist'
+      preLoaderRoute: typeof AppConfiguracoesChecklistRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/centros-custo': {
+      id: '/app/configuracoes/centros-custo'
+      path: '/centros-custo'
+      fullPath: '/app/configuracoes/centros-custo'
+      preLoaderRoute: typeof AppConfiguracoesCentrosCustoRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/app/configuracoes/campos': {
@@ -1661,6 +1754,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicV1ImoveisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/snapshot': {
+      id: '/api/public/cron/snapshot'
+      path: '/api/public/cron/snapshot'
+      fullPath: '/api/public/cron/snapshot'
+      preLoaderRoute: typeof ApiPublicCronSnapshotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sitemap/$tenantSlug/sitemap.xml': {
       id: '/api/public/sitemap/$tenantSlug/sitemap.xml'
       path: '/api/public/sitemap/$tenantSlug/sitemap.xml'
@@ -1716,6 +1816,8 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
   AppConfiguracoesCadenciasRoute: typeof AppConfiguracoesCadenciasRoute
   AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
+  AppConfiguracoesCentrosCustoRoute: typeof AppConfiguracoesCentrosCustoRoute
+  AppConfiguracoesChecklistRoute: typeof AppConfiguracoesChecklistRoute
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
   AppConfiguracoesFunisRoute: typeof AppConfiguracoesFunisRoute
@@ -1724,6 +1826,7 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
+  AppConfiguracoesPlanoContasRoute: typeof AppConfiguracoesPlanoContasRoute
   AppConfiguracoesPrivacidadeRoute: typeof AppConfiguracoesPrivacidadeRoute
   AppConfiguracoesScoringRoute: typeof AppConfiguracoesScoringRoute
   AppConfiguracoesSegurancaRoute: typeof AppConfiguracoesSegurancaRoute
@@ -1736,6 +1839,8 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
   AppConfiguracoesCadenciasRoute: AppConfiguracoesCadenciasRoute,
   AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
+  AppConfiguracoesCentrosCustoRoute: AppConfiguracoesCentrosCustoRoute,
+  AppConfiguracoesChecklistRoute: AppConfiguracoesChecklistRoute,
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
   AppConfiguracoesFunisRoute: AppConfiguracoesFunisRoute,
@@ -1744,6 +1849,7 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
+  AppConfiguracoesPlanoContasRoute: AppConfiguracoesPlanoContasRoute,
   AppConfiguracoesPrivacidadeRoute: AppConfiguracoesPrivacidadeRoute,
   AppConfiguracoesScoringRoute: AppConfiguracoesScoringRoute,
   AppConfiguracoesSegurancaRoute: AppConfiguracoesSegurancaRoute,
@@ -1864,7 +1970,9 @@ const rootRouteChildren: RootRouteChildren = {
   LSlugRoute: LSlugRoute,
   QueroAnunciarTenantSlugRoute: QueroAnunciarTenantSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  VisitaCheckinTokenRoute: VisitaCheckinTokenRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicCronSnapshotRoute: ApiPublicCronSnapshotRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
