@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { LeadChat } from "@/components/chat/LeadChat";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/leads/$id")({
