@@ -39,6 +39,7 @@ import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
 import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
+import { Route as AdminFlagsRouteImport } from './routes/admin.flags'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AppLocacaoIndexRouteImport } from './routes/app.locacao.index'
@@ -240,6 +241,11 @@ const AdminModulosRoute = AdminModulosRouteImport.update({
 const AdminIntegracoesRoute = AdminIntegracoesRouteImport.update({
   id: '/integracoes',
   path: '/integracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFlagsRoute = AdminFlagsRouteImport.update({
+  id: '/flags',
+  path: '/flags',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminEmailsRoute = AdminEmailsRouteImport.update({
@@ -530,6 +536,7 @@ export interface FileRoutesByFullPath {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
@@ -612,6 +619,7 @@ export interface FileRoutesByTo {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
@@ -696,6 +704,7 @@ export interface FileRoutesById {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
@@ -782,6 +791,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
@@ -864,6 +874,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
@@ -947,6 +958,7 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
@@ -1258,6 +1270,13 @@ declare module '@tanstack/react-router' {
       path: '/integracoes'
       fullPath: '/admin/integracoes'
       preLoaderRoute: typeof AdminIntegracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/flags': {
+      id: '/admin/flags'
+      path: '/flags'
+      fullPath: '/admin/flags'
+      preLoaderRoute: typeof AdminFlagsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/emails': {
@@ -1630,6 +1649,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminEmailsRoute: typeof AdminEmailsRoute
+  AdminFlagsRoute: typeof AdminFlagsRoute
   AdminIntegracoesRoute: typeof AdminIntegracoesRoute
   AdminModulosRoute: typeof AdminModulosRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
@@ -1640,6 +1660,7 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminEmailsRoute: AdminEmailsRoute,
+  AdminFlagsRoute: AdminFlagsRoute,
   AdminIntegracoesRoute: AdminIntegracoesRoute,
   AdminModulosRoute: AdminModulosRoute,
   AdminPlanosRoute: AdminPlanosRoute,
