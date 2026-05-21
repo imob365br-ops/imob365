@@ -38,17 +38,13 @@ function QueroAnunciarPage() {
   async function enviar() {
     if (!tenant) return;
     setEnviando(true);
-    const utm = new URLSearchParams(typeof window !== "undefined" ? window.location.search : "");
+    const mensagem = `[CAPTAÇÃO] Quero ${form.finalidade === "venda" ? "vender" : "alugar"} meu ${form.tipo} de ${form.area}m² (${form.quartos}q) em ${form.bairro}, ${form.cidade}. Valor pretendido: R$ ${form.preco_desejado}. Obs: ${form.observacoes}`;
     const { error } = await (supabase as any).rpc("public_create_tenant_lead", {
-      p_tenant_id: tenant.id,
-      p_nome: form.nome,
-      p_telefone: form.telefone,
-      p_email: form.email,
-      p_origem: "quero-anunciar",
-      p_mensagem: `Quero ${form.finalidade === "venda" ? "vender" : "alugar"} meu ${form.tipo} de ${form.area}m² (${form.quartos}q) em ${form.bairro}, ${form.cidade}. Valor pretendido: ${form.preco_desejado}. Obs: ${form.observacoes}`,
-      p_utm_source: utm.get("utm_source"),
-      p_utm_medium: utm.get("utm_medium"),
-      p_utm_campaign: utm.get("utm_campaign"),
+      _tenant_slug: tenantSlug,
+      _nome: form.nome,
+      _email: form.email || null,
+      _telefone: form.telefone,
+      _mensagem: mensagem,
     });
     setEnviando(false);
     if (error) { toast.error(error.message); return; }
