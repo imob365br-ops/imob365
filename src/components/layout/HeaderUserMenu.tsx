@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, LayoutDashboard, Heart } from "lucide-react";
+import { LogOut, LayoutDashboard, Heart, Bookmark } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,11 @@ export function HeaderUserMenu() {
           <DropdownMenuItem asChild>
             <Link to="/favoritos" className="flex items-center gap-2">
               <Heart className="h-4 w-4" /> Meus favoritos
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/minhas-buscas" className="flex items-center gap-2">
+              <Bookmark className="h-4 w-4" /> Minhas buscas
             </Link>
           </DropdownMenuItem>
           <DropdownMenuSeparator />

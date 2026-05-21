@@ -15,9 +15,11 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as MinhasBuscasRouteImport } from './routes/minhas-buscas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LgpdRouteImport } from './routes/lgpd'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
@@ -104,6 +106,7 @@ import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.publi
 import { Route as ApiPublicV1LeadsRouteImport } from './routes/api.public.v1.leads'
 import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
 import { Route as ApiPublicCronSnapshotRouteImport } from './routes/api/public/cron.snapshot'
+import { Route as ApiPublicCronBuscasAlertasRouteImport } from './routes/api.public.cron.buscas-alertas'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -138,6 +141,11 @@ const PlanosRoute = PlanosRouteImport.update({
   path: '/planos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MinhasBuscasRoute = MinhasBuscasRouteImport.update({
+  id: '/minhas-buscas',
+  path: '/minhas-buscas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -151,6 +159,11 @@ const LgpdRoute = LgpdRouteImport.update({
 const FavoritosRoute = FavoritosRouteImport.update({
   id: '/favoritos',
   path: '/favoritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompararRoute = CompararRouteImport.update({
+  id: '/comparar',
+  path: '/comparar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculadorasRoute = CalculadorasRouteImport.update({
@@ -597,6 +610,12 @@ const ApiPublicCronSnapshotRoute = ApiPublicCronSnapshotRouteImport.update({
   path: '/api/public/cron/snapshot',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronBuscasAlertasRoute =
+  ApiPublicCronBuscasAlertasRouteImport.update({
+    id: '/api/public/cron/buscas-alertas',
+    path: '/api/public/cron/buscas-alertas',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
   ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
     id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
@@ -622,9 +641,11 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -703,6 +724,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -720,9 +742,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -800,6 +824,7 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/locacao': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -820,9 +845,11 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -901,6 +928,7 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -922,9 +950,11 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1003,6 +1033,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1020,9 +1051,11 @@ export interface FileRouteTypes {
     | '/'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1100,6 +1133,7 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/locacao'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1119,9 +1153,11 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1200,6 +1236,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1220,9 +1257,11 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   CalculadorasRoute: typeof CalculadorasRoute
+  CompararRoute: typeof CompararRoute
   FavoritosRoute: typeof FavoritosRoute
   LgpdRoute: typeof LgpdRoute
   LoginRoute: typeof LoginRoute
+  MinhasBuscasRoute: typeof MinhasBuscasRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -1239,6 +1278,7 @@ export interface RootRouteChildren {
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
   VisitaCheckinTokenRoute: typeof VisitaCheckinTokenRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicCronBuscasAlertasRoute: typeof ApiPublicCronBuscasAlertasRoute
   ApiPublicCronSnapshotRoute: typeof ApiPublicCronSnapshotRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
@@ -1295,6 +1335,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/minhas-buscas': {
+      id: '/minhas-buscas'
+      path: '/minhas-buscas'
+      fullPath: '/minhas-buscas'
+      preLoaderRoute: typeof MinhasBuscasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -1314,6 +1361,13 @@ declare module '@tanstack/react-router' {
       path: '/favoritos'
       fullPath: '/favoritos'
       preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparar': {
+      id: '/comparar'
+      path: '/comparar'
+      fullPath: '/comparar'
+      preLoaderRoute: typeof CompararRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculadoras': {
@@ -1918,6 +1972,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronSnapshotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/buscas-alertas': {
+      id: '/api/public/cron/buscas-alertas'
+      path: '/api/public/cron/buscas-alertas'
+      fullPath: '/api/public/cron/buscas-alertas'
+      preLoaderRoute: typeof ApiPublicCronBuscasAlertasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sitemap/$tenantSlug/sitemap.xml': {
       id: '/api/public/sitemap/$tenantSlug/sitemap.xml'
       path: '/api/public/sitemap/$tenantSlug/sitemap.xml'
@@ -2140,9 +2201,11 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
   CalculadorasRoute: CalculadorasRoute,
+  CompararRoute: CompararRoute,
   FavoritosRoute: FavoritosRoute,
   LgpdRoute: LgpdRoute,
   LoginRoute: LoginRoute,
+  MinhasBuscasRoute: MinhasBuscasRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
@@ -2159,6 +2222,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteSlugRoute: SiteSlugRouteWithChildren,
   VisitaCheckinTokenRoute: VisitaCheckinTokenRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicCronBuscasAlertasRoute: ApiPublicCronBuscasAlertasRoute,
   ApiPublicCronSnapshotRoute: ApiPublicCronSnapshotRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,

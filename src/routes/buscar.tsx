@@ -15,6 +15,7 @@ import { salvarBusca } from "@/lib/buscas-salvas.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { FavoritoButton } from "@/components/FavoritoButton";
+import { CompararCheckbox, CompararBar } from "@/components/CompararSelector";
 
 const MapaImoveis = lazy(() => import("@/components/MapaImoveis"));
 
@@ -309,6 +310,7 @@ function Buscar() {
                       <div className="flex h-full items-center justify-center text-xs text-muted-foreground">Sem foto</div>
                     )}
                     <FavoritoButton imovelId={i.id} className="absolute right-2 top-2 shadow-sm" />
+                    <CompararCheckbox imovelId={i.id} className="absolute left-2 top-2 shadow-sm" />
                   </div>
                   <div className="p-4">
                     <div className="flex items-center gap-2 text-xs">
@@ -336,6 +338,7 @@ function Buscar() {
         </div>
       </main>
       <SiteFooter />
+      <CompararBar />
     </div>
   );
 }
