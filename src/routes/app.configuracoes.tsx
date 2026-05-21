@@ -9,6 +9,9 @@ const TABS = [
   { to: "/app/configuracoes/branding", label: "Marca & Domínio" },
   { to: "/app/configuracoes/equipe", label: "Equipe" },
   { to: "/app/configuracoes/modulos", label: "Módulos" },
+  { to: "/app/configuracoes/campos", label: "Campos personalizados" },
+  { to: "/app/configuracoes/webhooks", label: "Webhooks" },
+  { to: "/app/configuracoes/dominios", label: "Domínios" },
 ];
 
 function ConfiguracoesLayout() {

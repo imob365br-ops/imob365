@@ -19,6 +19,7 @@ import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { NotificationBell } from "@/components/layout/NotificationBell";
 
 type Item = { to: string; label: string; icon: typeof Building2 };
 
@@ -119,7 +120,10 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
               ← Voltar ao app
             </Link>
           )}
-          <div className="px-3 py-2 text-xs text-sidebar-foreground/60 truncate">{user.email}</div>
+          <div className="flex items-center justify-between gap-2 px-3 py-2">
+            <div className="truncate text-xs text-sidebar-foreground/60">{user.email}</div>
+            <NotificationBell />
+          </div>
           <Button variant="ghost" size="sm" onClick={signOut} className="w-full justify-start text-sidebar-foreground/80 hover:bg-sidebar-accent/60">
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </Button>
