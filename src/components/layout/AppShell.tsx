@@ -18,9 +18,12 @@ import {
   Landmark,
   Building,
   Home,
-  Workflow,
   CheckSquare,
   LogOut,
+  Scale,
+  Megaphone,
+  FileSignature,
+  ChevronRight,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/hooks/useAuth";
@@ -29,24 +32,61 @@ import { Button } from "@/components/ui/button";
 import { NotificationBell } from "@/components/layout/NotificationBell";
 
 type Item = { to: string; label: string; icon: typeof Building2 };
+type Module = { id: string; label: string; icon: typeof Building2; items: Item[] };
 
-const tenantNav: Item[] = [
-  { to: "/app", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
-  { to: "/app/empreendimentos", label: "Empreendimentos", icon: Building },
-  { to: "/app/leads", label: "Leads", icon: Users },
-  { to: "/app/tarefas", label: "Tarefas", icon: CheckSquare },
-  { to: "/app/visitas", label: "Visitas", icon: Calendar },
-  { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
-  { to: "/app/contratos", label: "Jurídico", icon: FileText },
-  { to: "/app/locacao", label: "Locação", icon: Home },
-  { to: "/app/cartorios", label: "Cartórios", icon: Landmark },
-  { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
-  { to: "/app/comissoes", label: "Comissões", icon: Wallet },
-  { to: "/app/portais", label: "Portais", icon: Globe2 },
-  { to: "/app/relatorios", label: "Relatórios", icon: BarChart3 },
-  { to: "/app/site", label: "Site público", icon: Globe },
-  { to: "/app/configuracoes", label: "Configurações", icon: Settings },
+const tenantModules: Module[] = [
+  {
+    id: "imobiliario",
+    label: "Imobiliário",
+    icon: Building,
+    items: [
+      { to: "/app", label: "Painel inicial", icon: LayoutDashboard },
+      { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
+      { to: "/app/empreendimentos", label: "Empreendimentos", icon: Building },
+      { to: "/app/locacao", label: "Locação", icon: Home },
+      { to: "/app/leads", label: "Clientes & oportunidades", icon: Users },
+      { to: "/app/tarefas", label: "Minhas tarefas", icon: CheckSquare },
+      { to: "/app/visitas", label: "Agenda de visitas", icon: Calendar },
+      { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
+    ],
+  },
+  {
+    id: "juridico",
+    label: "Jurídico",
+    icon: Scale,
+    items: [
+      { to: "/app/contratos", label: "Contratos", icon: FileText },
+      { to: "/app/contratos/modelos", label: "Modelos de contrato", icon: FileSignature },
+      { to: "/app/cartorios", label: "Cartórios", icon: Landmark },
+    ],
+  },
+  {
+    id: "financeiro",
+    label: "Financeiro",
+    icon: Banknote,
+    items: [
+      { to: "/app/financeiro", label: "Contas a pagar e receber", icon: Banknote },
+      { to: "/app/comissoes", label: "Comissões", icon: Wallet },
+    ],
+  },
+  {
+    id: "marketing",
+    label: "Marketing & Site",
+    icon: Megaphone,
+    items: [
+      { to: "/app/site", label: "Site da imobiliária", icon: Globe },
+      { to: "/app/portais", label: "Anúncios em portais", icon: Globe2 },
+      { to: "/app/relatorios", label: "Relatórios", icon: BarChart3 },
+    ],
+  },
+  {
+    id: "ajustes",
+    label: "Ajustes",
+    icon: Settings,
+    items: [
+      { to: "/app/configuracoes", label: "Configurações gerais", icon: Settings },
+    ],
+  },
 ];
 
 const adminNav: Item[] = [
@@ -84,7 +124,6 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
     );
   }
 
-  const items = variant === "admin" ? adminNav : tenantNav;
   const current = router.location.pathname;
 
   async function signOut() {
@@ -92,20 +131,144 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
     navigate({ to: "/login" });
   }
 
+  if (variant === "admin") {
+    return (
+      <AdminLayout
+        items={adminNav}
+        current={current}
+        email={user.email ?? ""}
+        onSignOut={signOut}
+      />
+    );
+  }
+
+  // Tenant: top module bar + filtered sidebar
+  const activeModule =
+    tenantModules.find((m) =>
+      m.items.some((it) =>
+        it.to === "/app" ? current === "/app" : current === it.to || current.startsWith(it.to + "/"),
+      ),
+    ) ?? tenantModules[0];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-muted/30">
+      {/* TOP MODULE BAR */}
+      <header className="sticky top-0 z-30 border-b border-sidebar-border bg-sidebar text-sidebar-foreground">
+        <div className="flex h-14 items-center gap-6 px-4">
+          <Link to="/" className="flex items-center">
+            <Logo className="h-8 w-auto" variant="white" />
+          </Link>
+          <nav className="flex flex-1 items-center gap-1 overflow-x-auto">
+            {tenantModules.map((m) => {
+              const active = m.id === activeModule.id;
+              const first = m.items[0];
+              return (
+                <Link
+                  key={m.id}
+                  to={first.to}
+                  className={`flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                    active
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                      : "text-sidebar-foreground/70 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground"
+                  }`}
+                >
+                  <m.icon className="h-4 w-4" />
+                  {m.label}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className="flex items-center gap-3">
+            {isSuperAdmin && (
+              <Link
+                to="/admin"
+                className="hidden rounded-md border border-sidebar-border px-2.5 py-1 text-xs text-sidebar-foreground/80 hover:bg-sidebar-accent/60 md:inline-block"
+              >
+                Super-admin
+              </Link>
+            )}
+            <NotificationBell />
+            <div className="hidden truncate text-xs text-sidebar-foreground/70 md:block max-w-[140px]">
+              {user.email}
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={signOut}
+              className="text-sidebar-foreground/80 hover:bg-sidebar-accent/60"
+              aria-label="Sair"
+            >
+              <LogOut className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <div className="flex flex-1">
+        {/* SUBMENU LATERAL DO MÓDULO ATIVO */}
+        <aside className="hidden w-60 shrink-0 flex-col border-r border-border bg-card md:flex">
+          <div className="border-b border-border px-4 py-4">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <activeModule.icon className="h-4 w-4 text-primary" />
+              {activeModule.label}
+            </div>
+          </div>
+          <nav className="flex flex-1 flex-col gap-0.5 p-2">
+            {activeModule.items.map((item) => {
+              const active =
+                item.to === "/app"
+                  ? current === "/app"
+                  : current === item.to || current.startsWith(item.to + "/");
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
+                    active
+                      ? "bg-primary/10 font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <item.icon className={`h-4 w-4 ${active ? "text-primary" : ""}`} />
+                  <span className="flex-1">{item.label}</span>
+                  {active && <ChevronRight className="h-3 w-3 text-primary" />}
+                </Link>
+              );
+            })}
+          </nav>
+        </aside>
+
+        <main className="min-w-0 flex-1 overflow-x-hidden">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function AdminLayout({
+  items,
+  current,
+  email,
+  onSignOut,
+}: {
+  items: Item[];
+  current: string;
+  email: string;
+  onSignOut: () => void;
+}) {
   return (
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground md:flex">
         <Link to="/" className="px-2 py-1">
           <Logo className="h-9 w-auto" variant="white" />
         </Link>
-        {variant === "admin" && (
-          <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
-            Super-admin
-          </span>
-        )}
+        <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
+          Super-admin
+        </span>
         <nav className="mt-8 flex flex-1 flex-col gap-1">
           {items.map((item) => {
-            const active = current === item.to || (item.to !== "/app" && item.to !== "/admin" && current.startsWith(item.to));
+            const active = current === item.to || (item.to !== "/admin" && current.startsWith(item.to));
             return (
               <Link
                 key={item.to}
@@ -123,21 +286,14 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
           })}
         </nav>
         <div className="mt-4 border-t border-sidebar-border pt-4">
-          {variant === "tenant" && isSuperAdmin && (
-            <Link to="/admin" className="mb-2 block rounded-md px-3 py-2 text-xs text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
-              Ir para super-admin →
-            </Link>
-          )}
-          {variant === "admin" && (
-            <Link to="/app" className="mb-2 block rounded-md px-3 py-2 text-xs text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
-              ← Voltar ao app
-            </Link>
-          )}
+          <Link to="/app" className="mb-2 block rounded-md px-3 py-2 text-xs text-sidebar-foreground/70 hover:bg-sidebar-accent/60">
+            ← Voltar ao app
+          </Link>
           <div className="flex items-center justify-between gap-2 px-3 py-2">
-            <div className="truncate text-xs text-sidebar-foreground/60">{user.email}</div>
+            <div className="truncate text-xs text-sidebar-foreground/60">{email}</div>
             <NotificationBell />
           </div>
-          <Button variant="ghost" size="sm" onClick={signOut} className="w-full justify-start text-sidebar-foreground/80 hover:bg-sidebar-accent/60">
+          <Button variant="ghost" size="sm" onClick={onSignOut} className="w-full justify-start text-sidebar-foreground/80 hover:bg-sidebar-accent/60">
             <LogOut className="mr-2 h-4 w-4" /> Sair
           </Button>
         </div>
