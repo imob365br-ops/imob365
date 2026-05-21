@@ -62,6 +62,7 @@ import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.config
 import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesGoliveRouteImport } from './routes/app.configuracoes.golive'
+import { Route as AppConfiguracoesFunisRouteImport } from './routes/app.configuracoes.funis'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
@@ -351,6 +352,11 @@ const AppConfiguracoesGoliveRoute = AppConfiguracoesGoliveRouteImport.update({
   path: '/golive',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesFunisRoute = AppConfiguracoesFunisRouteImport.update({
+  id: '/funis',
+  path: '/funis',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
@@ -478,6 +484,7 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
@@ -547,6 +554,7 @@ export interface FileRoutesByTo {
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
@@ -620,6 +628,7 @@ export interface FileRoutesById {
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
@@ -694,6 +703,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
@@ -763,6 +773,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
@@ -835,6 +846,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
@@ -1273,6 +1285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesGoliveRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/funis': {
+      id: '/app/configuracoes/funis'
+      path: '/funis'
+      fullPath: '/app/configuracoes/funis'
+      preLoaderRoute: typeof AppConfiguracoesFunisRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/equipe': {
       id: '/app/configuracoes/equipe'
       path: '/equipe'
@@ -1423,6 +1442,7 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
+  AppConfiguracoesFunisRoute: typeof AppConfiguracoesFunisRoute
   AppConfiguracoesGoliveRoute: typeof AppConfiguracoesGoliveRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
   AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
@@ -1440,6 +1460,7 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
+  AppConfiguracoesFunisRoute: AppConfiguracoesFunisRoute,
   AppConfiguracoesGoliveRoute: AppConfiguracoesGoliveRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
   AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
