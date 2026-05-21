@@ -143,6 +143,117 @@ export type Database = {
           },
         ]
       }
+      centros_custo: {
+        Row: {
+          ativo: boolean
+          codigo: string
+          created_at: string
+          id: string
+          nome: string
+          tenant_id: string
+        }
+        Insert: {
+          ativo?: boolean
+          codigo: string
+          created_at?: string
+          id?: string
+          nome: string
+          tenant_id: string
+        }
+        Update: {
+          ativo?: boolean
+          codigo?: string
+          created_at?: string
+          id?: string
+          nome?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "centros_custo_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      checklist_template_itens: {
+        Row: {
+          etapa: string
+          id: string
+          obrigatorio: boolean
+          ordem: number
+          template_id: string
+          tenant_id: string
+          titulo: string
+        }
+        Insert: {
+          etapa: string
+          id?: string
+          obrigatorio?: boolean
+          ordem?: number
+          template_id: string
+          tenant_id: string
+          titulo: string
+        }
+        Update: {
+          etapa?: string
+          id?: string
+          obrigatorio?: boolean
+          ordem?: number
+          template_id?: string
+          tenant_id?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checklist_template_itens_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "checklist_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      checklist_templates: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          id: string
+          nome: string
+          tenant_id: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          nome: string
+          tenant_id: string
+          tipo?: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          nome?: string
+          tenant_id?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checklist_templates_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comissoes: {
         Row: {
           contrato_id: string | null
@@ -212,6 +323,66 @@ export type Database = {
             columns: ["lancamento_id"]
             isOneToOne: false
             referencedRelation: "lancamentos_financeiros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contrato_checklist: {
+        Row: {
+          concluido: boolean
+          concluido_em: string | null
+          concluido_por: string | null
+          contrato_id: string
+          created_at: string
+          etapa: string
+          id: string
+          obrigatorio: boolean
+          observacoes: string | null
+          ordem: number
+          tenant_id: string
+          titulo: string
+        }
+        Insert: {
+          concluido?: boolean
+          concluido_em?: string | null
+          concluido_por?: string | null
+          contrato_id: string
+          created_at?: string
+          etapa: string
+          id?: string
+          obrigatorio?: boolean
+          observacoes?: string | null
+          ordem?: number
+          tenant_id: string
+          titulo: string
+        }
+        Update: {
+          concluido?: boolean
+          concluido_em?: string | null
+          concluido_por?: string | null
+          contrato_id?: string
+          created_at?: string
+          etapa?: string
+          id?: string
+          obrigatorio?: boolean
+          observacoes?: string | null
+          ordem?: number
+          tenant_id?: string
+          titulo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contrato_checklist_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contrato_checklist_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
             referencedColumns: ["id"]
           },
         ]
@@ -779,9 +950,11 @@ export type Database = {
           longitude: number | null
           mostrar_endereco_publico: boolean
           preco: number
+          preco_anterior: number | null
           publicado: boolean
           publicado_em: string | null
           quartos: number | null
+          selos: string[]
           slug: string
           status: Database["public"]["Enums"]["imovel_status"]
           suites: number | null
@@ -819,9 +992,11 @@ export type Database = {
           longitude?: number | null
           mostrar_endereco_publico?: boolean
           preco?: number
+          preco_anterior?: number | null
           publicado?: boolean
           publicado_em?: string | null
           quartos?: number | null
+          selos?: string[]
           slug: string
           status?: Database["public"]["Enums"]["imovel_status"]
           suites?: number | null
@@ -859,9 +1034,11 @@ export type Database = {
           longitude?: number | null
           mostrar_endereco_publico?: boolean
           preco?: number
+          preco_anterior?: number | null
           publicado?: boolean
           publicado_em?: string | null
           quartos?: number | null
+          selos?: string[]
           slug?: string
           status?: Database["public"]["Enums"]["imovel_status"]
           suites?: number | null
@@ -1037,6 +1214,7 @@ export type Database = {
       lancamentos_financeiros: {
         Row: {
           categoria: string | null
+          centro_custo_id: string | null
           contrato_id: string | null
           corretor_id: string | null
           created_at: string
@@ -1047,6 +1225,7 @@ export type Database = {
           id: string
           imovel_id: string | null
           observacoes: string | null
+          plano_conta_id: string | null
           status: Database["public"]["Enums"]["financeiro_status"]
           tenant_id: string
           tipo: Database["public"]["Enums"]["financeiro_tipo"]
@@ -1055,6 +1234,7 @@ export type Database = {
         }
         Insert: {
           categoria?: string | null
+          centro_custo_id?: string | null
           contrato_id?: string | null
           corretor_id?: string | null
           created_at?: string
@@ -1065,6 +1245,7 @@ export type Database = {
           id?: string
           imovel_id?: string | null
           observacoes?: string | null
+          plano_conta_id?: string | null
           status?: Database["public"]["Enums"]["financeiro_status"]
           tenant_id: string
           tipo: Database["public"]["Enums"]["financeiro_tipo"]
@@ -1073,6 +1254,7 @@ export type Database = {
         }
         Update: {
           categoria?: string | null
+          centro_custo_id?: string | null
           contrato_id?: string | null
           corretor_id?: string | null
           created_at?: string
@@ -1083,6 +1265,7 @@ export type Database = {
           id?: string
           imovel_id?: string | null
           observacoes?: string | null
+          plano_conta_id?: string | null
           status?: Database["public"]["Enums"]["financeiro_status"]
           tenant_id?: string
           tipo?: Database["public"]["Enums"]["financeiro_tipo"]
@@ -1091,10 +1274,24 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "lancamentos_financeiros_centro_custo_id_fkey"
+            columns: ["centro_custo_id"]
+            isOneToOne: false
+            referencedRelation: "centros_custo"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "lancamentos_financeiros_contrato_id_fkey"
             columns: ["contrato_id"]
             isOneToOne: false
             referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lancamentos_financeiros_plano_conta_id_fkey"
+            columns: ["plano_conta_id"]
+            isOneToOne: false
+            referencedRelation: "plano_contas"
             referencedColumns: ["id"]
           },
         ]
@@ -2239,6 +2436,54 @@ export type Database = {
           },
         ]
       }
+      plano_contas: {
+        Row: {
+          ativo: boolean
+          codigo: string
+          created_at: string
+          id: string
+          nome: string
+          parent_id: string | null
+          tenant_id: string
+          tipo: string
+        }
+        Insert: {
+          ativo?: boolean
+          codigo: string
+          created_at?: string
+          id?: string
+          nome: string
+          parent_id?: string | null
+          tenant_id: string
+          tipo: string
+        }
+        Update: {
+          ativo?: boolean
+          codigo?: string
+          created_at?: string
+          id?: string
+          nome?: string
+          parent_id?: string | null
+          tenant_id?: string
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plano_contas_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "plano_contas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plano_contas_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plans: {
         Row: {
           ativo: boolean
@@ -2327,6 +2572,7 @@ export type Database = {
           id: string
           nome: string | null
           telefone: string | null
+          tema_preferido: string
           tenant_id: string | null
           updated_at: string
         }
@@ -2336,6 +2582,7 @@ export type Database = {
           id: string
           nome?: string | null
           telefone?: string | null
+          tema_preferido?: string
           tenant_id?: string | null
           updated_at?: string
         }
@@ -2345,6 +2592,7 @@ export type Database = {
           id?: string
           nome?: string | null
           telefone?: string | null
+          tema_preferido?: string
           tenant_id?: string | null
           updated_at?: string
         }
@@ -2926,6 +3174,7 @@ export type Database = {
           status: Database["public"]["Enums"]["tenant_status"]
           tema: Json
           updated_at: string
+          watermark: Json
         }
         Insert: {
           cnpj?: string | null
@@ -2939,6 +3188,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           tema?: Json
           updated_at?: string
+          watermark?: Json
         }
         Update: {
           cnpj?: string | null
@@ -2952,6 +3202,7 @@ export type Database = {
           status?: Database["public"]["Enums"]["tenant_status"]
           tema?: Json
           updated_at?: string
+          watermark?: Json
         }
         Relationships: [
           {
@@ -2997,6 +3248,8 @@ export type Database = {
       }
       visitas: {
         Row: {
+          checkin_at: string | null
+          checkin_token: string | null
           corretor_id: string | null
           created_at: string
           created_by: string | null
@@ -3005,12 +3258,17 @@ export type Database = {
           id: string
           imovel_id: string
           lead_id: string | null
+          nps_comentario: string | null
+          nps_respondido_at: string | null
+          nps_score: number | null
           observacoes: string | null
           status: Database["public"]["Enums"]["visita_status"]
           tenant_id: string
           updated_at: string
         }
         Insert: {
+          checkin_at?: string | null
+          checkin_token?: string | null
           corretor_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -3019,12 +3277,17 @@ export type Database = {
           id?: string
           imovel_id: string
           lead_id?: string | null
+          nps_comentario?: string | null
+          nps_respondido_at?: string | null
+          nps_score?: number | null
           observacoes?: string | null
           status?: Database["public"]["Enums"]["visita_status"]
           tenant_id: string
           updated_at?: string
         }
         Update: {
+          checkin_at?: string | null
+          checkin_token?: string | null
           corretor_id?: string | null
           created_at?: string
           created_by?: string | null
@@ -3033,6 +3296,9 @@ export type Database = {
           id?: string
           imovel_id?: string
           lead_id?: string | null
+          nps_comentario?: string | null
+          nps_respondido_at?: string | null
+          nps_score?: number | null
           observacoes?: string | null
           status?: Database["public"]["Enums"]["visita_status"]
           tenant_id?: string
@@ -3100,6 +3366,7 @@ export type Database = {
     Functions: {
       assign_lead_round_robin: { Args: { _tenant_id: string }; Returns: string }
       compute_lead_matches: { Args: { _lead_id: string }; Returns: number }
+      cron_snapshot_tenant_usage: { Args: never; Returns: number }
       current_tenant_id: { Args: { _user_id: string }; Returns: string }
       delete_email: {
         Args: { message_id: number; queue_name: string }
@@ -3160,6 +3427,11 @@ export type Database = {
           _tenant_slug: string
         }
         Returns: string
+      }
+      public_visita_checkin: { Args: { _token: string }; Returns: Json }
+      public_visita_nps: {
+        Args: { _comentario: string; _score: number; _token: string }
+        Returns: undefined
       }
       read_email_batch: {
         Args: { batch_size: number; queue_name: string; vt: number }
