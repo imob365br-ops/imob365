@@ -19,6 +19,7 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
+import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
@@ -73,6 +74,11 @@ const AdminTenantsRoute = AdminTenantsRouteImport.update({
   path: '/tenants',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminPlanosRoute = AdminPlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   id: '/imoveis/',
   path: '/imoveis/',
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
+  '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -142,6 +151,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/login'
     | '/signup'
+    | '/admin/planos'
     | '/admin/tenants'
     | '/imovel/$slug'
     | '/admin/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/login'
     | '/signup'
+    | '/admin/planos'
     | '/admin/tenants'
     | '/imovel/$slug'
     | '/admin'
@@ -170,6 +181,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/login'
     | '/signup'
+    | '/admin/planos'
     | '/admin/tenants'
     | '/imovel/$slug'
     | '/admin/'
@@ -261,6 +273,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTenantsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/planos': {
+      id: '/admin/planos'
+      path: '/planos'
+      fullPath: '/admin/planos'
+      preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/app/imoveis/': {
       id: '/app/imoveis/'
       path: '/imoveis'
@@ -286,11 +305,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminPlanosRoute: typeof AdminPlanosRoute
   AdminTenantsRoute: typeof AdminTenantsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminPlanosRoute: AdminPlanosRoute,
   AdminTenantsRoute: AdminTenantsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
