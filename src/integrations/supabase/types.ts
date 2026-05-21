@@ -58,6 +58,91 @@ export type Database = {
           },
         ]
       }
+      cartorio_registros: {
+        Row: {
+          arquivo_url: string | null
+          cartorio_nome: string | null
+          cidade: string | null
+          contrato_id: string | null
+          created_at: string
+          created_by: string | null
+          custas: number | null
+          data_protocolo: string | null
+          data_registro: string | null
+          id: string
+          imovel_id: string | null
+          observacoes: string | null
+          protocolo: string | null
+          status: string
+          tenant_id: string
+          tipo: string
+          uf: string | null
+          updated_at: string
+        }
+        Insert: {
+          arquivo_url?: string | null
+          cartorio_nome?: string | null
+          cidade?: string | null
+          contrato_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          custas?: number | null
+          data_protocolo?: string | null
+          data_registro?: string | null
+          id?: string
+          imovel_id?: string | null
+          observacoes?: string | null
+          protocolo?: string | null
+          status?: string
+          tenant_id: string
+          tipo: string
+          uf?: string | null
+          updated_at?: string
+        }
+        Update: {
+          arquivo_url?: string | null
+          cartorio_nome?: string | null
+          cidade?: string | null
+          contrato_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          custas?: number | null
+          data_protocolo?: string | null
+          data_registro?: string | null
+          id?: string
+          imovel_id?: string | null
+          observacoes?: string | null
+          protocolo?: string | null
+          status?: string
+          tenant_id?: string
+          tipo?: string
+          uf?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cartorio_registros_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cartorio_registros_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cartorio_registros_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       comissoes: {
         Row: {
           contrato_id: string | null
