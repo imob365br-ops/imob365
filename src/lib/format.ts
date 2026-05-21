@@ -53,3 +53,9 @@ export const STATUS_LABEL: Record<string, string> = {
   alugado: "Alugado",
   reservado: "Reservado",
 };
+
+export function formatQuota(n: number | null | undefined): string {
+  if (n == null) return "—";
+  if (n === -1) return "Ilimitado";
+  return String(n);
+}
