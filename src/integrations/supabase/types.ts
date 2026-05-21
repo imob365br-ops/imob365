@@ -178,6 +178,128 @@ export type Database = {
           },
         ]
       }
+      chat_conversations: {
+        Row: {
+          assunto: string | null
+          corretor_user_id: string | null
+          created_at: string
+          id: string
+          imovel_id: string
+          interessado_user_id: string
+          last_message_at: string
+          last_message_preview: string | null
+          last_sender_role: string | null
+          tenant_id: string
+          unread_corretor: number
+          unread_interessado: number
+          updated_at: string
+        }
+        Insert: {
+          assunto?: string | null
+          corretor_user_id?: string | null
+          created_at?: string
+          id?: string
+          imovel_id: string
+          interessado_user_id: string
+          last_message_at?: string
+          last_message_preview?: string | null
+          last_sender_role?: string | null
+          tenant_id: string
+          unread_corretor?: number
+          unread_interessado?: number
+          updated_at?: string
+        }
+        Update: {
+          assunto?: string | null
+          corretor_user_id?: string | null
+          created_at?: string
+          id?: string
+          imovel_id?: string
+          interessado_user_id?: string
+          last_message_at?: string
+          last_message_preview?: string | null
+          last_sender_role?: string | null
+          tenant_id?: string
+          unread_corretor?: number
+          unread_interessado?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          kind: string
+          read_at: string | null
+          sender_role: string
+          sender_user_id: string
+          tenant_id: string
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          sender_role: string
+          sender_user_id: string
+          tenant_id: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          read_at?: string | null
+          sender_role?: string
+          sender_user_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chat_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "chat_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      chat_quick_replies: {
+        Row: {
+          ativo: boolean
+          content: string
+          created_at: string
+          id: string
+          label: string
+          ordem: number
+          tenant_id: string
+        }
+        Insert: {
+          ativo?: boolean
+          content: string
+          created_at?: string
+          id?: string
+          label: string
+          ordem?: number
+          tenant_id: string
+        }
+        Update: {
+          ativo?: boolean
+          content?: string
+          created_at?: string
+          id?: string
+          label?: string
+          ordem?: number
+          tenant_id?: string
+        }
+        Relationships: []
+      }
       checklist_template_itens: {
         Row: {
           etapa: string
