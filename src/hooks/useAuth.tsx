@@ -14,6 +14,7 @@ export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
+  const [tenantId, setTenantId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -22,16 +23,23 @@ export function useAuth() {
       setUser(s?.user ?? null);
       if (s?.user) {
         // defer to avoid recursive call inside callback
-        setTimeout(() => loadRoles(s.user.id), 0);
+        setTimeout(() => {
+          loadRoles(s.user.id);
+          loadProfile(s.user.id);
+        }, 0);
       } else {
         setRoles([]);
+        setTenantId(null);
       }
     });
 
     supabase.auth.getSession().then(({ data: { session: s } }) => {
       setSession(s);
       setUser(s?.user ?? null);
-      if (s?.user) loadRoles(s.user.id);
+      if (s?.user) {
+        loadRoles(s.user.id);
+        loadProfile(s.user.id);
+      }
       setLoading(false);
     });
 
@@ -46,8 +54,17 @@ export function useAuth() {
     setRoles((data ?? []).map((r) => r.role as AppRole));
   }
 
+  async function loadProfile(userId: string) {
+    const { data } = await supabase
+      .from("profiles")
+      .select("tenant_id")
+      .eq("id", userId)
+      .maybeSingle();
+    setTenantId(data?.tenant_id ?? null);
+  }
+
   const isSuperAdmin = roles.includes("super_admin");
   const isAdmin = roles.includes("admin") || isSuperAdmin;
 
-  return { session, user, roles, isSuperAdmin, isAdmin, loading };
+  return { session, user, roles, tenantId, isSuperAdmin, isAdmin, loading };
 }
