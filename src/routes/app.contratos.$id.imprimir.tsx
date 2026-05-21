@@ -73,8 +73,8 @@ function ImprimirContrato() {
     : "—";
 
   const ctx = useMemo<Record<string, string>>(() => {
-    if (!contrato) return {};
-    return {
+    if (!contrato) return {} as Record<string, string>;
+    const out: Record<string, string> = {
       "contrato.numero": contrato.numero ?? `#${contrato.id.slice(0, 8)}`,
       "contrato.tipo": contrato.tipo,
       "contrato.status": contrato.status,
@@ -96,6 +96,7 @@ function ImprimirContrato() {
       "partes.fiador": partesByPapel(partes, "fiador"),
       "partes.testemunha": partesByPapel(partes, "testemunha"),
     };
+    return out;
   }, [contrato, imovel, tenant, partes, enderecoImovel]);
 
   const template = templates.find((t) => t.id === templateId);
