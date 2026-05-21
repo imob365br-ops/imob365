@@ -904,6 +904,108 @@ export type Database = {
           },
         ]
       }
+      tenant_pages: {
+        Row: {
+          conteudo_html: string
+          created_at: string
+          id: string
+          meta_description: string | null
+          ordem: number
+          publicada: boolean
+          slug: string
+          tenant_id: string
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          conteudo_html?: string
+          created_at?: string
+          id?: string
+          meta_description?: string | null
+          ordem?: number
+          publicada?: boolean
+          slug: string
+          tenant_id: string
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          conteudo_html?: string
+          created_at?: string
+          id?: string
+          meta_description?: string | null
+          ordem?: number
+          publicada?: boolean
+          slug?: string
+          tenant_id?: string
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tenant_site_settings: {
+        Row: {
+          contato_email: string | null
+          contato_telefone: string | null
+          contato_whatsapp: string | null
+          cor_destaque: string | null
+          created_at: string
+          endereco: string | null
+          facebook_url: string | null
+          hero_cta_label: string | null
+          hero_subtitulo: string | null
+          hero_titulo: string | null
+          instagram_url: string | null
+          linkedin_url: string | null
+          meta_description: string | null
+          publicado: boolean
+          sobre_html: string | null
+          tenant_id: string
+          updated_at: string
+          youtube_url: string | null
+        }
+        Insert: {
+          contato_email?: string | null
+          contato_telefone?: string | null
+          contato_whatsapp?: string | null
+          cor_destaque?: string | null
+          created_at?: string
+          endereco?: string | null
+          facebook_url?: string | null
+          hero_cta_label?: string | null
+          hero_subtitulo?: string | null
+          hero_titulo?: string | null
+          instagram_url?: string | null
+          linkedin_url?: string | null
+          meta_description?: string | null
+          publicado?: boolean
+          sobre_html?: string | null
+          tenant_id: string
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Update: {
+          contato_email?: string | null
+          contato_telefone?: string | null
+          contato_whatsapp?: string | null
+          cor_destaque?: string | null
+          created_at?: string
+          endereco?: string | null
+          facebook_url?: string | null
+          hero_cta_label?: string | null
+          hero_subtitulo?: string | null
+          hero_titulo?: string | null
+          instagram_url?: string | null
+          linkedin_url?: string | null
+          meta_description?: string | null
+          publicado?: boolean
+          sobre_html?: string | null
+          tenant_id?: string
+          updated_at?: string
+          youtube_url?: string | null
+        }
+        Relationships: []
+      }
       tenants: {
         Row: {
           cnpj: string | null
