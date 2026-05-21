@@ -115,10 +115,10 @@ export const getRelatorios = createServerFn({ method: "POST" })
     const isThisMonth = (iso: string | null) =>
       iso ? new Date(iso) >= firstOfMonth && new Date(iso) <= now : false;
     const receita_mes = lanc
-      .filter((l) => l.tipo === "entrada" && l.status === "pago" && isThisMonth(l.data_pagamento))
+      .filter((l) => l.tipo === "receita" && l.status === "pago" && isThisMonth(l.data_pagamento))
       .reduce((s, l) => s + Number(l.valor ?? 0), 0);
     const despesa_mes = lanc
-      .filter((l) => l.tipo === "saida" && l.status === "pago" && isThisMonth(l.data_pagamento))
+      .filter((l) => l.tipo === "despesa" && l.status === "pago" && isThisMonth(l.data_pagamento))
       .reduce((s, l) => s + Number(l.valor ?? 0), 0);
     const pendente_total = lanc
       .filter((l) => l.status === "pendente")
@@ -153,8 +153,8 @@ export const getRelatorios = createServerFn({ method: "POST" })
       const k = ymKey(new Date(ref as string));
       const bucket = monthMap.get(k);
       if (!bucket) continue;
-      if (l.tipo === "entrada") bucket.entradas += Number(l.valor ?? 0);
-      else if (l.tipo === "saida") bucket.saidas += Number(l.valor ?? 0);
+      if (l.tipo === "receita") bucket.entradas += Number(l.valor ?? 0);
+      else if (l.tipo === "despesa") bucket.saidas += Number(l.valor ?? 0);
     }
     const financeiro_por_mes = Array.from(monthMap.entries()).map(([mes, v]) => ({
       mes,
