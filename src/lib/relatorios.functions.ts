@@ -108,7 +108,7 @@ export const getRelatorios = createServerFn({ method: "POST" })
 
     // Contratos
     const contratos_abertos = contratos.filter((c) =>
-      ["rascunho", "em_negociacao", "assinado", "ativo"].includes(c.status as string),
+      ["rascunho", "ativo"].includes(c.status as string),
     ).length;
 
     // Financeiro mês atual
