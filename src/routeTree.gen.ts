@@ -50,6 +50,7 @@ import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.confi
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
+import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -259,6 +260,12 @@ const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
     path: '/api/public/feeds/$tenantSlug/vrsync.xml',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicFeedsTenantSlugOlxDotxmlRoute =
+  ApiPublicFeedsTenantSlugOlxDotxmlRouteImport.update({
+    id: '/api/public/feeds/$tenantSlug/olx.xml',
+    path: '/api/public/feeds/$tenantSlug/olx.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByFullPath {
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
+  '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesByTo {
@@ -341,6 +349,7 @@ export interface FileRoutesByTo {
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
+  '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRoutesById {
@@ -385,6 +394,7 @@ export interface FileRoutesById {
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
+  '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 export interface FileRouteTypes {
@@ -430,6 +440,7 @@ export interface FileRouteTypes {
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
     | '/site/$slug/p/$pageSlug'
+    | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -470,6 +481,7 @@ export interface FileRouteTypes {
     | '/app/leads'
     | '/app/contratos/$id/imprimir'
     | '/site/$slug/p/$pageSlug'
+    | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   id:
     | '__root__'
@@ -513,6 +525,7 @@ export interface FileRouteTypes {
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
     | '/site/$slug/p/$pageSlug'
+    | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
   fileRoutesById: FileRoutesById
 }
@@ -526,6 +539,7 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  ApiPublicFeedsTenantSlugOlxDotxmlRoute: typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 
@@ -818,6 +832,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/feeds/$tenantSlug/olx.xml': {
+      id: '/api/public/feeds/$tenantSlug/olx.xml'
+      path: '/api/public/feeds/$tenantSlug/olx.xml'
+      fullPath: '/api/public/feeds/$tenantSlug/olx.xml'
+      preLoaderRoute: typeof ApiPublicFeedsTenantSlugOlxDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -938,9 +959,21 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  ApiPublicFeedsTenantSlugOlxDotxmlRoute:
+    ApiPublicFeedsTenantSlugOlxDotxmlRoute,
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
     ApiPublicFeedsTenantSlugVrsyncDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
