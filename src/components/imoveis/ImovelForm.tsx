@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FINALIDADE_LABEL, STATUS_LABEL, TIPO_LABEL, slugify } from "@/lib/format";
+import { CheckCircle2, FileText, Globe } from "lucide-react";
 
 export type ImovelFormData = {
   titulo: string;
@@ -78,13 +79,16 @@ export function ImovelForm({
   onSubmit,
   submitLabel,
   submitting,
+  mode = "create",
 }: {
   initial?: Partial<ImovelFormData>;
-  onSubmit: (data: ImovelFormData) => Promise<void> | void;
+  onSubmit: (data: ImovelFormData, action: "save" | "publish" | "unpublish") => Promise<void> | void;
   submitLabel: string;
   submitting?: boolean;
+  mode?: "create" | "edit";
 }) {
   const [data, setData] = useState<ImovelFormData>({ ...emptyImovel, ...initial });
+  const [pendingAction, setPendingAction] = useState<"save" | "publish" | "unpublish" | null>(null);
 
   function update<K extends keyof ImovelFormData>(k: K, v: ImovelFormData[K]) {
     setData((d) => ({ ...d, [k]: v }));
@@ -107,14 +111,24 @@ export function ImovelForm({
     } catch {/* silent */}
   }
 
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    const payload = { ...data, slug: data.slug || slugify(data.titulo) };
-    onSubmit(payload);
+  function submitWith(action: "save" | "publish" | "unpublish", e?: FormEvent) {
+    e?.preventDefault();
+    let payload: ImovelFormData = { ...data, slug: data.slug || slugify(data.titulo) };
+    if (action === "publish") {
+      payload = { ...payload, publicado: true, status: "ativo" };
+      setData(payload);
+    } else if (action === "unpublish") {
+      payload = { ...payload, publicado: false, status: payload.status === "ativo" ? "inativo" : payload.status };
+      setData(payload);
+    }
+    setPendingAction(action);
+    onSubmit(payload, action);
   }
 
+  const isPublished = data.publicado && data.status === "ativo";
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={(e) => submitWith(mode === "create" ? "save" : "save", e)} className="space-y-8">
       <Section title="Informações principais">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Título *">
@@ -224,28 +238,65 @@ export function ImovelForm({
         </div>
       </Section>
 
-      <Section title="Publicação">
-        <div className="grid gap-4 md:grid-cols-2">
-          <Field label="Status">
-            <Select value={data.status} onValueChange={(v) => update("status", v)}>
-              <SelectTrigger><SelectValue /></SelectTrigger>
-              <SelectContent>
-                {Object.entries(STATUS_LABEL).map(([k, v]) => (
-                  <SelectItem key={k} value={k}>{v}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-          <div className="flex items-end">
-            <Toggle label="Publicar no site público" checked={data.publicado} onChange={(v) => update("publicado", v)} />
+      <Section title="Situação do imóvel">
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-background p-3">
+          <div className={`flex h-9 w-9 items-center justify-center rounded-full ${isPublished ? "bg-emerald-500/15 text-emerald-600" : "bg-muted text-muted-foreground"}`}>
+            {isPublished ? <CheckCircle2 className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-medium">
+              {isPublished ? "Publicado no site público" : "Rascunho — não aparece no site"}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {isPublished
+                ? "Visível para visitantes em /buscar e na página do imóvel."
+                : "Conclua o preenchimento e clique em Publicar para tornar visível."}
+            </p>
           </div>
         </div>
+        <Field label="Status comercial (avançado)">
+          <Select value={data.status} onValueChange={(v) => update("status", v)}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              {Object.entries(STATUS_LABEL).map(([k, v]) => (
+                <SelectItem key={k} value={k}>{v}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Use para marcar como vendido, alugado ou reservado. Imóveis publicados precisam estar com status "Ativo".
+          </p>
+        </Field>
       </Section>
 
-      <div className="flex justify-end gap-3">
-        <Button type="submit" disabled={submitting}>
-          {submitting ? "Salvando…" : submitLabel}
+      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-border bg-card/95 p-4 shadow-lg backdrop-blur">
+        <Button
+          type="button"
+          variant="outline"
+          disabled={submitting}
+          onClick={() => submitWith("save")}
+        >
+          {submitting && pendingAction === "save" ? "Salvando…" : mode === "create" ? "Salvar rascunho" : "Salvar alterações"}
         </Button>
+        {isPublished ? (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={submitting}
+            onClick={() => submitWith("unpublish")}
+          >
+            {submitting && pendingAction === "unpublish" ? "Despublicando…" : "Despublicar"}
+          </Button>
+        ) : (
+          <Button
+            type="button"
+            disabled={submitting}
+            onClick={() => submitWith("publish")}
+          >
+            <Globe className="mr-2 h-4 w-4" />
+            {submitting && pendingAction === "publish" ? "Publicando…" : "Publicar imóvel"}
+          </Button>
+        )}
       </div>
     </form>
   );
