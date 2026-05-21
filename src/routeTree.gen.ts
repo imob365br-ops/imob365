@@ -21,6 +21,7 @@ import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
+import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 
@@ -84,6 +85,11 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   path: '/imoveis/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
+  id: '/corretores/',
+  path: '/corretores/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
   id: '/imoveis/novo',
   path: '/imoveis/novo',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/app/': typeof AppIndexRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesByTo {
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/app': typeof AppIndexRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores': typeof AppCorretoresIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesById {
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/app/': typeof AppIndexRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRouteTypes {
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/app/'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores/'
     | '/app/imoveis/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores'
     | '/app/imoveis'
   id:
     | '__root__'
@@ -188,6 +199,7 @@ export interface FileRouteTypes {
     | '/app/'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores/'
     | '/app/imoveis/'
   fileRoutesById: FileRoutesById
 }
@@ -287,6 +299,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/corretores/': {
+      id: '/app/corretores/'
+      path: '/corretores'
+      fullPath: '/app/corretores/'
+      preLoaderRoute: typeof AppCorretoresIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/imoveis/novo': {
       id: '/app/imoveis/novo'
       path: '/imoveis/novo'
@@ -322,6 +341,7 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
+  AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
 }
 
@@ -329,6 +349,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
+  AppCorretoresIndexRoute: AppCorretoresIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
 }
 
@@ -346,3 +367,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
