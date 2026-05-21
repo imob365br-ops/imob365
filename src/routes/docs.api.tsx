@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Code2 } from "lucide-react";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 export const Route = createFileRoute("/docs/api")({
   head: () => ({
@@ -34,14 +35,16 @@ function Code({ children }: { children: string }) {
 
 function ApiDocsPage() {
   return (
-    <div className="mx-auto max-w-3xl p-8">
-      <header className="flex items-center gap-3">
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-3xl p-8">
+        <header className="flex items-center gap-3">
         <Code2 className="h-7 w-7 text-primary" />
         <div>
           <h1 className="text-3xl font-bold tracking-tight">API pública v1</h1>
           <p className="text-sm text-muted-foreground">REST · JSON · autenticação por chave de API</p>
         </div>
-      </header>
+        </header>
 
       <section className="mt-8 space-y-3 text-sm">
         <h2 className="text-lg font-semibold">Autenticação</h2>
@@ -113,6 +116,8 @@ function ApiDocsPage() {
           <li>Webhooks: responda com 2xx em até 10s; falhas são re-tentadas.</li>
         </ul>
       </section>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

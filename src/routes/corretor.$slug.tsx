@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Mail, Phone, MessageCircle, MapPin, BadgeCheck } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
 import { supabase } from "@/integrations/supabase/client";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
 
 export const Route = createFileRoute("/corretor/$slug")({
@@ -97,12 +97,7 @@ function CorretorPublic() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/"><Logo /></Link>
-          <Link to="/buscar" className="text-sm text-muted-foreground hover:text-foreground">Buscar imóveis</Link>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-10">
         <div className="grid gap-10 lg:grid-cols-[280px_1fr]">
           <aside className="h-fit rounded-xl border border-border bg-card p-6 text-center">

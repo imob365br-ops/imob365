@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { Calculator, Home, Wallet } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 export const Route = createFileRoute("/calculadoras")({
   component: CalculadorasPage,
@@ -13,16 +14,20 @@ const brl = (v: number) => new Intl.NumberFormat("pt-BR", { style: "currency", c
 
 function CalculadorasPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-12">
-      <header className="mb-8 text-center">
-        <h1 className="text-3xl font-bold tracking-tight">Calculadoras imobiliárias</h1>
-        <p className="mt-2 text-sm text-muted-foreground">Ferramentas gratuitas para você planejar a compra ou a mudança.</p>
-      </header>
-      <div className="grid gap-6 md:grid-cols-2">
-        <ItbiCalc />
-        <FinanciamentoCalc />
-        <MudancaCalc />
-      </div>
+    <div className="min-h-screen bg-background">
+      <SiteHeader />
+      <main className="mx-auto max-w-5xl px-6 py-12">
+        <header className="mb-8 text-center">
+          <h1 className="text-3xl font-bold tracking-tight">Calculadoras imobiliárias</h1>
+          <p className="mt-2 text-sm text-muted-foreground">Ferramentas gratuitas para você planejar a compra ou a mudança.</p>
+        </header>
+        <div className="grid gap-6 md:grid-cols-2">
+          <ItbiCalc />
+          <FinanciamentoCalc />
+          <MudancaCalc />
+        </div>
+      </main>
+      <SiteFooter />
     </div>
   );
 }
