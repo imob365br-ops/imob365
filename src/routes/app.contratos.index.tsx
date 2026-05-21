@@ -57,8 +57,8 @@ function ContratosList() {
     <div className="p-8">
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Contratos</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Gestão de contratos de venda e locação.</p>
+          <h1 className="text-3xl font-bold tracking-tight">Jurídico</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Gestão de contratos de venda, locação, parceria e outros instrumentos jurídicos.</p>
         </div>
         <div className="flex gap-2">
           <Link to="/app/contratos/modelos">

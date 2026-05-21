@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, Plus, Trash2, FileText } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, FileText, BookOpen, Sparkles } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -9,12 +9,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { BUILTIN_TEMPLATES, type BuiltinTemplate } from "@/lib/contractTemplatesLibrary";
 
 export const Route = createFileRoute("/app/contratos/modelos")({
   component: ModelosPage,
 });
 
-const TIPOS = ["venda", "locacao", "permuta", "outro"] as const;
+const TIPOS = ["venda", "locacao", "permuta", "parceria", "administracao", "prestacao_servico", "outro"] as const;
 
 type Template = {
   id: string;
@@ -36,6 +37,8 @@ function ModelosPage() {
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<Template | null>(null);
   const [saving, setSaving] = useState(false);
+  const [showLibrary, setShowLibrary] = useState(false);
+  const [cloning, setCloning] = useState<string | null>(null);
 
   async function load() {
     setLoading(true);
@@ -92,10 +95,27 @@ function ModelosPage() {
     load();
   }
 
+  async function useBuiltin(tpl: BuiltinTemplate) {
+    if (!tenantId) return;
+    setCloning(tpl.slug);
+    const { error } = await supabase.from("contrato_templates").insert({
+      tenant_id: tenantId,
+      nome: tpl.nome,
+      tipo: tpl.tipo as any,
+      conteudo: tpl.conteudo,
+      ativo: true,
+      created_by: user?.id,
+    });
+    setCloning(null);
+    if (error) return toast.error(error.message);
+    toast.success(`"${tpl.nome}" adicionado aos seus modelos`);
+    load();
+  }
+
   return (
     <div className="p-8">
       <Link to="/app/contratos" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> Voltar para Contratos
+        <ArrowLeft className="h-4 w-4" /> Voltar para Jurídico
       </Link>
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
@@ -103,9 +123,44 @@ function ModelosPage() {
           <p className="mt-1 text-sm text-muted-foreground">Templates reutilizáveis para geração de documentos.</p>
         </div>
         {!editing && (
-          <Button onClick={novo}><Plus className="mr-2 h-4 w-4" /> Novo modelo</Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => setShowLibrary((v) => !v)}>
+              <BookOpen className="mr-2 h-4 w-4" /> {showLibrary ? "Fechar biblioteca" : "Biblioteca de modelos"}
+            </Button>
+            <Button onClick={novo}><Plus className="mr-2 h-4 w-4" /> Novo modelo</Button>
+          </div>
         )}
       </header>
+
+      {!editing && showLibrary && (
+        <section className="mb-8 rounded-xl border border-border bg-muted/30 p-6">
+          <div className="mb-4 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-primary" />
+            <h2 className="text-lg font-semibold">Biblioteca de modelos prontos</h2>
+          </div>
+          <p className="mb-4 text-sm text-muted-foreground">
+            Modelos jurídicos pré-elaborados para imobiliárias. Clique em "Usar este modelo" para clonar para a sua conta — você poderá editar livremente depois.
+          </p>
+          <div className="grid gap-3 md:grid-cols-2">
+            {BUILTIN_TEMPLATES.map((tpl) => (
+              <div key={tpl.slug} className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="font-medium">{tpl.nome}</div>
+                    <Badge variant="secondary" className="mt-1 capitalize">{tpl.tipo.replace("_", " ")}</Badge>
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">{tpl.descricao}</p>
+                <div className="mt-1 flex justify-end">
+                  <Button size="sm" variant="outline" disabled={cloning === tpl.slug} onClick={() => useBuiltin(tpl)}>
+                    {cloning === tpl.slug ? "Adicionando…" : "Usar este modelo"}
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {editing ? (
         <form onSubmit={save} className="max-w-4xl space-y-4 rounded-xl border border-border bg-card p-6">
