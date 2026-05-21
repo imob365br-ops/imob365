@@ -44,9 +44,12 @@ import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id
 import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.novo'
 import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.modelos'
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
+import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
+import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
+import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
@@ -231,6 +234,12 @@ const AppContratosIdRoute = AppContratosIdRouteImport.update({
   path: '/contratos/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppConfiguracoesWebhooksRoute =
+  AppConfiguracoesWebhooksRouteImport.update({
+    id: '/webhooks',
+    path: '/webhooks',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesModulosRoute = AppConfiguracoesModulosRouteImport.update({
   id: '/modulos',
   path: '/modulos',
@@ -245,6 +254,17 @@ const AppConfiguracoesImobiliariaRoute =
 const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
+const AppConfiguracoesDominiosRoute =
+  AppConfiguracoesDominiosRouteImport.update({
+    id: '/dominios',
+    path: '/dominios',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
+const AppConfiguracoesCamposRoute = AppConfiguracoesCamposRouteImport.update({
+  id: '/campos',
+  path: '/campos',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
 const AppConfiguracoesBrandingRoute =
@@ -311,9 +331,12 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
@@ -356,9 +379,12 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
@@ -405,9 +431,12 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
+  '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
+  '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
   '/app/contratos/modelos': typeof AppContratosModelosRoute
   '/app/contratos/novo': typeof AppContratosNovoRoute
@@ -455,9 +484,12 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/app/'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/campos'
+    | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
     | '/app/contratos/novo'
@@ -500,9 +532,12 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/campos'
+    | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
     | '/app/contratos/novo'
@@ -548,9 +583,12 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/app/'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/campos'
+    | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/modulos'
+    | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
     | '/app/contratos/modelos'
     | '/app/contratos/novo'
@@ -842,6 +880,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppContratosIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/configuracoes/webhooks': {
+      id: '/app/configuracoes/webhooks'
+      path: '/webhooks'
+      fullPath: '/app/configuracoes/webhooks'
+      preLoaderRoute: typeof AppConfiguracoesWebhooksRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/modulos': {
       id: '/app/configuracoes/modulos'
       path: '/modulos'
@@ -861,6 +906,20 @@ declare module '@tanstack/react-router' {
       path: '/equipe'
       fullPath: '/app/configuracoes/equipe'
       preLoaderRoute: typeof AppConfiguracoesEquipeRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/dominios': {
+      id: '/app/configuracoes/dominios'
+      path: '/dominios'
+      fullPath: '/app/configuracoes/dominios'
+      preLoaderRoute: typeof AppConfiguracoesDominiosRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/campos': {
+      id: '/app/configuracoes/campos'
+      path: '/campos'
+      fullPath: '/app/configuracoes/campos'
+      preLoaderRoute: typeof AppConfiguracoesCamposRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/app/configuracoes/branding': {
@@ -938,17 +997,23 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppConfiguracoesRouteChildren {
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
+  AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
+  AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
+  AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
 }
 
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
+  AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
+  AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
+  AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
 }
 
