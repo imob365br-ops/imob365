@@ -22,6 +22,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as SiteSlugRouteImport } from './routes/site.$slug'
+import { Route as QueroAnunciarTenantSlugRouteImport } from './routes/quero-anunciar.$tenantSlug'
 import { Route as LSlugRouteImport } from './routes/l.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
@@ -38,6 +39,7 @@ import { Route as AppCartoriosRouteImport } from './routes/app.cartorios'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
+import { Route as AdminLimitesRouteImport } from './routes/admin.limites'
 import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
 import { Route as AdminFlagsRouteImport } from './routes/admin.flags'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
@@ -158,6 +160,11 @@ const SiteSlugRoute = SiteSlugRouteImport.update({
   path: '/site/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QueroAnunciarTenantSlugRoute = QueroAnunciarTenantSlugRouteImport.update({
+  id: '/quero-anunciar/$tenantSlug',
+  path: '/quero-anunciar/$tenantSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LSlugRoute = LSlugRouteImport.update({
   id: '/l/$slug',
   path: '/l/$slug',
@@ -236,6 +243,11 @@ const AdminPlanosRoute = AdminPlanosRouteImport.update({
 const AdminModulosRoute = AdminModulosRouteImport.update({
   id: '/modulos',
   path: '/modulos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLimitesRoute = AdminLimitesRouteImport.update({
+  id: '/limites',
+  path: '/limites',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminIntegracoesRoute = AdminIntegracoesRouteImport.update({
@@ -538,6 +550,7 @@ export interface FileRoutesByFullPath {
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -554,6 +567,7 @@ export interface FileRoutesByFullPath {
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -621,6 +635,7 @@ export interface FileRoutesByTo {
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -636,6 +651,7 @@ export interface FileRoutesByTo {
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
@@ -706,6 +722,7 @@ export interface FileRoutesById {
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -722,6 +739,7 @@ export interface FileRoutesById {
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -793,6 +811,7 @@ export interface FileRouteTypes {
     | '/admin/emails'
     | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
@@ -809,6 +828,7 @@ export interface FileRouteTypes {
     | '/docs/api'
     | '/imovel/$slug'
     | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
@@ -876,6 +896,7 @@ export interface FileRouteTypes {
     | '/admin/emails'
     | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
@@ -891,6 +912,7 @@ export interface FileRouteTypes {
     | '/docs/api'
     | '/imovel/$slug'
     | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin'
     | '/app'
@@ -960,6 +982,7 @@ export interface FileRouteTypes {
     | '/admin/emails'
     | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
@@ -976,6 +999,7 @@ export interface FileRouteTypes {
     | '/docs/api'
     | '/imovel/$slug'
     | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
@@ -1047,6 +1071,7 @@ export interface RootRouteChildren {
   DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   LSlugRoute: typeof LSlugRoute
+  QueroAnunciarTenantSlugRoute: typeof QueroAnunciarTenantSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
@@ -1151,6 +1176,13 @@ declare module '@tanstack/react-router' {
       path: '/site/$slug'
       fullPath: '/site/$slug'
       preLoaderRoute: typeof SiteSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quero-anunciar/$tenantSlug': {
+      id: '/quero-anunciar/$tenantSlug'
+      path: '/quero-anunciar/$tenantSlug'
+      fullPath: '/quero-anunciar/$tenantSlug'
+      preLoaderRoute: typeof QueroAnunciarTenantSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/l/$slug': {
@@ -1263,6 +1295,13 @@ declare module '@tanstack/react-router' {
       path: '/modulos'
       fullPath: '/admin/modulos'
       preLoaderRoute: typeof AdminModulosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/limites': {
+      id: '/admin/limites'
+      path: '/limites'
+      fullPath: '/admin/limites'
+      preLoaderRoute: typeof AdminLimitesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/integracoes': {
@@ -1651,6 +1690,7 @@ interface AdminRouteChildren {
   AdminEmailsRoute: typeof AdminEmailsRoute
   AdminFlagsRoute: typeof AdminFlagsRoute
   AdminIntegracoesRoute: typeof AdminIntegracoesRoute
+  AdminLimitesRoute: typeof AdminLimitesRoute
   AdminModulosRoute: typeof AdminModulosRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
   AdminTenantsRoute: typeof AdminTenantsRoute
@@ -1662,6 +1702,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminEmailsRoute: AdminEmailsRoute,
   AdminFlagsRoute: AdminFlagsRoute,
   AdminIntegracoesRoute: AdminIntegracoesRoute,
+  AdminLimitesRoute: AdminLimitesRoute,
   AdminModulosRoute: AdminModulosRoute,
   AdminPlanosRoute: AdminPlanosRoute,
   AdminTenantsRoute: AdminTenantsRoute,
@@ -1821,6 +1862,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   LSlugRoute: LSlugRoute,
+  QueroAnunciarTenantSlugRoute: QueroAnunciarTenantSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
@@ -1839,3 +1881,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
