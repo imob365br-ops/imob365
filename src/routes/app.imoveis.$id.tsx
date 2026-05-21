@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ImovelForm, type ImovelFormData } from "@/components/imoveis/ImovelForm";
+import { ImovelHistorico } from "@/components/imoveis/ImovelHistorico";
 import { slugify } from "@/lib/format";
 import { toast } from "sonner";
 
