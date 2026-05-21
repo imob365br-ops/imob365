@@ -14,6 +14,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { salvarBusca } from "@/lib/buscas-salvas.functions";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
+import { FavoritoButton } from "@/components/FavoritoButton";
 
 const MapaImoveis = lazy(() => import("@/components/MapaImoveis"));
 
@@ -301,12 +302,13 @@ function Buscar() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((i: any) => (
                 <Link key={i.id} to="/imovel/$slug" params={{ slug: i.slug }} className="group overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg">
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                     {i.capa ? (
                       <img src={publicUrl(i.capa)!} alt={i.titulo} className="h-full w-full object-cover transition-transform group-hover:scale-105" />
                     ) : (
                       <div className="flex h-full items-center justify-center text-xs text-muted-foreground">Sem foto</div>
                     )}
+                    <FavoritoButton imovelId={i.id} className="absolute right-2 top-2 shadow-sm" />
                   </div>
                   <div className="p-4">
                     <div className="flex items-center gap-2 text-xs">
