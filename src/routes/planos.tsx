@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Check, Sparkles } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL } from "@/lib/format";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 export const Route = createFileRoute("/planos")({
   head: () => ({
@@ -71,21 +71,7 @@ function PlanosPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/"><Logo className="h-9 w-auto" /></Link>
-          <nav className="hidden items-center gap-8 text-sm md:flex">
-            <Link to="/" hash="recursos" className="text-muted-foreground hover:text-foreground">Recursos</Link>
-            <Link to="/" hash="modulos" className="text-muted-foreground hover:text-foreground">Módulos</Link>
-            <Link to="/planos" className="text-foreground font-medium">Planos</Link>
-            <Link to="/buscar" className="text-muted-foreground hover:text-foreground">Buscar imóveis</Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <Link to="/login"><Button variant="ghost" size="sm">Entrar</Button></Link>
-            <Link to="/signup"><Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">Criar conta</Button></Link>
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklab,_var(--primary)_18%,_transparent),_transparent_60%)]" />
@@ -157,19 +143,7 @@ function PlanosPage() {
         </div>
       </section>
 
-      <footer className="border-t border-border bg-secondary text-secondary-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-center">
-          <div>
-            <Logo className="h-9 w-auto" variant="white" />
-            <p className="mt-2 text-sm opacity-70">© {new Date().getFullYear()} imob365. Todos os direitos reservados.</p>
-          </div>
-          <nav className="flex flex-wrap gap-6 text-sm opacity-80">
-            <Link to="/planos">Planos</Link>
-            <Link to="/" hash="modulos">Módulos</Link>
-            <Link to="/login">Entrar</Link>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
