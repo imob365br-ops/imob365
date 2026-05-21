@@ -25,6 +25,18 @@ export type RelatoriosData = {
   financeiro_por_mes: { mes: string; entradas: number; saidas: number }[];
   ranking_corretores: { corretor: string; leads: number; ganhos: number }[];
   imoveis_por_tipo: { tipo: string; count: number }[];
+  funil_conversao: {
+    etapa: string;
+    label: string;
+    count: number;
+    pct_acumulado: number;
+    conversao_proxima: number | null;
+  }[];
+  tempo_medio_dias: {
+    ate_contato: number | null;
+    ate_visita: number | null;
+    ate_ganho: number | null;
+  };
 };
 
 function startOfDay(d: Date) {
@@ -129,6 +141,48 @@ export const getRelatorios = createServerFn({ method: "POST" })
     for (const l of leads) funilMap.set(l.status as string, (funilMap.get(l.status as string) ?? 0) + 1);
     const funil = Array.from(funilMap.entries()).map(([status, count]) => ({ status, count }));
 
+    // Funil de conversão acumulado (lead que chegou em uma etapa = passou por todas anteriores)
+    const ORDEM = ["novo", "contato", "visita", "proposta", "ganho"] as const;
+    const LABEL: Record<string, string> = {
+      novo: "Novo",
+      contato: "Em contato",
+      visita: "Visita",
+      proposta: "Proposta",
+      ganho: "Ganho",
+    };
+    // ranking de status (perdido fica fora do funil)
+    const rank = (s: string) => ORDEM.indexOf(s as any);
+    const counts = ORDEM.map((etapa) =>
+      leads.filter((l) => l.status !== "perdido" && rank(l.status as string) >= rank(etapa)).length,
+    );
+    const topo = counts[0] || 0;
+    const funil_conversao = ORDEM.map((etapa, i) => ({
+      etapa,
+      label: LABEL[etapa],
+      count: counts[i],
+      pct_acumulado: topo > 0 ? Math.round((counts[i] / topo) * 100) : 0,
+      conversao_proxima:
+        i < ORDEM.length - 1 && counts[i] > 0
+          ? Math.round((counts[i + 1] / counts[i]) * 100)
+          : null,
+    }));
+
+    // Tempo médio (dias) — usa ganho_em quando disponível
+    const diffDays = (a: string, b: string) =>
+      (new Date(b).getTime() - new Date(a).getTime()) / 86400000;
+    const ganhos = leads.filter((l) => l.status === "ganho" && (l as any).ganho_em);
+    const avg = (arr: number[]) =>
+      arr.length ? Math.round((arr.reduce((s, x) => s + x, 0) / arr.length) * 10) / 10 : null;
+    const tempo_medio_dias = {
+      ate_contato: avg(
+        leads
+          .filter((l) => rank(l.status as string) >= 1 && (l as any).last_contact_at)
+          .map((l) => diffDays(l.created_at as string, (l as any).last_contact_at)),
+      ),
+      ate_visita: null, // sem timestamp dedicado
+      ate_ganho: avg(ganhos.map((l) => diffDays(l.created_at as string, (l as any).ganho_em))),
+    };
+
     // Leads por dia (últimos N dias)
     const dayMap = new Map<string, number>();
     for (let i = data.periodoDias - 1; i >= 0; i--) {
@@ -210,5 +264,7 @@ export const getRelatorios = createServerFn({ method: "POST" })
       financeiro_por_mes,
       ranking_corretores,
       imoveis_por_tipo,
+      funil_conversao,
+      tempo_medio_dias,
     };
   });
