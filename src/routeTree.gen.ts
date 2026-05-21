@@ -53,6 +53,7 @@ import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
 import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
+import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
@@ -291,6 +292,12 @@ const AppConfiguracoesModulosRoute = AppConfiguracoesModulosRouteImport.update({
   path: '/modulos',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesImportarRoute =
+  AppConfiguracoesImportarRouteImport.update({
+    id: '/importar',
+    path: '/importar',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesImobiliariaRoute =
   AppConfiguracoesImobiliariaRouteImport.update({
     id: '/imobiliaria',
@@ -405,6 +412,7 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
@@ -463,6 +471,7 @@ export interface FileRoutesByTo {
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
@@ -525,6 +534,7 @@ export interface FileRoutesById {
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
@@ -588,6 +598,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
@@ -646,6 +657,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
@@ -707,6 +719,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/webhooks'
@@ -1069,6 +1082,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesModulosRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/importar': {
+      id: '/app/configuracoes/importar'
+      path: '/importar'
+      fullPath: '/app/configuracoes/importar'
+      preLoaderRoute: typeof AppConfiguracoesImportarRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/imobiliaria': {
       id: '/app/configuracoes/imobiliaria'
       path: '/imobiliaria'
@@ -1206,6 +1226,7 @@ interface AppConfiguracoesRouteChildren {
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
+  AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
   AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
@@ -1219,6 +1240,7 @@ const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
+  AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
   AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
