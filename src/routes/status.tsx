@@ -54,11 +54,11 @@ function StatusPage() {
 
       {data && (
         <div className="mt-6 space-y-2">
-          {Object.entries(data.checks as Record<string, any>).map(([k, v]) => (
+          {Object.entries((data.checks ?? {}) as Record<string, any>).map(([k, v]: [string, any]) => (
             <div key={k} className="flex items-center justify-between rounded-xl border border-border bg-card p-4">
               <span className="font-medium capitalize">{k}</span>
               <span className={v.status === "ok" ? "text-emerald-600" : "text-rose-600"}>
-                {v.status === "ok" ? "operacional" : v.error ?? "erro"}
+                {v.status === "ok" ? "operacional" : (v.error || "erro")}
               </span>
             </div>
           ))}
