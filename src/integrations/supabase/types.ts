@@ -1811,7 +1811,14 @@ export type Database = {
         | "atendente"
       comissao_status: "a_pagar" | "paga" | "cancelada"
       contrato_status: "rascunho" | "ativo" | "encerrado" | "cancelado"
-      contrato_tipo: "venda" | "locacao" | "permuta" | "outro"
+      contrato_tipo:
+        | "venda"
+        | "locacao"
+        | "permuta"
+        | "outro"
+        | "parceria"
+        | "administracao"
+        | "prestacao_servico"
       financeiro_status: "pendente" | "pago" | "atrasado" | "cancelado"
       financeiro_tipo: "receita" | "despesa"
       imovel_finalidade: "venda" | "aluguel" | "temporada"
@@ -2014,7 +2021,15 @@ export const Constants = {
       ],
       comissao_status: ["a_pagar", "paga", "cancelada"],
       contrato_status: ["rascunho", "ativo", "encerrado", "cancelado"],
-      contrato_tipo: ["venda", "locacao", "permuta", "outro"],
+      contrato_tipo: [
+        "venda",
+        "locacao",
+        "permuta",
+        "outro",
+        "parceria",
+        "administracao",
+        "prestacao_servico",
+      ],
       financeiro_status: ["pendente", "pago", "atrasado", "cancelado"],
       financeiro_tipo: ["receita", "despesa"],
       imovel_finalidade: ["venda", "aluguel", "temporada"],
