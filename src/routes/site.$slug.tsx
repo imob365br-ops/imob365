@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Bed, Bath, Maximize2, MapPin } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { TenantSiteLayout, type SiteCtx } from "@/components/site/TenantSiteLayout";
+import { TrackingPixels } from "@/components/site/TrackingPixels";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -70,6 +71,7 @@ function TenantHome() {
 
   return (
     <TenantSiteLayout ctx={ctx}>
+      <TrackingPixels pixels={ctx.settings as any} />
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_color-mix(in_oklab,_var(--primary)_18%,_transparent),_transparent_60%)]" />
         <div className="mx-auto max-w-6xl px-6 py-20 text-center md:py-28">
