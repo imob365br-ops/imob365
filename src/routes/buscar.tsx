@@ -5,9 +5,25 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
-import { MapPin, Bed, Bath, Maximize2 } from "lucide-react";
+import { MapPin, Bed, Bath, Maximize2, Car } from "lucide-react";
+import { zodValidator, fallback } from "@tanstack/zod-adapter";
+import { z } from "zod";
+
+const searchSchema = z.object({
+  q: fallback(z.string(), "").default(""),
+  finalidade: fallback(z.enum(["todos", "venda", "aluguel", "temporada"]), "todos").default("todos"),
+  tipo: fallback(z.string(), "").default(""),
+  bairro: fallback(z.string(), "").default(""),
+  quartos: fallback(z.string(), "").default(""),
+  banheiros: fallback(z.string(), "").default(""),
+  vagas: fallback(z.string(), "").default(""),
+  areaMin: fallback(z.string(), "").default(""),
+  precoMin: fallback(z.string(), "").default(""),
+  precoMax: fallback(z.string(), "").default(""),
+});
 
 export const Route = createFileRoute("/buscar")({
+  validateSearch: zodValidator(searchSchema),
   head: () => ({
     meta: [
       { title: "Buscar imóveis — imob365" },
@@ -20,22 +36,30 @@ export const Route = createFileRoute("/buscar")({
 });
 
 function Buscar() {
+  const sp = Route.useSearch();
   const [items, setItems] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [finalidade, setFinalidade] = useState<string>("todos");
+  const [search, setSearch] = useState(sp.q);
+  const [finalidade, setFinalidade] = useState<string>(sp.finalidade);
 
   useEffect(() => {
     (async () => {
       setLoading(true);
       let q = supabase
         .from("imoveis")
-        .select("id,slug,titulo,finalidade,tipo,preco,quartos,banheiros,area_util,endereco_cidade,endereco_uf,endereco_bairro,imovel_fotos(storage_path,capa,ordem)")
+        .select("id,slug,titulo,finalidade,tipo,preco,quartos,banheiros,vagas,area_util,endereco_cidade,endereco_uf,endereco_bairro,imovel_fotos(storage_path,capa,ordem)")
         .eq("publicado", true)
         .eq("status", "ativo")
         .order("updated_at", { ascending: false })
-        .limit(60);
+        .limit(120);
       if (finalidade !== "todos") q = q.eq("finalidade", finalidade as "venda" | "aluguel" | "temporada");
+      if (sp.tipo) q = q.eq("tipo", sp.tipo as any);
+      const quartosN = Number(sp.quartos); if (quartosN > 0) q = q.gte("quartos", quartosN);
+      const banheirosN = Number(sp.banheiros); if (banheirosN > 0) q = q.gte("banheiros", banheirosN);
+      const vagasN = Number(sp.vagas); if (vagasN > 0) q = q.gte("vagas", vagasN);
+      const areaMinN = Number(sp.areaMin); if (areaMinN > 0) q = q.gte("area_util", areaMinN);
+      const precoMinN = Number(sp.precoMin); if (precoMinN > 0) q = q.gte("preco", precoMinN);
+      const precoMaxN = Number(sp.precoMax); if (precoMaxN > 0) q = q.lte("preco", precoMaxN);
       const { data } = await q;
       const mapped = (data ?? []).map((d: any) => {
         const fotos = (d.imovel_fotos ?? []).slice().sort((a: any, b: any) => (b.capa ? 1 : 0) - (a.capa ? 1 : 0) || a.ordem - b.ordem);
@@ -44,7 +68,7 @@ function Buscar() {
       setItems(mapped);
       setLoading(false);
     })();
-  }, [finalidade]);
+  }, [finalidade, sp.tipo, sp.quartos, sp.banheiros, sp.vagas, sp.areaMin, sp.precoMin, sp.precoMax]);
 
   function publicUrl(path: string | null) {
     if (!path) return null;
@@ -52,11 +76,13 @@ function Buscar() {
   }
 
   const filtered = items.filter((i) => {
-    if (!search.trim()) return true;
-    const q = search.toLowerCase();
-    return i.titulo.toLowerCase().includes(q)
-      || (i.endereco_cidade ?? "").toLowerCase().includes(q)
-      || (i.endereco_bairro ?? "").toLowerCase().includes(q);
+    const term = (search || sp.q || "").toLowerCase();
+    const bairroFilter = (sp.bairro || "").toLowerCase();
+    if (bairroFilter && !(i.endereco_bairro ?? "").toLowerCase().includes(bairroFilter)) return false;
+    if (!term) return true;
+    return i.titulo.toLowerCase().includes(term)
+      || (i.endereco_cidade ?? "").toLowerCase().includes(term)
+      || (i.endereco_bairro ?? "").toLowerCase().includes(term);
   });
 
   return (
