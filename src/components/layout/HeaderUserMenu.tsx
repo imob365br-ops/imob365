@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { LogOut, LayoutDashboard, User as UserIcon } from "lucide-react";
+import { LogOut, LayoutDashboard } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ function initials(nome: string | null | undefined, email: string | null | undefi
 }
 
 export function HeaderUserMenu() {
-  const { user, profile, loading, isAdmin } = useAuth();
+  const { user, profile, loading } = useAuth();
   const navigate = useNavigate();
 
   if (loading) {
@@ -67,13 +67,8 @@ export function HeaderUserMenu() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
-          <Link to={isAdmin ? "/app" : "/conta"} className="flex items-center gap-2">
-            <LayoutDashboard className="h-4 w-4" /> {isAdmin ? "Painel" : "Minha conta"}
-          </Link>
-        </DropdownMenuItem>
-        <DropdownMenuItem asChild>
-          <Link to="/conta/perfil" className="flex items-center gap-2">
-            <UserIcon className="h-4 w-4" /> Perfil
+          <Link to="/app" className="flex items-center gap-2">
+            <LayoutDashboard className="h-4 w-4" /> Painel
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
