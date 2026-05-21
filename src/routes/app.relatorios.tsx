@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, ClientOnly } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -178,6 +178,7 @@ function RelatoriosPage() {
               <h2 className="text-sm font-semibold">Leads por dia</h2>
               <p className="text-xs text-muted-foreground">Volume diário no período selecionado</p>
               <div className="mt-4 h-64">
+                <ClientOnly fallback={<div className="h-full" />}> 
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.leads_por_dia}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
@@ -197,6 +198,7 @@ function RelatoriosPage() {
                     />
                   </LineChart>
                 </ResponsiveContainer>
+                </ClientOnly>
               </div>
             </div>
 
@@ -204,6 +206,7 @@ function RelatoriosPage() {
               <h2 className="text-sm font-semibold">Financeiro — últimos 6 meses</h2>
               <p className="text-xs text-muted-foreground">Entradas vs saídas (R$)</p>
               <div className="mt-4 h-64">
+                <ClientOnly fallback={<div className="h-full" />}> 
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.financeiro_por_mes}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
@@ -219,6 +222,7 @@ function RelatoriosPage() {
                     <Bar dataKey="saidas" name="Saídas" fill="var(--destructive)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
+                </ClientOnly>
               </div>
             </div>
           </div>
