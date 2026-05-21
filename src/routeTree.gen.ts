@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
@@ -90,6 +91,11 @@ const SignupRoute = SignupRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosRoute = PlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -430,6 +436,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -497,6 +504,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -566,6 +574,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -637,6 +646,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/login'
+    | '/planos'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -704,6 +714,7 @@ export interface FileRouteTypes {
     | '/'
     | '/buscar'
     | '/login'
+    | '/planos'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -772,6 +783,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/login'
+    | '/planos'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -842,6 +854,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   LoginRoute: typeof LoginRoute
+  PlanosRoute: typeof PlanosRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
@@ -882,6 +895,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos': {
+      id: '/planos'
+      path: '/planos'
+      fullPath: '/planos'
+      preLoaderRoute: typeof PlanosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -1476,6 +1496,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
   LoginRoute: LoginRoute,
+  PlanosRoute: PlanosRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
