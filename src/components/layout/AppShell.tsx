@@ -1,5 +1,9 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { getUnreadTotal } from "@/lib/chat.functions";
+import { useChatRealtime } from "@/hooks/useChatRealtime";
 import {
   Building2,
   Users,
@@ -27,6 +31,7 @@ import {
   Flag,
   Gauge,
   ChevronRight,
+  MessageCircle,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/hooks/useAuth";
@@ -197,6 +202,7 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
                 Super-admin
               </Link>
             )}
+            <ChatBadge />
             <NotificationBell />
             <ThemeToggle className="text-sidebar-foreground/80 hover:bg-sidebar-accent/60" />
             <div className="hidden truncate text-xs text-sidebar-foreground/70 md:block max-w-[140px]">
