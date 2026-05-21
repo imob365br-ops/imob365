@@ -525,6 +525,22 @@ function Landing() {
 }
 
 function SiteHeader() {
+  return _SiteHeader();
+}
+
+function Field({ label, icon, children }: { label: string; icon?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        {icon}
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
+
+function _SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5">
