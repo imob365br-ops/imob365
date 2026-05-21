@@ -16,7 +16,7 @@ function Landing() {
           <nav className="hidden items-center gap-8 text-sm md:flex">
             <a href="#recursos" className="text-muted-foreground hover:text-foreground">Recursos</a>
             <a href="#modulos" className="text-muted-foreground hover:text-foreground">Módulos</a>
-            <a href="#planos" className="text-muted-foreground hover:text-foreground">Planos</a>
+            <Link to="/planos" className="text-muted-foreground hover:text-foreground">Planos</Link>
             <Link to="/buscar" className="text-muted-foreground hover:text-foreground">Buscar imóveis</Link>
           </nav>
           <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ function Landing() {
             <p className="mt-2 text-sm opacity-70">© {new Date().getFullYear()} imob365. Todos os direitos reservados.</p>
           </div>
           <nav className="flex flex-wrap gap-6 text-sm opacity-80">
-            <a href="#planos">Planos</a>
+            <Link to="/planos">Planos</Link>
             <a href="#modulos">Módulos</a>
             <Link to="/login">Entrar</Link>
           </nav>
