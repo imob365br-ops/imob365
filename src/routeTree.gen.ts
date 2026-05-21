@@ -48,6 +48,7 @@ import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.co
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
+import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -249,6 +250,12 @@ const SiteSlugPPageSlugRoute = SiteSlugPPageSlugRouteImport.update({
   path: '/p/$pageSlug',
   getParentRoute: () => SiteSlugRoute,
 } as any)
+const LovableEmailQueueProcessRoute =
+  LovableEmailQueueProcessRouteImport.update({
+    id: '/lovable/email/queue/process',
+    path: '/lovable/email/queue/process',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AppContratosIdImprimirRoute = AppContratosIdImprimirRouteImport.update({
   id: '/imprimir',
   path: '/imprimir',
@@ -307,6 +314,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -348,6 +356,7 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -393,6 +402,7 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
+  '/lovable/email/queue/process': typeof LovableEmailQueueProcessRoute
   '/site/$slug/p/$pageSlug': typeof SiteSlugPPageSlugRoute
   '/api/public/feeds/$tenantSlug/olx.xml': typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   '/api/public/feeds/$tenantSlug/vrsync.xml': typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
@@ -439,6 +449,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -480,6 +491,7 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -524,6 +536,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/contratos/$id/imprimir'
+    | '/lovable/email/queue/process'
     | '/site/$slug/p/$pageSlug'
     | '/api/public/feeds/$tenantSlug/olx.xml'
     | '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -539,6 +552,7 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
   ApiPublicFeedsTenantSlugOlxDotxmlRoute: typeof ApiPublicFeedsTenantSlugOlxDotxmlRoute
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
@@ -818,6 +832,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteSlugPPageSlugRouteImport
       parentRoute: typeof SiteSlugRoute
     }
+    '/lovable/email/queue/process': {
+      id: '/lovable/email/queue/process'
+      path: '/lovable/email/queue/process'
+      fullPath: '/lovable/email/queue/process'
+      preLoaderRoute: typeof LovableEmailQueueProcessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/contratos/$id/imprimir': {
       id: '/app/contratos/$id/imprimir'
       path: '/imprimir'
@@ -959,6 +980,7 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
   ApiPublicFeedsTenantSlugOlxDotxmlRoute:
     ApiPublicFeedsTenantSlugOlxDotxmlRoute,
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
