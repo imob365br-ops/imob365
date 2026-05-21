@@ -607,9 +607,9 @@ export function SiteFooter() {
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-xs opacity-70 md:flex-row md:items-center">
           <span>© {year} imob365. Todos os direitos reservados.</span>
           <div className="flex flex-wrap gap-5">
-            <Link to="/">Termos de uso</Link>
-            <Link to="/">Política de privacidade</Link>
-            <Link to="/">LGPD</Link>
+            <Link to="/termos">Termos de uso</Link>
+            <Link to="/privacidade">Política de privacidade</Link>
+            <Link to="/lgpd">LGPD</Link>
           </div>
         </div>
       </div>
