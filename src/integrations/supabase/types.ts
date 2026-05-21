@@ -929,6 +929,54 @@ export type Database = {
           },
         ]
       }
+      imovel_historico: {
+        Row: {
+          campo: string
+          changed_by: string | null
+          created_at: string
+          id: string
+          imovel_id: string
+          tenant_id: string
+          valor_anterior: string | null
+          valor_novo: string | null
+        }
+        Insert: {
+          campo: string
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          imovel_id: string
+          tenant_id: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Update: {
+          campo?: string
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          imovel_id?: string
+          tenant_id?: string
+          valor_anterior?: string | null
+          valor_novo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "imovel_historico_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "imovel_historico_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       imovel_portais: {
         Row: {
           ativo: boolean
@@ -1617,12 +1665,14 @@ export type Database = {
           corretor_id: string | null
           created_at: string
           email: string | null
+          email_hash: string | null
           etapa_id: string | null
           funil_id: string | null
           ganho_em: string | null
           id: string
           imovel_id: string | null
           ip: string | null
+          ip_origem: string | null
           last_contact_at: string | null
           mensagem: string | null
           next_action_at: string | null
@@ -1630,24 +1680,33 @@ export type Database = {
           origem: Database["public"]["Enums"]["lead_origem"]
           perdido_em: string | null
           perdido_motivo: string | null
+          referrer: string | null
           score: number
           sla_due_at: string | null
           status: Database["public"]["Enums"]["lead_status"]
           telefone: string | null
+          telefone_hash: string | null
           tenant_id: string
           updated_at: string
           user_agent: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
         }
         Insert: {
           corretor_id?: string | null
           created_at?: string
           email?: string | null
+          email_hash?: string | null
           etapa_id?: string | null
           funil_id?: string | null
           ganho_em?: string | null
           id?: string
           imovel_id?: string | null
           ip?: string | null
+          ip_origem?: string | null
           last_contact_at?: string | null
           mensagem?: string | null
           next_action_at?: string | null
@@ -1655,24 +1714,33 @@ export type Database = {
           origem?: Database["public"]["Enums"]["lead_origem"]
           perdido_em?: string | null
           perdido_motivo?: string | null
+          referrer?: string | null
           score?: number
           sla_due_at?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
+          telefone_hash?: string | null
           tenant_id: string
           updated_at?: string
           user_agent?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Update: {
           corretor_id?: string | null
           created_at?: string
           email?: string | null
+          email_hash?: string | null
           etapa_id?: string | null
           funil_id?: string | null
           ganho_em?: string | null
           id?: string
           imovel_id?: string | null
           ip?: string | null
+          ip_origem?: string | null
           last_contact_at?: string | null
           mensagem?: string | null
           next_action_at?: string | null
@@ -1680,13 +1748,20 @@ export type Database = {
           origem?: Database["public"]["Enums"]["lead_origem"]
           perdido_em?: string | null
           perdido_motivo?: string | null
+          referrer?: string | null
           score?: number
           sla_due_at?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
+          telefone_hash?: string | null
           tenant_id?: string
           updated_at?: string
           user_agent?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
         }
         Relationships: [
           {
@@ -2138,6 +2213,32 @@ export type Database = {
           },
         ]
       }
+      plan_limits: {
+        Row: {
+          limit_key: string
+          limit_value: number
+          plan_id: string
+        }
+        Insert: {
+          limit_key: string
+          limit_value: number
+          plan_id: string
+        }
+        Update: {
+          limit_key?: string
+          limit_value?: number
+          plan_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_limits_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plans: {
         Row: {
           ativo: boolean
@@ -2250,6 +2351,101 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "profiles_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      short_link_clicks: {
+        Row: {
+          created_at: string
+          id: string
+          ip: string | null
+          referrer: string | null
+          short_link_id: string
+          user_agent: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          ip?: string | null
+          referrer?: string | null
+          short_link_id: string
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip?: string | null
+          referrer?: string | null
+          short_link_id?: string
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "short_link_clicks_short_link_id_fkey"
+            columns: ["short_link_id"]
+            isOneToOne: false
+            referencedRelation: "short_links"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      short_links: {
+        Row: {
+          clicks_count: number
+          created_at: string
+          created_by: string | null
+          id: string
+          imovel_id: string | null
+          label: string | null
+          slug: string
+          target_url: string
+          tenant_id: string
+          utm_campaign: string | null
+          utm_medium: string | null
+          utm_source: string | null
+        }
+        Insert: {
+          clicks_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          imovel_id?: string | null
+          label?: string | null
+          slug: string
+          target_url: string
+          tenant_id: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Update: {
+          clicks_count?: number
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          imovel_id?: string | null
+          label?: string | null
+          slug?: string
+          target_url?: string
+          tenant_id?: string
+          utm_campaign?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "short_links_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "short_links_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -2407,6 +2603,38 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "tenant_domains_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tenant_feature_flags: {
+        Row: {
+          enabled: boolean
+          flag_key: string
+          tenant_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          enabled?: boolean
+          flag_key: string
+          tenant_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          flag_key?: string
+          tenant_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_feature_flags_tenant_id_fkey"
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
@@ -2596,6 +2824,47 @@ export type Database = {
           youtube_url?: string | null
         }
         Relationships: []
+      }
+      tenant_usage_snapshots: {
+        Row: {
+          created_at: string
+          id: string
+          imoveis_count: number
+          leads_count: number
+          mensagens_count: number
+          snapshot_date: string
+          tenant_id: string
+          usuarios_count: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          imoveis_count?: number
+          leads_count?: number
+          mensagens_count?: number
+          snapshot_date?: string
+          tenant_id: string
+          usuarios_count?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          imoveis_count?: number
+          leads_count?: number
+          mensagens_count?: number
+          snapshot_date?: string
+          tenant_id?: string
+          usuarios_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_usage_snapshots_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tenant_webhooks: {
         Row: {
