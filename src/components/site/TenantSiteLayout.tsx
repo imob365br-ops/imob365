@@ -75,7 +75,7 @@ export function TenantSiteLayout({ ctx, children }: { ctx: SiteCtx; children: Re
               {ctx.settings.facebook_url && <a href={ctx.settings.facebook_url} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook className="h-5 w-5 text-muted-foreground hover:text-foreground" /></a>}
               {ctx.settings.youtube_url && <a href={ctx.settings.youtube_url} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube className="h-5 w-5 text-muted-foreground hover:text-foreground" /></a>}
               {ctx.settings.linkedin_url && <a href={ctx.settings.linkedin_url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Linkedin className="h-5 w-5 text-muted-foreground hover:text-foreground" /></a>}
-            </ul>
+            </div>
           </div>
         </div>
         <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
