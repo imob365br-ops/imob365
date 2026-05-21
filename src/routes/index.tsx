@@ -415,7 +415,7 @@ function Landing() {
       </section>
 
       {/* IMOBILIÁRIAS PARCEIRAS */}
-      <section className="border-y border-border bg-muted/30">
+      <section id="parceiros" className="scroll-mt-20 border-y border-border bg-muted/30">
         <div className="mx-auto max-w-6xl px-6 py-20">
           <div className="flex items-end justify-between">
             <div>
@@ -524,7 +524,7 @@ function Landing() {
   );
 }
 
-function SiteHeader() {
+export function SiteHeader() {
   return _SiteHeader();
 }
 
@@ -567,7 +567,7 @@ function _SiteHeader() {
   );
 }
 
-function SiteFooter() {
+export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-border bg-secondary text-secondary-foreground">

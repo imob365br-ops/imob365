@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Logo } from "@/components/brand/Logo";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
-import { MapPin, Bed, Bath, Maximize2, Car } from "lucide-react";
+import { MapPin, Bed, Bath, Maximize2 } from "lucide-react";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 type SearchParams = {
   q: string;
@@ -103,12 +103,7 @@ function Buscar() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/"><Logo /></Link>
-          <Link to="/login" className="text-sm text-muted-foreground hover:text-foreground">Entrar</Link>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-10">
         <h1 className="text-3xl font-bold tracking-tight">Buscar imóveis</h1>
         <p className="mt-2 text-sm text-muted-foreground">Catálogo nacional da plataforma imob365.</p>
@@ -174,6 +169,7 @@ function Buscar() {
           )}
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }
