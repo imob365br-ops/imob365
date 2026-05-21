@@ -27,6 +27,8 @@ import { Route as AppPortaisRouteImport } from './routes/app.portais'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
+import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
@@ -152,6 +154,16 @@ const AdminTenantsRoute = AdminTenantsRouteImport.update({
 const AdminPlanosRoute = AdminPlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminModulosRoute = AdminModulosRouteImport.update({
+  id: '/modulos',
+  path: '/modulos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminIntegracoesRoute = AdminIntegracoesRouteImport.update({
+  id: '/integracoes',
+  path: '/integracoes',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminEmailsRoute = AdminEmailsRouteImport.update({
@@ -354,6 +366,8 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
@@ -408,6 +422,8 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/portais': typeof AppPortaisRoute
@@ -464,6 +480,8 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
@@ -522,6 +540,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/integracoes'
+    | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/configuracoes'
@@ -576,6 +596,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/integracoes'
+    | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/portais'
@@ -631,6 +653,8 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/integracoes'
+    | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/configuracoes'
@@ -824,6 +848,20 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/admin/planos'
       preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/modulos': {
+      id: '/admin/modulos'
+      path: '/modulos'
+      fullPath: '/admin/modulos'
+      preLoaderRoute: typeof AdminModulosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/integracoes': {
+      id: '/admin/integracoes'
+      path: '/integracoes'
+      fullPath: '/admin/integracoes'
+      preLoaderRoute: typeof AdminIntegracoesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/emails': {
@@ -1084,6 +1122,8 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminEmailsRoute: typeof AdminEmailsRoute
+  AdminIntegracoesRoute: typeof AdminIntegracoesRoute
+  AdminModulosRoute: typeof AdminModulosRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
   AdminTenantsRoute: typeof AdminTenantsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -1092,6 +1132,8 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminEmailsRoute: AdminEmailsRoute,
+  AdminIntegracoesRoute: AdminIntegracoesRoute,
+  AdminModulosRoute: AdminModulosRoute,
   AdminPlanosRoute: AdminPlanosRoute,
   AdminTenantsRoute: AdminTenantsRoute,
   AdminIndexRoute: AdminIndexRoute,
@@ -1225,3 +1267,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
