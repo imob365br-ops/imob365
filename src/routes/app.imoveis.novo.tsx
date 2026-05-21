@@ -17,7 +17,7 @@ function NovoImovel() {
   const navigate = useNavigate();
   const [saving, setSaving] = useState(false);
 
-  async function save(data: ImovelFormData) {
+  async function save(data: ImovelFormData, action: "save" | "publish" | "unpublish" = "save") {
     if (!tenantId || !user) {
       toast.error("Sua conta ainda não está vinculada a uma imobiliária.");
       return;
@@ -40,7 +40,7 @@ function NovoImovel() {
       .single();
     setSaving(false);
     if (error) { toast.error("Erro ao salvar: " + error.message); return; }
-    toast.success("Imóvel criado");
+    toast.success(action === "publish" ? "Imóvel publicado no site" : "Rascunho salvo");
     navigate({ to: "/app/imoveis/$id", params: { id: inserted!.id } });
   }
 
@@ -50,7 +50,7 @@ function NovoImovel() {
         <Link to="/app/imoveis"><ChevronLeft className="mr-1 h-4 w-4" /> Voltar</Link>
       </Button>
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Novo imóvel</h1>
-      <ImovelForm onSubmit={save} submitLabel="Criar imóvel" submitting={saving} />
+      <ImovelForm onSubmit={save} submitLabel="Criar imóvel" submitting={saving} mode="create" />
     </div>
   );
 }
