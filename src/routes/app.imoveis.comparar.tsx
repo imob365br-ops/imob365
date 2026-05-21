@@ -57,7 +57,7 @@ function CompararPage() {
   }, [busca]);
 
   function add(id: string) { setIds([...selectedIds, id]); }
-  function remove(id: string) { setIds(selectedIds.filter((i) => i !== id)); }
+  function remove(id: string) { setIds(selectedIds.filter((i: string) => i !== id)); }
 
   const rows: { label: string; get: (i: Imovel) => any; fmt?: (v: any) => string }[] = [
     { label: "Preço", get: (i) => i.preco, fmt: (v) => formatBRL(v) },

@@ -49,6 +49,7 @@ import { Route as AppComissoesIndexRouteImport } from './routes/app.comissoes.in
 import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
+import { Route as AppImoveisCompararRouteImport } from './routes/app.imoveis.comparar'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 import { Route as AppFinanceiroNovoRouteImport } from './routes/app.financeiro.novo'
 import { Route as AppFinanceiroIdRouteImport } from './routes/app.financeiro.$id'
@@ -285,6 +286,11 @@ const AppLeadsIdRoute = AppLeadsIdRouteImport.update({
 const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
   id: '/imoveis/novo',
   path: '/imoveis/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppImoveisCompararRoute = AppImoveisCompararRouteImport.update({
+  id: '/imoveis/comparar',
+  path: '/imoveis/comparar',
   getParentRoute: () => AppRoute,
 } as any)
 const AppImoveisIdRoute = AppImoveisIdRouteImport.update({
@@ -542,6 +548,7 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -618,6 +625,7 @@ export interface FileRoutesByTo {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -698,6 +706,7 @@ export interface FileRoutesById {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -779,6 +788,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -855,6 +865,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -934,6 +945,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -1265,6 +1277,13 @@ declare module '@tanstack/react-router' {
       path: '/imoveis/novo'
       fullPath: '/app/imoveis/novo'
       preLoaderRoute: typeof AppImoveisNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/imoveis/comparar': {
+      id: '/app/imoveis/comparar'
+      path: '/imoveis/comparar'
+      fullPath: '/app/imoveis/comparar'
+      preLoaderRoute: typeof AppImoveisCompararRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/imoveis/$id': {
@@ -1624,6 +1643,7 @@ interface AppRouteChildren {
   AppFinanceiroIdRoute: typeof AppFinanceiroIdRoute
   AppFinanceiroNovoRoute: typeof AppFinanceiroNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
+  AppImoveisCompararRoute: typeof AppImoveisCompararRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppLeadsIdRoute: typeof AppLeadsIdRoute
   AppLeadsConfiguracaoRoute: typeof AppLeadsConfiguracaoRoute
@@ -1655,6 +1675,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFinanceiroIdRoute: AppFinanceiroIdRoute,
   AppFinanceiroNovoRoute: AppFinanceiroNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
+  AppImoveisCompararRoute: AppImoveisCompararRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppLeadsIdRoute: AppLeadsIdRoute,
   AppLeadsConfiguracaoRoute: AppLeadsConfiguracaoRoute,
