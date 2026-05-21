@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Bed, Bath, Car, Maximize2, MapPin, Home, MessageCircle } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
 import { waLink, imovelMessage } from "@/lib/whatsapp";
@@ -13,6 +12,7 @@ import { toast } from "sonner";
 import { TrackingPixels } from "@/components/site/TrackingPixels";
 import { useServerFn } from "@tanstack/react-start";
 import { startConversationFromImovel } from "@/lib/chat.functions";
+import { SiteHeader, SiteFooter } from "@/routes/index";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -102,12 +102,7 @@ function ImovelDetail() {
   return (
     <div className="min-h-screen bg-background">
       <TrackingPixels pixels={pixels} />
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/"><Logo /></Link>
-          <Link to="/buscar" className="text-sm text-muted-foreground hover:text-foreground">Buscar imóveis</Link>
-        </div>
-      </header>
+      <SiteHeader />
       <main className="mx-auto max-w-6xl px-6 py-10">
         {fotos.length > 0 && (
           <div className="mb-8 grid gap-2 overflow-hidden rounded-xl md:grid-cols-4 md:grid-rows-2">
@@ -172,6 +167,7 @@ function ImovelDetail() {
           </aside>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }
