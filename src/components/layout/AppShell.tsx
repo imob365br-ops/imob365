@@ -89,7 +89,7 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground md:flex">
         <Link to="/" className="px-2 py-1">
-          <Logo className="h-7 w-auto brightness-0 invert" />
+          <Logo className="h-9 w-auto brightness-0 invert" />
         </Link>
         {variant === "admin" && (
           <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-md bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
