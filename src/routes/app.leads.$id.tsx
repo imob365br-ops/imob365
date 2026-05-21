@@ -156,6 +156,10 @@ function LeadDetail() {
               ))}
             </ul>
           </section>
+
+          <section className="rounded-xl border border-border bg-card p-2">
+            <LeadChat leadId={lead.id} tenantId={lead.tenant_id} />
+          </section>
         </div>
 
         <aside className="space-y-4">

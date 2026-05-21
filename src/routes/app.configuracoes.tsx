@@ -16,6 +16,8 @@ const TABS = [
   { to: "/app/configuracoes/importar", label: "Importar" },
   { to: "/app/configuracoes/dominios", label: "Domínios" },
   { to: "/app/configuracoes/golive", label: "Go-live" },
+  { to: "/app/configuracoes/seguranca", label: "Segurança" },
+  { to: "/app/configuracoes/privacidade", label: "Privacidade (LGPD)" },
 ];
 
 function ConfiguracoesLayout() {
