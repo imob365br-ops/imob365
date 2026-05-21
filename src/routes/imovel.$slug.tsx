@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { TrackingPixels } from "@/components/site/TrackingPixels";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -45,6 +46,7 @@ function ImovelDetail() {
   const [imovel, setImovel] = useState<Imovel | null>(null);
   const [fotos, setFotos] = useState<{ storage_path: string; capa: boolean }[]>([]);
   const [tenantNome, setTenantNome] = useState<string>("");
+  const [pixels, setPixels] = useState<any>(null);
   const [corretor, setCorretor] = useState<{ nome: string; whatsapp: string | null; slug: string } | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -59,16 +61,20 @@ function ImovelDetail() {
         .maybeSingle();
       if (!data) { setLoading(false); return; }
       setImovel(data as unknown as Imovel);
-      const [{ data: fotosData }, { data: tenant }, { data: cor }] = await Promise.all([
+      const [{ data: fotosData }, { data: tenant }, { data: cor }, { data: site }] = await Promise.all([
         supabase.from("imovel_fotos").select("storage_path,capa").eq("imovel_id", data.id).order("capa", { ascending: false }).order("ordem"),
         supabase.from("tenants").select("nome").eq("id", data.tenant_id).maybeSingle(),
         data.corretor_responsavel_id
           ? (supabase as any).from("corretores").select("nome,whatsapp,slug").eq("id", data.corretor_responsavel_id).maybeSingle()
           : Promise.resolve({ data: null }),
+        (supabase as any).from("tenant_site_settings")
+          .select("ga4_id,gtm_id,fb_pixel_id,google_ads_id,hotjar_id,head_custom_html")
+          .eq("tenant_id", data.tenant_id).maybeSingle(),
       ]);
       setFotos(fotosData ?? []);
       setTenantNome(tenant?.nome ?? "");
       setCorretor(cor ?? null);
+      setPixels(site ?? null);
       setLoading(false);
     })();
   }, [slug]);
@@ -93,6 +99,7 @@ function ImovelDetail() {
 
   return (
     <div className="min-h-screen bg-background">
+      <TrackingPixels pixels={pixels} />
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link to="/"><Logo /></Link>
