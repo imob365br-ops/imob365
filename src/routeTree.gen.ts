@@ -39,6 +39,7 @@ import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
 import { Route as AppEncurtadorRouteImport } from './routes/app.encurtador'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
+import { Route as AppChatRouteImport } from './routes/app.chat'
 import { Route as AppCartoriosRouteImport } from './routes/app.cartorios'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
@@ -251,6 +252,11 @@ const AppEncurtadorRoute = AppEncurtadorRouteImport.update({
 const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppChatRoute = AppChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCartoriosRoute = AppCartoriosRouteImport.update({
@@ -609,6 +615,7 @@ export interface FileRoutesByFullPath {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
+  '/app/chat': typeof AppChatRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
@@ -702,6 +709,7 @@ export interface FileRoutesByTo {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
+  '/app/chat': typeof AppChatRoute
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
@@ -797,6 +805,7 @@ export interface FileRoutesById {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
+  '/app/chat': typeof AppChatRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
@@ -894,6 +903,7 @@ export interface FileRouteTypes {
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
+    | '/app/chat'
     | '/app/configuracoes'
     | '/app/encurtador'
     | '/app/portais'
@@ -987,6 +997,7 @@ export interface FileRouteTypes {
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
+    | '/app/chat'
     | '/app/encurtador'
     | '/app/portais'
     | '/app/relatorios'
@@ -1081,6 +1092,7 @@ export interface FileRouteTypes {
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
+    | '/app/chat'
     | '/app/configuracoes'
     | '/app/encurtador'
     | '/app/portais'
@@ -1399,6 +1411,13 @@ declare module '@tanstack/react-router' {
       path: '/configuracoes'
       fullPath: '/app/configuracoes'
       preLoaderRoute: typeof AppConfiguracoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/chat': {
+      id: '/app/chat'
+      path: '/chat'
+      fullPath: '/app/chat'
+      preLoaderRoute: typeof AppChatRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/cartorios': {
@@ -1934,6 +1953,7 @@ const AppContratosIdRouteWithChildren = AppContratosIdRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppCartoriosRoute: typeof AppCartoriosRoute
+  AppChatRoute: typeof AppChatRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppEncurtadorRoute: typeof AppEncurtadorRoute
   AppPortaisRoute: typeof AppPortaisRoute
@@ -1967,6 +1987,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppCartoriosRoute: AppCartoriosRoute,
+  AppChatRoute: AppChatRoute,
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
   AppEncurtadorRoute: AppEncurtadorRoute,
   AppPortaisRoute: AppPortaisRoute,
