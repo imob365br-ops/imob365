@@ -18,6 +18,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
+import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -64,6 +65,11 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   path: '/imoveis/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
+  id: '/imoveis/novo',
+  path: '/imoveis/novo',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesByTo {
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesById {
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRouteTypes {
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/'
     | '/app/'
+    | '/app/imoveis/novo'
     | '/app/imoveis/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin'
     | '/app'
+    | '/app/imoveis/novo'
     | '/app/imoveis'
   id:
     | '__root__'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/'
     | '/app/'
+    | '/app/imoveis/novo'
     | '/app/imoveis/'
   fileRoutesById: FileRoutesById
 }
@@ -205,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/imoveis/novo': {
+      id: '/app/imoveis/novo'
+      path: '/imoveis/novo'
+      fullPath: '/app/imoveis/novo'
+      preLoaderRoute: typeof AppImoveisNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -220,11 +239,13 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
 }
 

@@ -30,13 +30,16 @@ function NovoImovel() {
         tenant_id: tenantId,
         created_by: user.id,
         ...data,
+        finalidade: data.finalidade as "venda" | "aluguel" | "temporada",
+        tipo: data.tipo as never,
+        status: data.status as never,
         slug,
         publicado_em: data.publicado ? new Date().toISOString() : null,
       })
       .select("id")
       .single();
     setSaving(false);
-    if (error) return toast.error("Erro ao salvar: " + error.message);
+    if (error) { toast.error("Erro ao salvar: " + error.message); return; }
     toast.success("Imóvel criado");
     navigate({ to: "/app/imoveis/$id", params: { id: inserted!.id } });
   }
