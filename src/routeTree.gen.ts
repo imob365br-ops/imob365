@@ -14,6 +14,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -21,6 +22,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as SiteSlugRouteImport } from './routes/site.$slug'
+import { Route as QueroAnunciarTenantSlugRouteImport } from './routes/quero-anunciar.$tenantSlug'
+import { Route as LSlugRouteImport } from './routes/l.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
@@ -30,12 +33,15 @@ import { Route as AppTarefasRouteImport } from './routes/app.tarefas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
+import { Route as AppEncurtadorRouteImport } from './routes/app.encurtador'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
 import { Route as AppCartoriosRouteImport } from './routes/app.cartorios'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
+import { Route as AdminLimitesRouteImport } from './routes/admin.limites'
 import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
+import { Route as AdminFlagsRouteImport } from './routes/admin.flags'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AppLocacaoIndexRouteImport } from './routes/app.locacao.index'
@@ -114,6 +120,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculadorasRoute = CalculadorasRouteImport.update({
+  id: '/calculadoras',
+  path: '/calculadoras',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BuscarRoute = BuscarRouteImport.update({
   id: '/buscar',
   path: '/buscar',
@@ -147,6 +158,16 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const SiteSlugRoute = SiteSlugRouteImport.update({
   id: '/site/$slug',
   path: '/site/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueroAnunciarTenantSlugRoute = QueroAnunciarTenantSlugRouteImport.update({
+  id: '/quero-anunciar/$tenantSlug',
+  path: '/quero-anunciar/$tenantSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LSlugRoute = LSlugRouteImport.update({
+  id: '/l/$slug',
+  path: '/l/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ImovelSlugRoute = ImovelSlugRouteImport.update({
@@ -194,6 +215,11 @@ const AppPortaisRoute = AppPortaisRouteImport.update({
   path: '/portais',
   getParentRoute: () => AppRoute,
 } as any)
+const AppEncurtadorRoute = AppEncurtadorRouteImport.update({
+  id: '/encurtador',
+  path: '/encurtador',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
@@ -219,9 +245,19 @@ const AdminModulosRoute = AdminModulosRouteImport.update({
   path: '/modulos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminLimitesRoute = AdminLimitesRouteImport.update({
+  id: '/limites',
+  path: '/limites',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminIntegracoesRoute = AdminIntegracoesRouteImport.update({
   id: '/integracoes',
   path: '/integracoes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminFlagsRoute = AdminFlagsRouteImport.update({
+  id: '/flags',
+  path: '/flags',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminEmailsRoute = AdminEmailsRouteImport.update({
@@ -504,6 +540,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -511,12 +548,15 @@ export interface FileRoutesByFullPath {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
+  '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
@@ -526,6 +566,8 @@ export interface FileRoutesByFullPath {
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -583,6 +625,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -590,11 +633,14 @@ export interface FileRoutesByTo {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
+  '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
@@ -604,6 +650,8 @@ export interface FileRoutesByTo {
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
@@ -664,6 +712,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
+  '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -671,12 +720,15 @@ export interface FileRoutesById {
   '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
+  '/admin/flags': typeof AdminFlagsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
+  '/admin/limites': typeof AdminLimitesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
+  '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
@@ -686,6 +738,8 @@ export interface FileRoutesById {
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/l/$slug': typeof LSlugRoute
+  '/quero-anunciar/$tenantSlug': typeof QueroAnunciarTenantSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
@@ -747,6 +801,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -754,12 +809,15 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
     | '/app/configuracoes'
+    | '/app/encurtador'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
@@ -769,6 +827,8 @@ export interface FileRouteTypes {
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
+    | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
@@ -826,6 +886,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -833,11 +894,14 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
+    | '/app/encurtador'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
@@ -847,6 +911,8 @@ export interface FileRouteTypes {
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
+    | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin'
     | '/app'
@@ -906,6 +972,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/buscar'
+    | '/calculadoras'
     | '/login'
     | '/planos'
     | '/robots.txt'
@@ -913,12 +980,15 @@ export interface FileRouteTypes {
     | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
+    | '/admin/flags'
     | '/admin/integracoes'
+    | '/admin/limites'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/cartorios'
     | '/app/configuracoes'
+    | '/app/encurtador'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
@@ -928,6 +998,8 @@ export interface FileRouteTypes {
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
+    | '/l/$slug'
+    | '/quero-anunciar/$tenantSlug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
@@ -988,6 +1060,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
+  CalculadorasRoute: typeof CalculadorasRoute
   LoginRoute: typeof LoginRoute
   PlanosRoute: typeof PlanosRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -997,6 +1070,8 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
+  LSlugRoute: typeof LSlugRoute
+  QueroAnunciarTenantSlugRoute: typeof QueroAnunciarTenantSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
@@ -1047,6 +1122,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calculadoras': {
+      id: '/calculadoras'
+      path: '/calculadoras'
+      fullPath: '/calculadoras'
+      preLoaderRoute: typeof CalculadorasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/buscar': {
       id: '/buscar'
       path: '/buscar'
@@ -1094,6 +1176,20 @@ declare module '@tanstack/react-router' {
       path: '/site/$slug'
       fullPath: '/site/$slug'
       preLoaderRoute: typeof SiteSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quero-anunciar/$tenantSlug': {
+      id: '/quero-anunciar/$tenantSlug'
+      path: '/quero-anunciar/$tenantSlug'
+      fullPath: '/quero-anunciar/$tenantSlug'
+      preLoaderRoute: typeof QueroAnunciarTenantSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/l/$slug': {
+      id: '/l/$slug'
+      path: '/l/$slug'
+      fullPath: '/l/$slug'
+      preLoaderRoute: typeof LSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/imovel/$slug': {
@@ -1159,6 +1255,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPortaisRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/encurtador': {
+      id: '/app/encurtador'
+      path: '/encurtador'
+      fullPath: '/app/encurtador'
+      preLoaderRoute: typeof AppEncurtadorRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/configuracoes': {
       id: '/app/configuracoes'
       path: '/configuracoes'
@@ -1194,11 +1297,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminModulosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/limites': {
+      id: '/admin/limites'
+      path: '/limites'
+      fullPath: '/admin/limites'
+      preLoaderRoute: typeof AdminLimitesRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/integracoes': {
       id: '/admin/integracoes'
       path: '/integracoes'
       fullPath: '/admin/integracoes'
       preLoaderRoute: typeof AdminIntegracoesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/flags': {
+      id: '/admin/flags'
+      path: '/flags'
+      fullPath: '/admin/flags'
+      preLoaderRoute: typeof AdminFlagsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/emails': {
@@ -1571,7 +1688,9 @@ declare module '@tanstack/react-router' {
 interface AdminRouteChildren {
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
   AdminEmailsRoute: typeof AdminEmailsRoute
+  AdminFlagsRoute: typeof AdminFlagsRoute
   AdminIntegracoesRoute: typeof AdminIntegracoesRoute
+  AdminLimitesRoute: typeof AdminLimitesRoute
   AdminModulosRoute: typeof AdminModulosRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
   AdminTenantsRoute: typeof AdminTenantsRoute
@@ -1581,7 +1700,9 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuditoriaRoute: AdminAuditoriaRoute,
   AdminEmailsRoute: AdminEmailsRoute,
+  AdminFlagsRoute: AdminFlagsRoute,
   AdminIntegracoesRoute: AdminIntegracoesRoute,
+  AdminLimitesRoute: AdminLimitesRoute,
   AdminModulosRoute: AdminModulosRoute,
   AdminPlanosRoute: AdminPlanosRoute,
   AdminTenantsRoute: AdminTenantsRoute,
@@ -1648,6 +1769,7 @@ const AppContratosIdRouteWithChildren = AppContratosIdRoute._addFileChildren(
 interface AppRouteChildren {
   AppCartoriosRoute: typeof AppCartoriosRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
+  AppEncurtadorRoute: typeof AppEncurtadorRoute
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSiteRoute: typeof AppSiteRoute
@@ -1680,6 +1802,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppCartoriosRoute: AppCartoriosRoute,
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
+  AppEncurtadorRoute: AppEncurtadorRoute,
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSiteRoute: AppSiteRoute,
@@ -1728,6 +1851,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
+  CalculadorasRoute: CalculadorasRoute,
   LoginRoute: LoginRoute,
   PlanosRoute: PlanosRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
@@ -1737,6 +1861,8 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
+  LSlugRoute: LSlugRoute,
+  QueroAnunciarTenantSlugRoute: QueroAnunciarTenantSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,

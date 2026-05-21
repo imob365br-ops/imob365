@@ -23,6 +23,9 @@ import {
   Scale,
   Megaphone,
   FileSignature,
+  Link2,
+  Flag,
+  Gauge,
   ChevronRight,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -76,6 +79,7 @@ const tenantModules: Module[] = [
     items: [
       { to: "/app/site", label: "Site da imobiliária", icon: Globe },
       { to: "/app/portais", label: "Anúncios em portais", icon: Globe2 },
+      { to: "/app/encurtador", label: "Encurtador & QR Code", icon: Link2 },
       { to: "/app/relatorios", label: "Relatórios", icon: BarChart3 },
     ],
   },
@@ -93,7 +97,9 @@ const adminNav: Item[] = [
   { to: "/admin", label: "Visão geral", icon: LayoutDashboard },
   { to: "/admin/tenants", label: "Imobiliárias", icon: Building2 },
   { to: "/admin/planos", label: "Planos", icon: Banknote },
+  { to: "/admin/limites", label: "Limites por plano", icon: Gauge },
   { to: "/admin/modulos", label: "Módulos", icon: Globe2 },
+  { to: "/admin/flags", label: "Feature flags", icon: Flag },
   { to: "/admin/integracoes", label: "Integrações", icon: Settings },
   { to: "/admin/emails", label: "E-mails", icon: Mail },
   { to: "/admin/auditoria", label: "Auditoria", icon: ShieldCheck },

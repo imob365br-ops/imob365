@@ -12,6 +12,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { LeadChat } from "@/components/chat/LeadChat";
 import { LeadPreferenciasMatch } from "@/components/leads/LeadPreferenciasMatch";
 import { LeadTarefas } from "@/components/leads/LeadTarefas";
+import { LeadTimeline } from "@/components/leads/LeadTimeline";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/leads/$id")({
@@ -166,9 +167,23 @@ function LeadDetail() {
           <LeadTarefas leadId={lead.id} tenantId={lead.tenant_id} />
 
           <LeadPreferenciasMatch leadId={lead.id} tenantId={lead.tenant_id} />
+
+          <section className="rounded-xl border border-border bg-card p-6">
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Linha do tempo unificada</h2>
+            <LeadTimeline leadId={lead.id} />
+          </section>
         </div>
 
         <aside className="space-y-4">
+          {(lead.utm_source || lead.utm_medium || lead.utm_campaign) && (
+            <div className="rounded-xl border border-border bg-card p-4 text-xs">
+              <div className="mb-2 font-medium uppercase tracking-wide text-muted-foreground">Origem (UTM)</div>
+              {lead.utm_source && <div><span className="text-muted-foreground">source:</span> {lead.utm_source}</div>}
+              {lead.utm_medium && <div><span className="text-muted-foreground">medium:</span> {lead.utm_medium}</div>}
+              {lead.utm_campaign && <div><span className="text-muted-foreground">campaign:</span> {lead.utm_campaign}</div>}
+              {lead.referrer && <div className="truncate"><span className="text-muted-foreground">ref:</span> {lead.referrer}</div>}
+            </div>
+          )}
           <div className="rounded-xl border border-border bg-card p-4">
             <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-muted-foreground">Etapa</label>
             <Select value={lead.status} onValueChange={(v) => update({ status: v }, { tipo: "mudanca_etapa", conteudo: `${lead.status} → ${v}` })}>

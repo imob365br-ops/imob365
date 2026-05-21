@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { ImovelForm, type ImovelFormData } from "@/components/imoveis/ImovelForm";
+import { ImovelHistorico } from "@/components/imoveis/ImovelHistorico";
 import { slugify } from "@/lib/format";
 import { toast } from "sonner";
 
@@ -201,6 +202,11 @@ function EditarImovel() {
       </section>
 
       <ImovelForm initial={initial} onSubmit={save} submitLabel="Salvar alterações" submitting={saving} mode="edit" />
+
+      <section className="mt-8 rounded-xl border border-border bg-card p-6">
+        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Histórico de alterações</h2>
+        <ImovelHistorico imovelId={id} />
+      </section>
     </div>
   );
 }
