@@ -1,9 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Bed, Bath, Car, Maximize2, MapPin, Home } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -137,6 +142,7 @@ function ImovelDetail() {
             <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
               Anunciado por <span className="font-medium text-foreground">{tenantNome}</span>
             </div>
+            <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
       </main>
@@ -149,5 +155,65 @@ function Spec({ icon: Icon, label }: { icon: typeof Bed; label: string }) {
     <div className="flex items-center gap-1.5 text-foreground/80">
       <Icon className="h-4 w-4 text-primary" /> {label}
     </div>
+  );
+}
+
+function LeadForm({ imovelId, titulo }: { imovelId: string; titulo: string }) {
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [mensagem, setMensagem] = useState(`Olá, tenho interesse no imóvel "${titulo}". Pode me enviar mais informações?`);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (nome.trim().length < 2) return toast.error("Informe seu nome");
+    if (!email.trim() && !telefone.trim()) return toast.error("Informe e-mail ou telefone");
+    setSending(true);
+    const { error } = await (supabase as any).rpc("public_create_lead", {
+      _imovel_id: imovelId,
+      _nome: nome.trim().slice(0, 200),
+      _email: email.trim().slice(0, 255),
+      _telefone: telefone.trim().slice(0, 40),
+      _mensagem: mensagem.trim().slice(0, 2000),
+    });
+    setSending(false);
+    if (error) return toast.error("Não foi possível enviar: " + error.message);
+    setSent(true);
+    toast.success("Mensagem enviada! Um corretor entrará em contato.");
+  }
+
+  if (sent) {
+    return (
+      <div className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+        Recebemos seu contato. Em instantes um corretor responsável vai te procurar.
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={submit} className="mt-6 space-y-3 border-t border-border pt-6">
+      <h3 className="text-sm font-semibold">Falar com um corretor</h3>
+      <div>
+        <Label className="text-xs">Nome *</Label>
+        <Input value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={200} />
+      </div>
+      <div>
+        <Label className="text-xs">E-mail</Label>
+        <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={255} />
+      </div>
+      <div>
+        <Label className="text-xs">Telefone / WhatsApp</Label>
+        <Input value={telefone} onChange={(e) => setTelefone(e.target.value)} maxLength={40} placeholder="(11) 99999-9999" />
+      </div>
+      <div>
+        <Label className="text-xs">Mensagem</Label>
+        <Textarea rows={3} value={mensagem} onChange={(e) => setMensagem(e.target.value)} maxLength={2000} />
+      </div>
+      <Button type="submit" disabled={sending} className="w-full">
+        {sending ? "Enviando…" : "Enviar mensagem"}
+      </Button>
+    </form>
   );
 }
