@@ -15,6 +15,7 @@ import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PlanosRouteImport } from './routes/planos'
+import { Route as MinhasBuscasRouteImport } from './routes/minhas-buscas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LgpdRouteImport } from './routes/lgpd'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
@@ -136,6 +137,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MinhasBuscasRoute = MinhasBuscasRouteImport.update({
+  id: '/minhas-buscas',
+  path: '/minhas-buscas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -625,6 +631,7 @@ export interface FileRoutesByFullPath {
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -723,6 +730,7 @@ export interface FileRoutesByTo {
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -823,6 +831,7 @@ export interface FileRoutesById {
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
+  '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -925,6 +934,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1023,6 +1033,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1122,6 +1133,7 @@ export interface FileRouteTypes {
     | '/favoritos'
     | '/lgpd'
     | '/login'
+    | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
     | '/robots.txt'
@@ -1223,6 +1235,7 @@ export interface RootRouteChildren {
   FavoritosRoute: typeof FavoritosRoute
   LgpdRoute: typeof LgpdRoute
   LoginRoute: typeof LoginRoute
+  MinhasBuscasRoute: typeof MinhasBuscasRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -1293,6 +1306,13 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/planos'
       preLoaderRoute: typeof PlanosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/minhas-buscas': {
+      id: '/minhas-buscas'
+      path: '/minhas-buscas'
+      fullPath: '/minhas-buscas'
+      preLoaderRoute: typeof MinhasBuscasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -2143,6 +2163,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritosRoute: FavoritosRoute,
   LgpdRoute: LgpdRoute,
   LoginRoute: LoginRoute,
+  MinhasBuscasRoute: MinhasBuscasRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
