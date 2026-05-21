@@ -2177,6 +2177,7 @@ export type Database = {
       portal_feeds: {
         Row: {
           created_at: string
+          credentials: Json
           enabled: boolean
           id: string
           last_pull_ip: string | null
@@ -2190,6 +2191,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          credentials?: Json
           enabled?: boolean
           id?: string
           last_pull_ip?: string | null
@@ -2203,6 +2205,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          credentials?: Json
           enabled?: boolean
           id?: string
           last_pull_ip?: string | null
