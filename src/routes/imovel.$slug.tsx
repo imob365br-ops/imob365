@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Bed, Bath, Car, Maximize2, MapPin, Home, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { TrackingPixels } from "@/components/site/TrackingPixels";
+import { useServerFn } from "@tanstack/react-start";
+import { startConversationFromImovel } from "@/lib/chat.functions";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -165,11 +167,54 @@ function ImovelDetail() {
                 </a>
               ) : null;
             })()}
+            <StartChatButton imovelId={imovel.id} titulo={imovel.titulo} />
             <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
       </main>
     </div>
+  );
+}
+
+function StartChatButton({ imovelId, titulo }: { imovelId: string; titulo: string }) {
+  const navigate = useNavigate();
+  const startFn = useServerFn(startConversationFromImovel);
+  const [sending, setSending] = useState(false);
+
+  async function onClick() {
+    const { data } = await supabase.auth.getUser();
+    if (!data.user) {
+      const redir = typeof window !== "undefined" ? window.location.pathname : "/";
+      navigate({ to: "/login", search: { redirect: redir } as any });
+      return;
+    }
+    setSending(true);
+    try {
+      const res = await startFn({
+        data: {
+          imovelId,
+          firstMessage: `Olá, tenho interesse no imóvel "${titulo}". Pode me passar mais informações?`,
+        },
+      });
+      navigate({ to: "/conta/chat/$id", params: { id: res.id } });
+    } catch (e: any) {
+      toast.error(e?.message ?? "Não foi possível iniciar a conversa");
+    } finally {
+      setSending(false);
+    }
+  }
+
+  return (
+    <Button
+      type="button"
+      onClick={onClick}
+      disabled={sending}
+      className="mt-3 w-full"
+      variant="outline"
+    >
+      <MessageCircle className="mr-2 h-4 w-4" />
+      {sending ? "Abrindo conversa…" : "Conversar com o anunciante"}
+    </Button>
   );
 }
 

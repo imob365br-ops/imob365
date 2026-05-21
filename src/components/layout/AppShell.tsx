@@ -1,5 +1,6 @@
 import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
+import { ChatBadge } from "@/components/chat/ChatBadge";
 import {
   Building2,
   Users,
@@ -197,6 +198,7 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
                 Super-admin
               </Link>
             )}
+            <ChatBadge />
             <NotificationBell />
             <ThemeToggle className="text-sidebar-foreground/80 hover:bg-sidebar-accent/60" />
             <div className="hidden truncate text-xs text-sidebar-foreground/70 md:block max-w-[140px]">
@@ -268,6 +270,7 @@ function AdminLayout({
   email: string;
   onSignOut: () => void;
 }) {
+  // placeholder anchor
   return (
     <div className="flex min-h-screen bg-muted/30">
       <aside className="hidden w-64 shrink-0 flex-col border-r border-sidebar-border bg-sidebar p-4 text-sidebar-foreground md:flex">
