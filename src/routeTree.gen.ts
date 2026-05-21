@@ -27,6 +27,7 @@ import { Route as AppPortaisRouteImport } from './routes/app.portais'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
 import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
@@ -151,6 +152,11 @@ const AdminTenantsRoute = AdminTenantsRouteImport.update({
 const AdminPlanosRoute = AdminPlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEmailsRoute = AdminEmailsRouteImport.update({
+  id: '/emails',
+  path: '/emails',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
@@ -347,6 +353,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
@@ -400,6 +407,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/portais': typeof AppPortaisRoute
@@ -455,6 +463,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
+  '/admin/emails': typeof AdminEmailsRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
@@ -512,6 +521,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/admin/auditoria'
+    | '/admin/emails'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/configuracoes'
@@ -565,6 +575,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/admin/auditoria'
+    | '/admin/emails'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/portais'
@@ -619,6 +630,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/signup'
     | '/admin/auditoria'
+    | '/admin/emails'
     | '/admin/planos'
     | '/admin/tenants'
     | '/app/configuracoes'
@@ -812,6 +824,13 @@ declare module '@tanstack/react-router' {
       path: '/planos'
       fullPath: '/admin/planos'
       preLoaderRoute: typeof AdminPlanosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/emails': {
+      id: '/admin/emails'
+      path: '/emails'
+      fullPath: '/admin/emails'
+      preLoaderRoute: typeof AdminEmailsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/auditoria': {
@@ -1064,6 +1083,7 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminAuditoriaRoute: typeof AdminAuditoriaRoute
+  AdminEmailsRoute: typeof AdminEmailsRoute
   AdminPlanosRoute: typeof AdminPlanosRoute
   AdminTenantsRoute: typeof AdminTenantsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -1071,6 +1091,7 @@ interface AdminRouteChildren {
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuditoriaRoute: AdminAuditoriaRoute,
+  AdminEmailsRoute: AdminEmailsRoute,
   AdminPlanosRoute: AdminPlanosRoute,
   AdminTenantsRoute: AdminTenantsRoute,
   AdminIndexRoute: AdminIndexRoute,
