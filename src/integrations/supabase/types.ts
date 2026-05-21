@@ -553,6 +553,48 @@ export type Database = {
         }
         Relationships: []
       }
+      portal_feeds: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          last_pull_ip: string | null
+          last_pull_ua: string | null
+          last_pulled_at: string | null
+          portal_slug: string
+          tenant_id: string
+          updated_at: string
+          validation_message: string | null
+          validation_status: string | null
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_pull_ip?: string | null
+          last_pull_ua?: string | null
+          last_pulled_at?: string | null
+          portal_slug: string
+          tenant_id: string
+          updated_at?: string
+          validation_message?: string | null
+          validation_status?: string | null
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          last_pull_ip?: string | null
+          last_pull_ua?: string | null
+          last_pulled_at?: string | null
+          portal_slug?: string
+          tenant_id?: string
+          updated_at?: string
+          validation_message?: string | null
+          validation_status?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
