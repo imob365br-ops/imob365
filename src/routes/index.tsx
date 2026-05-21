@@ -318,23 +318,6 @@ function Landing() {
         </div>
       </section>
 
-      {/* MÉTRICAS */}
-      <section className="border-b border-border bg-muted/30">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-6 py-10 md:grid-cols-4">
-          {[
-            { v: "365", l: "Dias por ano cuidando do seu negócio" },
-            { v: imoveis.length ? `${imoveis.length}+` : "1k+", l: "Imóveis ativos na plataforma" },
-            { v: tenants.length ? `${tenants.length}+` : "50+", l: "Imobiliárias parceiras" },
-            { v: "100%", l: "Conformidade com a LGPD" },
-          ].map((s) => (
-            <div key={s.l} className="text-center md:text-left">
-              <div className="text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">{s.v}</div>
-              <div className="mt-1 text-xs text-muted-foreground md:text-sm">{s.l}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* IMÓVEIS EM DESTAQUE */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="flex items-end justify-between">
