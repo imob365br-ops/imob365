@@ -143,17 +143,13 @@ function ContactSection({ tenantSlug }: { tenantSlug: string }) {
     e.preventDefault();
     if (form.nome.trim().length < 2) return toast.error("Informe seu nome");
     setSending(true);
-    // Cria lead genérico via insert direto na tabela (RLS público para inserts não existe ainda)
-    // — usamos um RPC público se houver, senão fica como TODO de pipeline.
-    const { error } = await supabase.from("leads").insert({
-      tenant_id: null as any, // ignorado pela função se houver
-      nome: form.nome.trim(),
-      email: form.email || null,
-      telefone: form.telefone || null,
-      mensagem: form.mensagem || null,
-      origem: "site" as any,
-      status: "novo" as any,
-    } as any);
+    const { error } = await supabase.rpc("public_create_tenant_lead" as any, {
+      _tenant_slug: tenantSlug,
+      _nome: form.nome.trim(),
+      _email: form.email || "",
+      _telefone: form.telefone || "",
+      _mensagem: form.mensagem || "",
+    });
     setSending(false);
     if (error) {
       toast.error("Não foi possível enviar agora. Tente o WhatsApp ou email do rodapé.");
