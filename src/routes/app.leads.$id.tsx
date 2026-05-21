@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { LeadChat } from "@/components/chat/LeadChat";
 import { LeadPreferenciasMatch } from "@/components/leads/LeadPreferenciasMatch";
+import { LeadTarefas } from "@/components/leads/LeadTarefas";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/app/leads/$id")({
@@ -161,6 +162,8 @@ function LeadDetail() {
           <section className="rounded-xl border border-border bg-card p-2">
             <LeadChat leadId={lead.id} tenantId={lead.tenant_id} />
           </section>
+
+          <LeadTarefas leadId={lead.id} tenantId={lead.tenant_id} />
 
           <LeadPreferenciasMatch leadId={lead.id} tenantId={lead.tenant_id} />
         </div>
