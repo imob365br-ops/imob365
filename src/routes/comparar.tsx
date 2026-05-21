@@ -20,7 +20,7 @@ function CompararPage() {
   const sp = Route.useSearch();
   const navigate = useNavigate();
   const ids = useMemo(
-    () => sp.ids.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 4),
+    () => sp.ids.split(",").map((s: string) => s.trim()).filter(Boolean).slice(0, 4),
     [sp.ids],
   );
   const [items, setItems] = useState<any[]>([]);
@@ -37,13 +37,13 @@ function CompararPage() {
         .eq("publicado", true)
         .eq("status", "ativo");
       // preserve order from query string
-      const order = new Map(ids.map((id, i) => [id, i]));
+      const order = new Map<string, number>(ids.map((id: string, i: number) => [id, i]));
       const mapped = (data ?? [])
         .map((d: any) => {
           const fotos = (d.imovel_fotos ?? []).slice().sort((a: any, b: any) => (b.capa ? 1 : 0) - (a.capa ? 1 : 0) || a.ordem - b.ordem);
           return { ...d, capa: fotos[0]?.storage_path ?? null };
         })
-        .sort((a: any, b: any) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
+        .sort((a: any, b: any) => ((order.get(a.id) ?? 0) as number) - ((order.get(b.id) ?? 0) as number));
       setItems(mapped);
       setLoading(false);
     })();
@@ -55,7 +55,7 @@ function CompararPage() {
   }
 
   function remove(id: string) {
-    const next = ids.filter((x) => x !== id).join(",");
+    const next = ids.filter((x: string) => x !== id).join(",");
     navigate({ to: "/comparar", search: { ids: next } });
   }
 

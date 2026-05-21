@@ -19,6 +19,7 @@ import { Route as MinhasBuscasRouteImport } from './routes/minhas-buscas'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LgpdRouteImport } from './routes/lgpd'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
+import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
@@ -157,6 +158,11 @@ const LgpdRoute = LgpdRouteImport.update({
 const FavoritosRoute = FavoritosRouteImport.update({
   id: '/favoritos',
   path: '/favoritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompararRoute = CompararRouteImport.update({
+  id: '/comparar',
+  path: '/comparar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculadorasRoute = CalculadorasRouteImport.update({
@@ -628,6 +634,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
@@ -727,6 +734,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
@@ -828,6 +836,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/comparar': typeof CompararRoute
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
@@ -931,6 +940,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
@@ -1030,6 +1040,7 @@ export interface FileRouteTypes {
     | '/'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
@@ -1130,6 +1141,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/comparar'
     | '/favoritos'
     | '/lgpd'
     | '/login'
@@ -1232,6 +1244,7 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   CalculadorasRoute: typeof CalculadorasRoute
+  CompararRoute: typeof CompararRoute
   FavoritosRoute: typeof FavoritosRoute
   LgpdRoute: typeof LgpdRoute
   LoginRoute: typeof LoginRoute
@@ -1334,6 +1347,13 @@ declare module '@tanstack/react-router' {
       path: '/favoritos'
       fullPath: '/favoritos'
       preLoaderRoute: typeof FavoritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparar': {
+      id: '/comparar'
+      path: '/comparar'
+      fullPath: '/comparar'
+      preLoaderRoute: typeof CompararRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculadoras': {
@@ -2160,6 +2180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
   CalculadorasRoute: CalculadorasRoute,
+  CompararRoute: CompararRoute,
   FavoritosRoute: FavoritosRoute,
   LgpdRoute: LgpdRoute,
   LoginRoute: LoginRoute,
