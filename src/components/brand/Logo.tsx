@@ -1,6 +1,6 @@
-import logo from "@/assets/logo-imob365.png";
+import logo from "@/assets/logo-imob365.svg";
 
-export function Logo({ className = "h-8 w-auto" }: { className?: string }) {
+export function Logo({ className = "h-10 w-auto" }: { className?: string }) {
   return <img src={logo} alt="imob365" className={className} loading="lazy" />;
 }
 
