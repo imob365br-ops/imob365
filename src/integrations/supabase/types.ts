@@ -455,6 +455,7 @@ export type Database = {
           corretor_responsavel_id: string | null
           created_at: string
           created_by: string | null
+          custom_data: Json
           descricao: string | null
           endereco_bairro: string | null
           endereco_cep: string | null
@@ -494,6 +495,7 @@ export type Database = {
           corretor_responsavel_id?: string | null
           created_at?: string
           created_by?: string | null
+          custom_data?: Json
           descricao?: string | null
           endereco_bairro?: string | null
           endereco_cep?: string | null
@@ -533,6 +535,7 @@ export type Database = {
           corretor_responsavel_id?: string | null
           created_at?: string
           created_by?: string | null
+          custom_data?: Json
           descricao?: string | null
           endereco_bairro?: string | null
           endereco_cep?: string | null
@@ -885,6 +888,53 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          lida_em: string | null
+          link: string | null
+          mensagem: string | null
+          metadata: Json
+          tenant_id: string
+          tipo: string
+          titulo: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          lida_em?: string | null
+          link?: string | null
+          mensagem?: string | null
+          metadata?: Json
+          tenant_id: string
+          tipo: string
+          titulo: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          lida_em?: string | null
+          link?: string | null
+          mensagem?: string | null
+          metadata?: Json
+          tenant_id?: string
+          tipo?: string
+          titulo?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plans: {
         Row: {
           ativo: boolean
@@ -1024,6 +1074,97 @@ export type Database = {
           reason?: string
         }
         Relationships: []
+      }
+      tenant_custom_fields: {
+        Row: {
+          chave: string
+          created_at: string
+          entidade: string
+          id: string
+          obrigatorio: boolean
+          opcoes: string[]
+          ordem: number
+          rotulo: string
+          tenant_id: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          chave: string
+          created_at?: string
+          entidade?: string
+          id?: string
+          obrigatorio?: boolean
+          opcoes?: string[]
+          ordem?: number
+          rotulo: string
+          tenant_id: string
+          tipo?: string
+          updated_at?: string
+        }
+        Update: {
+          chave?: string
+          created_at?: string
+          entidade?: string
+          id?: string
+          obrigatorio?: boolean
+          opcoes?: string[]
+          ordem?: number
+          rotulo?: string
+          tenant_id?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_custom_fields_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tenant_domains: {
+        Row: {
+          created_at: string
+          dominio: string
+          id: string
+          primario: boolean
+          tenant_id: string
+          updated_at: string
+          verificado: boolean
+          verification_token: string
+        }
+        Insert: {
+          created_at?: string
+          dominio: string
+          id?: string
+          primario?: boolean
+          tenant_id: string
+          updated_at?: string
+          verificado?: boolean
+          verification_token?: string
+        }
+        Update: {
+          created_at?: string
+          dominio?: string
+          id?: string
+          primario?: boolean
+          tenant_id?: string
+          updated_at?: string
+          verificado?: boolean
+          verification_token?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_domains_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tenant_lead_settings: {
         Row: {
@@ -1190,6 +1331,53 @@ export type Database = {
         }
         Relationships: []
       }
+      tenant_webhooks: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          created_by: string | null
+          eventos: string[]
+          id: string
+          nome: string
+          secret: string
+          tenant_id: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          created_by?: string | null
+          eventos?: string[]
+          id?: string
+          nome: string
+          secret?: string
+          tenant_id: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          created_by?: string | null
+          eventos?: string[]
+          id?: string
+          nome?: string
+          secret?: string
+          tenant_id?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_webhooks_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tenants: {
         Row: {
           cnpj: string | null
@@ -1268,6 +1456,59 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      webhook_deliveries: {
+        Row: {
+          created_at: string
+          delivered_at: string | null
+          evento: string
+          id: string
+          last_error: string | null
+          payload: Json
+          response_body: string | null
+          response_status: number | null
+          status: string
+          tenant_id: string
+          tentativas: number
+          webhook_id: string
+        }
+        Insert: {
+          created_at?: string
+          delivered_at?: string | null
+          evento: string
+          id?: string
+          last_error?: string | null
+          payload: Json
+          response_body?: string | null
+          response_status?: number | null
+          status?: string
+          tenant_id: string
+          tentativas?: number
+          webhook_id: string
+        }
+        Update: {
+          created_at?: string
+          delivered_at?: string | null
+          evento?: string
+          id?: string
+          last_error?: string | null
+          payload?: Json
+          response_body?: string | null
+          response_status?: number | null
+          status?: string
+          tenant_id?: string
+          tentativas?: number
+          webhook_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "webhook_deliveries_webhook_id_fkey"
+            columns: ["webhook_id"]
+            isOneToOne: false
+            referencedRelation: "tenant_webhooks"
             referencedColumns: ["id"]
           },
         ]
