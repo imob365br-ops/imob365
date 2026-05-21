@@ -888,6 +888,39 @@ export type Database = {
           },
         ]
       }
+      notification_prefs: {
+        Row: {
+          email_comissao: boolean
+          email_contrato: boolean
+          email_novo_lead: boolean
+          email_visita: boolean
+          inapp_novo_lead: boolean
+          inapp_visita: boolean
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          email_comissao?: boolean
+          email_contrato?: boolean
+          email_novo_lead?: boolean
+          email_visita?: boolean
+          inapp_novo_lead?: boolean
+          inapp_visita?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          email_comissao?: boolean
+          email_contrato?: boolean
+          email_novo_lead?: boolean
+          email_visita?: boolean
+          inapp_novo_lead?: boolean
+          inapp_visita?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       notifications: {
         Row: {
           created_at: string
@@ -1072,6 +1105,48 @@ export type Database = {
           id?: string
           metadata?: Json | null
           reason?: string
+        }
+        Relationships: []
+      }
+      tenant_api_keys: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          id: string
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          nome: string
+          scopes: string[]
+          tenant_id: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          nome: string
+          scopes?: string[]
+          tenant_id: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          id?: string
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          nome?: string
+          scopes?: string[]
+          tenant_id?: string
         }
         Relationships: []
       }
@@ -1460,6 +1535,51 @@ export type Database = {
           },
         ]
       }
+      visitas: {
+        Row: {
+          corretor_id: string | null
+          created_at: string
+          created_by: string | null
+          data_hora: string
+          duracao_min: number
+          id: string
+          imovel_id: string
+          lead_id: string | null
+          observacoes: string | null
+          status: Database["public"]["Enums"]["visita_status"]
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_hora: string
+          duracao_min?: number
+          id?: string
+          imovel_id: string
+          lead_id?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["visita_status"]
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          corretor_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          data_hora?: string
+          duracao_min?: number
+          id?: string
+          imovel_id?: string
+          lead_id?: string | null
+          observacoes?: string | null
+          status?: Database["public"]["Enums"]["visita_status"]
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       webhook_deliveries: {
         Row: {
           created_at: string
@@ -1665,6 +1785,12 @@ export type Database = {
         | "procurador"
         | "outro"
       tenant_status: "trial" | "active" | "suspended" | "cancelled"
+      visita_status:
+        | "agendada"
+        | "confirmada"
+        | "realizada"
+        | "cancelada"
+        | "nao_compareceu"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1867,6 +1993,13 @@ export const Constants = {
         "outro",
       ],
       tenant_status: ["trial", "active", "suspended", "cancelled"],
+      visita_status: [
+        "agendada",
+        "confirmada",
+        "realizada",
+        "cancelada",
+        "nao_compareceu",
+      ],
     },
   },
 } as const
