@@ -76,6 +76,239 @@ export type Database = {
         }
         Relationships: []
       }
+      imoveis: {
+        Row: {
+          aceita_financiamento: boolean
+          aceita_permuta: boolean
+          area_total: number | null
+          area_util: number | null
+          banheiros: number | null
+          caracteristicas: string[]
+          codigo_interno: string | null
+          condominio: number | null
+          corretor_responsavel_id: string | null
+          created_at: string
+          created_by: string | null
+          descricao: string | null
+          endereco_bairro: string | null
+          endereco_cep: string | null
+          endereco_cidade: string | null
+          endereco_complemento: string | null
+          endereco_logradouro: string | null
+          endereco_numero: string | null
+          endereco_uf: string | null
+          finalidade: Database["public"]["Enums"]["imovel_finalidade"]
+          id: string
+          iptu: number | null
+          latitude: number | null
+          longitude: number | null
+          mostrar_endereco_publico: boolean
+          preco: number
+          publicado: boolean
+          publicado_em: string | null
+          quartos: number | null
+          slug: string
+          status: Database["public"]["Enums"]["imovel_status"]
+          suites: number | null
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["imovel_tipo"]
+          titulo: string
+          updated_at: string
+          vagas: number | null
+        }
+        Insert: {
+          aceita_financiamento?: boolean
+          aceita_permuta?: boolean
+          area_total?: number | null
+          area_util?: number | null
+          banheiros?: number | null
+          caracteristicas?: string[]
+          codigo_interno?: string | null
+          condominio?: number | null
+          corretor_responsavel_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          descricao?: string | null
+          endereco_bairro?: string | null
+          endereco_cep?: string | null
+          endereco_cidade?: string | null
+          endereco_complemento?: string | null
+          endereco_logradouro?: string | null
+          endereco_numero?: string | null
+          endereco_uf?: string | null
+          finalidade?: Database["public"]["Enums"]["imovel_finalidade"]
+          id?: string
+          iptu?: number | null
+          latitude?: number | null
+          longitude?: number | null
+          mostrar_endereco_publico?: boolean
+          preco?: number
+          publicado?: boolean
+          publicado_em?: string | null
+          quartos?: number | null
+          slug: string
+          status?: Database["public"]["Enums"]["imovel_status"]
+          suites?: number | null
+          tenant_id: string
+          tipo?: Database["public"]["Enums"]["imovel_tipo"]
+          titulo: string
+          updated_at?: string
+          vagas?: number | null
+        }
+        Update: {
+          aceita_financiamento?: boolean
+          aceita_permuta?: boolean
+          area_total?: number | null
+          area_util?: number | null
+          banheiros?: number | null
+          caracteristicas?: string[]
+          codigo_interno?: string | null
+          condominio?: number | null
+          corretor_responsavel_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          descricao?: string | null
+          endereco_bairro?: string | null
+          endereco_cep?: string | null
+          endereco_cidade?: string | null
+          endereco_complemento?: string | null
+          endereco_logradouro?: string | null
+          endereco_numero?: string | null
+          endereco_uf?: string | null
+          finalidade?: Database["public"]["Enums"]["imovel_finalidade"]
+          id?: string
+          iptu?: number | null
+          latitude?: number | null
+          longitude?: number | null
+          mostrar_endereco_publico?: boolean
+          preco?: number
+          publicado?: boolean
+          publicado_em?: string | null
+          quartos?: number | null
+          slug?: string
+          status?: Database["public"]["Enums"]["imovel_status"]
+          suites?: number | null
+          tenant_id?: string
+          tipo?: Database["public"]["Enums"]["imovel_tipo"]
+          titulo?: string
+          updated_at?: string
+          vagas?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "imoveis_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      imovel_fotos: {
+        Row: {
+          capa: boolean
+          created_at: string
+          id: string
+          imovel_id: string
+          legenda: string | null
+          ordem: number
+          storage_path: string
+          tenant_id: string
+        }
+        Insert: {
+          capa?: boolean
+          created_at?: string
+          id?: string
+          imovel_id: string
+          legenda?: string | null
+          ordem?: number
+          storage_path: string
+          tenant_id: string
+        }
+        Update: {
+          capa?: boolean
+          created_at?: string
+          id?: string
+          imovel_id?: string
+          legenda?: string | null
+          ordem?: number
+          storage_path?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "imovel_fotos_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "imovel_fotos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      imovel_portais: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          external_id: string | null
+          id: string
+          imovel_id: string
+          last_sync_at: string | null
+          last_sync_message: string | null
+          last_sync_status: string | null
+          portal_slug: string
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          imovel_id: string
+          last_sync_at?: string | null
+          last_sync_message?: string | null
+          last_sync_status?: string | null
+          portal_slug: string
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          external_id?: string | null
+          id?: string
+          imovel_id?: string
+          last_sync_at?: string | null
+          last_sync_message?: string | null
+          last_sync_status?: string | null
+          portal_slug?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "imovel_portais_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "imovel_portais_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       modules: {
         Row: {
           core: boolean
@@ -358,6 +591,31 @@ export type Database = {
         | "juridico"
         | "financeiro"
         | "atendente"
+      imovel_finalidade: "venda" | "aluguel" | "temporada"
+      imovel_status:
+        | "rascunho"
+        | "ativo"
+        | "inativo"
+        | "vendido"
+        | "alugado"
+        | "reservado"
+      imovel_tipo:
+        | "apartamento"
+        | "casa"
+        | "casa_condominio"
+        | "sobrado"
+        | "cobertura"
+        | "flat"
+        | "kitnet"
+        | "terreno"
+        | "sitio"
+        | "chacara"
+        | "fazenda"
+        | "comercial_sala"
+        | "comercial_loja"
+        | "comercial_galpao"
+        | "comercial_predio"
+        | "outro"
       tenant_status: "trial" | "active" | "suspended" | "cancelled"
     }
     CompositeTypes: {
@@ -493,6 +751,33 @@ export const Constants = {
         "juridico",
         "financeiro",
         "atendente",
+      ],
+      imovel_finalidade: ["venda", "aluguel", "temporada"],
+      imovel_status: [
+        "rascunho",
+        "ativo",
+        "inativo",
+        "vendido",
+        "alugado",
+        "reservado",
+      ],
+      imovel_tipo: [
+        "apartamento",
+        "casa",
+        "casa_condominio",
+        "sobrado",
+        "cobertura",
+        "flat",
+        "kitnet",
+        "terreno",
+        "sitio",
+        "chacara",
+        "fazenda",
+        "comercial_sala",
+        "comercial_loja",
+        "comercial_galpao",
+        "comercial_predio",
+        "outro",
       ],
       tenant_status: ["trial", "active", "suspended", "cancelled"],
     },
