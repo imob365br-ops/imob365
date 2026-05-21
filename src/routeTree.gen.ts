@@ -25,6 +25,7 @@ import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as AppVisitasRouteImport } from './routes/app.visitas'
+import { Route as AppTarefasRouteImport } from './routes/app.tarefas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
@@ -164,6 +165,11 @@ const CorretorSlugRoute = CorretorSlugRouteImport.update({
 const AppVisitasRoute = AppVisitasRouteImport.update({
   id: '/visitas',
   path: '/visitas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTarefasRoute = AppTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSiteRoute = AppSiteRouteImport.update({
@@ -502,6 +508,7 @@ export interface FileRoutesByFullPath {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
@@ -577,6 +584,7 @@ export interface FileRoutesByTo {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
@@ -656,6 +664,7 @@ export interface FileRoutesById {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
@@ -736,6 +745,7 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
     | '/corretor/$slug'
     | '/docs/api'
@@ -811,6 +821,7 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
     | '/corretor/$slug'
     | '/docs/api'
@@ -889,6 +900,7 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
     | '/corretor/$slug'
     | '/docs/api'
@@ -1085,6 +1097,13 @@ declare module '@tanstack/react-router' {
       path: '/visitas'
       fullPath: '/app/visitas'
       preLoaderRoute: typeof AppVisitasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tarefas': {
+      id: '/app/tarefas'
+      path: '/tarefas'
+      fullPath: '/app/tarefas'
+      preLoaderRoute: typeof AppTarefasRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/site': {
@@ -1593,6 +1612,7 @@ interface AppRouteChildren {
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSiteRoute: typeof AppSiteRoute
+  AppTarefasRoute: typeof AppTarefasRoute
   AppVisitasRoute: typeof AppVisitasRoute
   AppIndexRoute: typeof AppIndexRoute
   AppContratosIdRoute: typeof AppContratosIdRouteWithChildren
@@ -1623,6 +1643,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSiteRoute: AppSiteRoute,
+  AppTarefasRoute: AppTarefasRoute,
   AppVisitasRoute: AppVisitasRoute,
   AppIndexRoute: AppIndexRoute,
   AppContratosIdRoute: AppContratosIdRouteWithChildren,
