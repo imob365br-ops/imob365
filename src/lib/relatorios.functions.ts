@@ -81,7 +81,7 @@ export const getRelatorios = createServerFn({ method: "POST" })
         .eq("tenant_id", tenantId),
       supabase
         .from("leads")
-        .select("id,status,corretor_id,created_at")
+        .select("id,status,corretor_id,created_at,ganho_em,last_contact_at")
         .eq("tenant_id", tenantId)
         .gte("created_at", since.toISOString()),
       supabase
