@@ -16,6 +16,9 @@ import {
   Globe,
   Calendar,
   Landmark,
+  Building,
+  Home,
+  Workflow,
   LogOut,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -29,10 +32,12 @@ type Item = { to: string; label: string; icon: typeof Building2 };
 const tenantNav: Item[] = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard },
   { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
+  { to: "/app/empreendimentos", label: "Empreendimentos", icon: Building },
   { to: "/app/leads", label: "Leads", icon: Users },
   { to: "/app/visitas", label: "Visitas", icon: Calendar },
   { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
   { to: "/app/contratos", label: "Jurídico", icon: FileText },
+  { to: "/app/locacao", label: "Locação", icon: Home },
   { to: "/app/cartorios", label: "Cartórios", icon: Landmark },
   { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
   { to: "/app/comissoes", label: "Comissões", icon: Wallet },

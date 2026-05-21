@@ -509,6 +509,229 @@ export type Database = {
         }
         Relationships: []
       }
+      empreendimento_reservas: {
+        Row: {
+          corretor_id: string | null
+          created_at: string
+          id: string
+          lead_id: string | null
+          observacoes: string | null
+          status: string
+          tenant_id: string
+          unidade_id: string
+          updated_at: string
+          validade: string
+        }
+        Insert: {
+          corretor_id?: string | null
+          created_at?: string
+          id?: string
+          lead_id?: string | null
+          observacoes?: string | null
+          status?: string
+          tenant_id: string
+          unidade_id: string
+          updated_at?: string
+          validade: string
+        }
+        Update: {
+          corretor_id?: string | null
+          created_at?: string
+          id?: string
+          lead_id?: string | null
+          observacoes?: string | null
+          status?: string
+          tenant_id?: string
+          unidade_id?: string
+          updated_at?: string
+          validade?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empreendimento_reservas_corretor_id_fkey"
+            columns: ["corretor_id"]
+            isOneToOne: false
+            referencedRelation: "corretores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empreendimento_reservas_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empreendimento_reservas_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empreendimento_reservas_unidade_id_fkey"
+            columns: ["unidade_id"]
+            isOneToOne: false
+            referencedRelation: "empreendimento_unidades"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empreendimento_unidades: {
+        Row: {
+          andar: number | null
+          area: number | null
+          bloco: string | null
+          created_at: string
+          empreendimento_id: string
+          id: string
+          numero: string
+          observacoes: string | null
+          preco: number | null
+          quartos: number | null
+          status: string
+          suites: number | null
+          tenant_id: string
+          tipo_planta: string | null
+          updated_at: string
+          vagas: number | null
+        }
+        Insert: {
+          andar?: number | null
+          area?: number | null
+          bloco?: string | null
+          created_at?: string
+          empreendimento_id: string
+          id?: string
+          numero: string
+          observacoes?: string | null
+          preco?: number | null
+          quartos?: number | null
+          status?: string
+          suites?: number | null
+          tenant_id: string
+          tipo_planta?: string | null
+          updated_at?: string
+          vagas?: number | null
+        }
+        Update: {
+          andar?: number | null
+          area?: number | null
+          bloco?: string | null
+          created_at?: string
+          empreendimento_id?: string
+          id?: string
+          numero?: string
+          observacoes?: string | null
+          preco?: number | null
+          quartos?: number | null
+          status?: string
+          suites?: number | null
+          tenant_id?: string
+          tipo_planta?: string | null
+          updated_at?: string
+          vagas?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empreendimento_unidades_empreendimento_id_fkey"
+            columns: ["empreendimento_id"]
+            isOneToOne: false
+            referencedRelation: "empreendimentos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "empreendimento_unidades_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      empreendimentos: {
+        Row: {
+          cnpj_construtora: string | null
+          construtora: string | null
+          created_at: string
+          descricao: string | null
+          endereco_bairro: string | null
+          endereco_cep: string | null
+          endereco_cidade: string | null
+          endereco_logradouro: string | null
+          endereco_numero: string | null
+          endereco_uf: string | null
+          entrega_prevista: string | null
+          fase: string
+          fotos_urls: string[]
+          id: string
+          latitude: number | null
+          longitude: number | null
+          nome: string
+          publicado: boolean
+          slug: string
+          tenant_id: string
+          unidades_total: number | null
+          updated_at: string
+        }
+        Insert: {
+          cnpj_construtora?: string | null
+          construtora?: string | null
+          created_at?: string
+          descricao?: string | null
+          endereco_bairro?: string | null
+          endereco_cep?: string | null
+          endereco_cidade?: string | null
+          endereco_logradouro?: string | null
+          endereco_numero?: string | null
+          endereco_uf?: string | null
+          entrega_prevista?: string | null
+          fase?: string
+          fotos_urls?: string[]
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          nome: string
+          publicado?: boolean
+          slug: string
+          tenant_id: string
+          unidades_total?: number | null
+          updated_at?: string
+        }
+        Update: {
+          cnpj_construtora?: string | null
+          construtora?: string | null
+          created_at?: string
+          descricao?: string | null
+          endereco_bairro?: string | null
+          endereco_cep?: string | null
+          endereco_cidade?: string | null
+          endereco_logradouro?: string | null
+          endereco_numero?: string | null
+          endereco_uf?: string | null
+          entrega_prevista?: string | null
+          fase?: string
+          fotos_urls?: string[]
+          id?: string
+          latitude?: number | null
+          longitude?: number | null
+          nome?: string
+          publicado?: boolean
+          slug?: string
+          tenant_id?: string
+          unidades_total?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "empreendimentos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       global_settings: {
         Row: {
           key: string
@@ -828,6 +1051,323 @@ export type Database = {
           },
         ]
       }
+      lead_cadencia_jobs: {
+        Row: {
+          cadencia_id: string
+          created_at: string
+          executed_at: string | null
+          id: string
+          lead_id: string
+          resultado: string | null
+          scheduled_at: string
+          status: string
+          step_id: string
+          tenant_id: string
+        }
+        Insert: {
+          cadencia_id: string
+          created_at?: string
+          executed_at?: string | null
+          id?: string
+          lead_id: string
+          resultado?: string | null
+          scheduled_at: string
+          status?: string
+          step_id: string
+          tenant_id: string
+        }
+        Update: {
+          cadencia_id?: string
+          created_at?: string
+          executed_at?: string | null
+          id?: string
+          lead_id?: string
+          resultado?: string | null
+          scheduled_at?: string
+          status?: string
+          step_id?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_cadencia_jobs_cadencia_id_fkey"
+            columns: ["cadencia_id"]
+            isOneToOne: false
+            referencedRelation: "lead_cadencias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_cadencia_jobs_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_cadencia_jobs_step_id_fkey"
+            columns: ["step_id"]
+            isOneToOne: false
+            referencedRelation: "lead_cadencia_steps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_cadencia_jobs_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_cadencia_steps: {
+        Row: {
+          assunto: string | null
+          cadencia_id: string
+          canal: string
+          created_at: string
+          delay_horas: number
+          id: string
+          ordem: number
+          template: string
+          tenant_id: string
+        }
+        Insert: {
+          assunto?: string | null
+          cadencia_id: string
+          canal: string
+          created_at?: string
+          delay_horas?: number
+          id?: string
+          ordem?: number
+          template: string
+          tenant_id: string
+        }
+        Update: {
+          assunto?: string | null
+          cadencia_id?: string
+          canal?: string
+          created_at?: string
+          delay_horas?: number
+          id?: string
+          ordem?: number
+          template?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_cadencia_steps_cadencia_id_fkey"
+            columns: ["cadencia_id"]
+            isOneToOne: false
+            referencedRelation: "lead_cadencias"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_cadencia_steps_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_cadencias: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          descricao: string | null
+          id: string
+          nome: string
+          tenant_id: string
+          trigger_etapa_id: string | null
+          trigger_origem: string | null
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          nome: string
+          tenant_id: string
+          trigger_etapa_id?: string | null
+          trigger_origem?: string | null
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          nome?: string
+          tenant_id?: string
+          trigger_etapa_id?: string | null
+          trigger_origem?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_cadencias_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_cadencias_trigger_etapa_id_fkey"
+            columns: ["trigger_etapa_id"]
+            isOneToOne: false
+            referencedRelation: "lead_funil_etapas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_funil_etapas: {
+        Row: {
+          cor: string | null
+          created_at: string
+          funil_id: string
+          id: string
+          is_ganho: boolean
+          is_perdido: boolean
+          nome: string
+          ordem: number
+          sla_horas: number | null
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          cor?: string | null
+          created_at?: string
+          funil_id: string
+          id?: string
+          is_ganho?: boolean
+          is_perdido?: boolean
+          nome: string
+          ordem?: number
+          sla_horas?: number | null
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          cor?: string | null
+          created_at?: string
+          funil_id?: string
+          id?: string
+          is_ganho?: boolean
+          is_perdido?: boolean
+          nome?: string
+          ordem?: number
+          sla_horas?: number | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_funil_etapas_funil_id_fkey"
+            columns: ["funil_id"]
+            isOneToOne: false
+            referencedRelation: "lead_funis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_funil_etapas_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_funis: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          id: string
+          is_default: boolean
+          nome: string
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          nome: string
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          id?: string
+          is_default?: boolean
+          nome?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_funis_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_imovel_matches: {
+        Row: {
+          created_at: string
+          id: string
+          imovel_id: string
+          lead_id: string
+          motivo: Json
+          score: number
+          tenant_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          imovel_id: string
+          lead_id: string
+          motivo?: Json
+          score?: number
+          tenant_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          imovel_id?: string
+          lead_id?: string
+          motivo?: Json
+          score?: number
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_imovel_matches_imovel_id_fkey"
+            columns: ["imovel_id"]
+            isOneToOne: false
+            referencedRelation: "imoveis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_imovel_matches_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_imovel_matches_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lead_interacoes: {
         Row: {
           conteudo: string | null
@@ -920,18 +1460,127 @@ export type Database = {
           },
         ]
       }
+      lead_preferencias: {
+        Row: {
+          area_min: number | null
+          bairros: string[]
+          cidades: string[]
+          finalidade: string | null
+          lead_id: string
+          observacoes: string | null
+          preco_max: number | null
+          preco_min: number | null
+          quartos_min: number | null
+          tenant_id: string
+          tipos: string[]
+          updated_at: string
+          vagas_min: number | null
+        }
+        Insert: {
+          area_min?: number | null
+          bairros?: string[]
+          cidades?: string[]
+          finalidade?: string | null
+          lead_id: string
+          observacoes?: string | null
+          preco_max?: number | null
+          preco_min?: number | null
+          quartos_min?: number | null
+          tenant_id: string
+          tipos?: string[]
+          updated_at?: string
+          vagas_min?: number | null
+        }
+        Update: {
+          area_min?: number | null
+          bairros?: string[]
+          cidades?: string[]
+          finalidade?: string | null
+          lead_id?: string
+          observacoes?: string | null
+          preco_max?: number | null
+          preco_min?: number | null
+          quartos_min?: number | null
+          tenant_id?: string
+          tipos?: string[]
+          updated_at?: string
+          vagas_min?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_preferencias_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: true
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lead_preferencias_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_scoring_regras: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          descricao: string | null
+          evento: string
+          id: string
+          pontos: number
+          tenant_id: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          evento: string
+          id?: string
+          pontos?: number
+          tenant_id: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          evento?: string
+          id?: string
+          pontos?: number
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_scoring_regras_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       leads: {
         Row: {
           corretor_id: string | null
           created_at: string
           email: string | null
+          etapa_id: string | null
+          funil_id: string | null
+          ganho_em: string | null
           id: string
           imovel_id: string | null
           ip: string | null
+          last_contact_at: string | null
           mensagem: string | null
+          next_action_at: string | null
           nome: string
           origem: Database["public"]["Enums"]["lead_origem"]
+          perdido_em: string | null
           perdido_motivo: string | null
+          score: number
+          sla_due_at: string | null
           status: Database["public"]["Enums"]["lead_status"]
           telefone: string | null
           tenant_id: string
@@ -942,13 +1591,21 @@ export type Database = {
           corretor_id?: string | null
           created_at?: string
           email?: string | null
+          etapa_id?: string | null
+          funil_id?: string | null
+          ganho_em?: string | null
           id?: string
           imovel_id?: string | null
           ip?: string | null
+          last_contact_at?: string | null
           mensagem?: string | null
+          next_action_at?: string | null
           nome: string
           origem?: Database["public"]["Enums"]["lead_origem"]
+          perdido_em?: string | null
           perdido_motivo?: string | null
+          score?: number
+          sla_due_at?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
           tenant_id: string
@@ -959,20 +1616,346 @@ export type Database = {
           corretor_id?: string | null
           created_at?: string
           email?: string | null
+          etapa_id?: string | null
+          funil_id?: string | null
+          ganho_em?: string | null
           id?: string
           imovel_id?: string | null
           ip?: string | null
+          last_contact_at?: string | null
           mensagem?: string | null
+          next_action_at?: string | null
           nome?: string
           origem?: Database["public"]["Enums"]["lead_origem"]
+          perdido_em?: string | null
           perdido_motivo?: string | null
+          score?: number
+          sla_due_at?: string | null
           status?: Database["public"]["Enums"]["lead_status"]
           telefone?: string | null
           tenant_id?: string
           updated_at?: string
           user_agent?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "leads_etapa_id_fkey"
+            columns: ["etapa_id"]
+            isOneToOne: false
+            referencedRelation: "lead_funil_etapas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "leads_funil_id_fkey"
+            columns: ["funil_id"]
+            isOneToOne: false
+            referencedRelation: "lead_funis"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locacao_garantias: {
+        Row: {
+          ativo: boolean
+          contrato_id: string
+          created_at: string
+          dados: Json
+          id: string
+          tenant_id: string
+          tipo: string
+          updated_at: string
+          valor: number | null
+          vencimento: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          contrato_id: string
+          created_at?: string
+          dados?: Json
+          id?: string
+          tenant_id: string
+          tipo: string
+          updated_at?: string
+          valor?: number | null
+          vencimento?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          contrato_id?: string
+          created_at?: string
+          dados?: Json
+          id?: string
+          tenant_id?: string
+          tipo?: string
+          updated_at?: string
+          valor?: number | null
+          vencimento?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locacao_garantias_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "locacao_garantias_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locacao_ordens_servico: {
+        Row: {
+          aberta_em: string
+          concluida_em: string | null
+          contrato_id: string
+          created_at: string
+          custo: number | null
+          descricao: string | null
+          id: string
+          prevista_para: string | null
+          prioridade: string
+          responsavel: string | null
+          status: string
+          tenant_id: string
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          aberta_em?: string
+          concluida_em?: string | null
+          contrato_id: string
+          created_at?: string
+          custo?: number | null
+          descricao?: string | null
+          id?: string
+          prevista_para?: string | null
+          prioridade?: string
+          responsavel?: string | null
+          status?: string
+          tenant_id: string
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          aberta_em?: string
+          concluida_em?: string | null
+          contrato_id?: string
+          created_at?: string
+          custo?: number | null
+          descricao?: string | null
+          id?: string
+          prevista_para?: string | null
+          prioridade?: string
+          responsavel?: string | null
+          status?: string
+          tenant_id?: string
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locacao_ordens_servico_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "locacao_ordens_servico_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locacao_reajustes: {
+        Row: {
+          contrato_id: string
+          created_at: string
+          id: string
+          indice: string
+          observacoes: string | null
+          periodicidade_meses: number
+          proximo_reajuste: string | null
+          tenant_id: string
+          ultimo_reajuste: string | null
+          ultimo_valor: number | null
+          updated_at: string
+        }
+        Insert: {
+          contrato_id: string
+          created_at?: string
+          id?: string
+          indice?: string
+          observacoes?: string | null
+          periodicidade_meses?: number
+          proximo_reajuste?: string | null
+          tenant_id: string
+          ultimo_reajuste?: string | null
+          ultimo_valor?: number | null
+          updated_at?: string
+        }
+        Update: {
+          contrato_id?: string
+          created_at?: string
+          id?: string
+          indice?: string
+          observacoes?: string | null
+          periodicidade_meses?: number
+          proximo_reajuste?: string | null
+          tenant_id?: string
+          ultimo_reajuste?: string | null
+          ultimo_valor?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locacao_reajustes_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "locacao_reajustes_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locacao_repasses: {
+        Row: {
+          contrato_id: string
+          created_at: string
+          data_recebimento: string | null
+          data_repasse: string | null
+          id: string
+          mes_referencia: string
+          observacoes: string | null
+          outros_descontos: number
+          status: string
+          taxa_admin_percentual: number
+          taxa_admin_valor: number
+          tenant_id: string
+          updated_at: string
+          valor_aluguel: number
+          valor_repasse: number
+        }
+        Insert: {
+          contrato_id: string
+          created_at?: string
+          data_recebimento?: string | null
+          data_repasse?: string | null
+          id?: string
+          mes_referencia: string
+          observacoes?: string | null
+          outros_descontos?: number
+          status?: string
+          taxa_admin_percentual?: number
+          taxa_admin_valor?: number
+          tenant_id: string
+          updated_at?: string
+          valor_aluguel?: number
+          valor_repasse?: number
+        }
+        Update: {
+          contrato_id?: string
+          created_at?: string
+          data_recebimento?: string | null
+          data_repasse?: string | null
+          id?: string
+          mes_referencia?: string
+          observacoes?: string | null
+          outros_descontos?: number
+          status?: string
+          taxa_admin_percentual?: number
+          taxa_admin_valor?: number
+          tenant_id?: string
+          updated_at?: string
+          valor_aluguel?: number
+          valor_repasse?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locacao_repasses_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "locacao_repasses_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locacao_vistorias: {
+        Row: {
+          contrato_id: string
+          created_at: string
+          data: string
+          fotos_urls: string[]
+          id: string
+          observacoes: string | null
+          responsavel: string | null
+          status: string
+          tenant_id: string
+          tipo: string
+          updated_at: string
+        }
+        Insert: {
+          contrato_id: string
+          created_at?: string
+          data: string
+          fotos_urls?: string[]
+          id?: string
+          observacoes?: string | null
+          responsavel?: string | null
+          status?: string
+          tenant_id: string
+          tipo: string
+          updated_at?: string
+        }
+        Update: {
+          contrato_id?: string
+          created_at?: string
+          data?: string
+          fotos_urls?: string[]
+          id?: string
+          observacoes?: string | null
+          responsavel?: string | null
+          status?: string
+          tenant_id?: string
+          tipo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "locacao_vistorias_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "locacao_vistorias_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       modules: {
         Row: {
@@ -1775,6 +2758,7 @@ export type Database = {
     }
     Functions: {
       assign_lead_round_robin: { Args: { _tenant_id: string }; Returns: string }
+      compute_lead_matches: { Args: { _lead_id: string }; Returns: number }
       current_tenant_id: { Args: { _user_id: string }; Returns: string }
       delete_email: {
         Args: { message_id: number; queue_name: string }

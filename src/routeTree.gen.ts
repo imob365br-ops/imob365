@@ -36,9 +36,11 @@ import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
 import { Route as AdminIntegracoesRouteImport } from './routes/admin.integracoes'
 import { Route as AdminEmailsRouteImport } from './routes/admin.emails'
 import { Route as AdminAuditoriaRouteImport } from './routes/admin.auditoria'
+import { Route as AppLocacaoIndexRouteImport } from './routes/app.locacao.index'
 import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
 import { Route as AppFinanceiroIndexRouteImport } from './routes/app.financeiro.index'
+import { Route as AppEmpreendimentosIndexRouteImport } from './routes/app.empreendimentos.index'
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
 import { Route as AppContratosIndexRouteImport } from './routes/app.contratos.index'
 import { Route as AppConfiguracoesIndexRouteImport } from './routes/app.configuracoes.index'
@@ -49,6 +51,7 @@ import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 import { Route as AppFinanceiroNovoRouteImport } from './routes/app.financeiro.novo'
 import { Route as AppFinanceiroIdRouteImport } from './routes/app.financeiro.$id'
+import { Route as AppEmpreendimentosIdRouteImport } from './routes/app.empreendimentos.$id'
 import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
 import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id'
 import { Route as AppContratosNovoRouteImport } from './routes/app.contratos.novo'
@@ -56,15 +59,18 @@ import { Route as AppContratosModelosRouteImport } from './routes/app.contratos.
 import { Route as AppContratosIdRouteImport } from './routes/app.contratos.$id'
 import { Route as AppConfiguracoesWebhooksRouteImport } from './routes/app.configuracoes.webhooks'
 import { Route as AppConfiguracoesSegurancaRouteImport } from './routes/app.configuracoes.seguranca'
+import { Route as AppConfiguracoesScoringRouteImport } from './routes/app.configuracoes.scoring'
 import { Route as AppConfiguracoesPrivacidadeRouteImport } from './routes/app.configuracoes.privacidade'
 import { Route as AppConfiguracoesNotificacoesRouteImport } from './routes/app.configuracoes.notificacoes'
 import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImportarRouteImport } from './routes/app.configuracoes.importar'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
 import { Route as AppConfiguracoesGoliveRouteImport } from './routes/app.configuracoes.golive'
+import { Route as AppConfiguracoesFunisRouteImport } from './routes/app.configuracoes.funis'
 import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
+import { Route as AppConfiguracoesCadenciasRouteImport } from './routes/app.configuracoes.cadencias'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as AppConfiguracoesApiRouteImport } from './routes/app.configuracoes.api'
 import { Route as ApiPublicHealthRouteImport } from './routes/api.public.health'
@@ -215,6 +221,11 @@ const AdminAuditoriaRoute = AdminAuditoriaRouteImport.update({
   path: '/auditoria',
   getParentRoute: () => AdminRoute,
 } as any)
+const AppLocacaoIndexRoute = AppLocacaoIndexRouteImport.update({
+  id: '/locacao/',
+  path: '/locacao/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLeadsIndexRoute = AppLeadsIndexRouteImport.update({
   id: '/leads/',
   path: '/leads/',
@@ -228,6 +239,11 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
 const AppFinanceiroIndexRoute = AppFinanceiroIndexRouteImport.update({
   id: '/financeiro/',
   path: '/financeiro/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEmpreendimentosIndexRoute = AppEmpreendimentosIndexRouteImport.update({
+  id: '/empreendimentos/',
+  path: '/empreendimentos/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
@@ -280,6 +296,11 @@ const AppFinanceiroIdRoute = AppFinanceiroIdRouteImport.update({
   path: '/financeiro/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppEmpreendimentosIdRoute = AppEmpreendimentosIdRouteImport.update({
+  id: '/empreendimentos/$id',
+  path: '/empreendimentos/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCorretoresNovoRoute = AppCorretoresNovoRouteImport.update({
   id: '/corretores/novo',
   path: '/corretores/novo',
@@ -317,6 +338,11 @@ const AppConfiguracoesSegurancaRoute =
     path: '/seguranca',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesScoringRoute = AppConfiguracoesScoringRouteImport.update({
+  id: '/scoring',
+  path: '/scoring',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesPrivacidadeRoute =
   AppConfiguracoesPrivacidadeRouteImport.update({
     id: '/privacidade',
@@ -351,6 +377,11 @@ const AppConfiguracoesGoliveRoute = AppConfiguracoesGoliveRouteImport.update({
   path: '/golive',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesFunisRoute = AppConfiguracoesFunisRouteImport.update({
+  id: '/funis',
+  path: '/funis',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
   id: '/equipe',
   path: '/equipe',
@@ -367,6 +398,12 @@ const AppConfiguracoesCamposRoute = AppConfiguracoesCamposRouteImport.update({
   path: '/campos',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppConfiguracoesCadenciasRoute =
+  AppConfiguracoesCadenciasRouteImport.update({
+    id: '/cadencias',
+    path: '/cadencias',
+    getParentRoute: () => AppConfiguracoesRoute,
+  } as any)
 const AppConfiguracoesBrandingRoute =
   AppConfiguracoesBrandingRouteImport.update({
     id: '/branding',
@@ -475,15 +512,18 @@ export interface FileRoutesByFullPath {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -491,6 +531,7 @@ export interface FileRoutesByFullPath {
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/empreendimentos/$id': typeof AppEmpreendimentosIdRoute
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -501,9 +542,11 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
+  '/app/empreendimentos/': typeof AppEmpreendimentosIndexRoute
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/app/locacao/': typeof AppLocacaoIndexRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -544,15 +587,18 @@ export interface FileRoutesByTo {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -560,6 +606,7 @@ export interface FileRoutesByTo {
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/empreendimentos/$id': typeof AppEmpreendimentosIdRoute
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -570,9 +617,11 @@ export interface FileRoutesByTo {
   '/app/configuracoes': typeof AppConfiguracoesIndexRoute
   '/app/contratos': typeof AppContratosIndexRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
+  '/app/empreendimentos': typeof AppEmpreendimentosIndexRoute
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/app/locacao': typeof AppLocacaoIndexRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -617,15 +666,18 @@ export interface FileRoutesById {
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
+  '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
   '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
+  '/app/configuracoes/funis': typeof AppConfiguracoesFunisRoute
   '/app/configuracoes/golive': typeof AppConfiguracoesGoliveRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
   '/app/configuracoes/importar': typeof AppConfiguracoesImportarRoute
   '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/configuracoes/notificacoes': typeof AppConfiguracoesNotificacoesRoute
   '/app/configuracoes/privacidade': typeof AppConfiguracoesPrivacidadeRoute
+  '/app/configuracoes/scoring': typeof AppConfiguracoesScoringRoute
   '/app/configuracoes/seguranca': typeof AppConfiguracoesSegurancaRoute
   '/app/configuracoes/webhooks': typeof AppConfiguracoesWebhooksRoute
   '/app/contratos/$id': typeof AppContratosIdRouteWithChildren
@@ -633,6 +685,7 @@ export interface FileRoutesById {
   '/app/contratos/novo': typeof AppContratosNovoRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
+  '/app/empreendimentos/$id': typeof AppEmpreendimentosIdRoute
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -643,9 +696,11 @@ export interface FileRoutesById {
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
+  '/app/empreendimentos/': typeof AppEmpreendimentosIndexRoute
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/app/locacao/': typeof AppLocacaoIndexRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
@@ -691,15 +746,18 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -707,6 +765,7 @@ export interface FileRouteTypes {
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/empreendimentos/$id'
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
@@ -717,9 +776,11 @@ export interface FileRouteTypes {
     | '/app/configuracoes/'
     | '/app/contratos/'
     | '/app/corretores/'
+    | '/app/empreendimentos/'
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/app/locacao/'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -760,15 +821,18 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -776,6 +840,7 @@ export interface FileRouteTypes {
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/empreendimentos/$id'
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
@@ -786,9 +851,11 @@ export interface FileRouteTypes {
     | '/app/configuracoes'
     | '/app/contratos'
     | '/app/corretores'
+    | '/app/empreendimentos'
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
+    | '/app/locacao'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -832,15 +899,18 @@ export interface FileRouteTypes {
     | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
+    | '/app/configuracoes/cadencias'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
     | '/app/configuracoes/equipe'
+    | '/app/configuracoes/funis'
     | '/app/configuracoes/golive'
     | '/app/configuracoes/imobiliaria'
     | '/app/configuracoes/importar'
     | '/app/configuracoes/modulos'
     | '/app/configuracoes/notificacoes'
     | '/app/configuracoes/privacidade'
+    | '/app/configuracoes/scoring'
     | '/app/configuracoes/seguranca'
     | '/app/configuracoes/webhooks'
     | '/app/contratos/$id'
@@ -848,6 +918,7 @@ export interface FileRouteTypes {
     | '/app/contratos/novo'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
+    | '/app/empreendimentos/$id'
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
@@ -858,9 +929,11 @@ export interface FileRouteTypes {
     | '/app/configuracoes/'
     | '/app/contratos/'
     | '/app/corretores/'
+    | '/app/empreendimentos/'
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/app/locacao/'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
     | '/api/public/webhooks/deliver'
@@ -1091,6 +1164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminAuditoriaRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/app/locacao/': {
+      id: '/app/locacao/'
+      path: '/locacao'
+      fullPath: '/app/locacao/'
+      preLoaderRoute: typeof AppLocacaoIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/leads/': {
       id: '/app/leads/'
       path: '/leads'
@@ -1110,6 +1190,13 @@ declare module '@tanstack/react-router' {
       path: '/financeiro'
       fullPath: '/app/financeiro/'
       preLoaderRoute: typeof AppFinanceiroIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/empreendimentos/': {
+      id: '/app/empreendimentos/'
+      path: '/empreendimentos'
+      fullPath: '/app/empreendimentos/'
+      preLoaderRoute: typeof AppEmpreendimentosIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/corretores/': {
@@ -1182,6 +1269,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFinanceiroIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/empreendimentos/$id': {
+      id: '/app/empreendimentos/$id'
+      path: '/empreendimentos/$id'
+      fullPath: '/app/empreendimentos/$id'
+      preLoaderRoute: typeof AppEmpreendimentosIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/corretores/novo': {
       id: '/app/corretores/novo'
       path: '/corretores/novo'
@@ -1231,6 +1325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesSegurancaRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/scoring': {
+      id: '/app/configuracoes/scoring'
+      path: '/scoring'
+      fullPath: '/app/configuracoes/scoring'
+      preLoaderRoute: typeof AppConfiguracoesScoringRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/privacidade': {
       id: '/app/configuracoes/privacidade'
       path: '/privacidade'
@@ -1273,6 +1374,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesGoliveRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/funis': {
+      id: '/app/configuracoes/funis'
+      path: '/funis'
+      fullPath: '/app/configuracoes/funis'
+      preLoaderRoute: typeof AppConfiguracoesFunisRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/equipe': {
       id: '/app/configuracoes/equipe'
       path: '/equipe'
@@ -1292,6 +1400,13 @@ declare module '@tanstack/react-router' {
       path: '/campos'
       fullPath: '/app/configuracoes/campos'
       preLoaderRoute: typeof AppConfiguracoesCamposRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/cadencias': {
+      id: '/app/configuracoes/cadencias'
+      path: '/cadencias'
+      fullPath: '/app/configuracoes/cadencias'
+      preLoaderRoute: typeof AppConfiguracoesCadenciasRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
     '/app/configuracoes/branding': {
@@ -1420,15 +1535,18 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 interface AppConfiguracoesRouteChildren {
   AppConfiguracoesApiRoute: typeof AppConfiguracoesApiRoute
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
+  AppConfiguracoesCadenciasRoute: typeof AppConfiguracoesCadenciasRoute
   AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
   AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
+  AppConfiguracoesFunisRoute: typeof AppConfiguracoesFunisRoute
   AppConfiguracoesGoliveRoute: typeof AppConfiguracoesGoliveRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
   AppConfiguracoesImportarRoute: typeof AppConfiguracoesImportarRoute
   AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesNotificacoesRoute: typeof AppConfiguracoesNotificacoesRoute
   AppConfiguracoesPrivacidadeRoute: typeof AppConfiguracoesPrivacidadeRoute
+  AppConfiguracoesScoringRoute: typeof AppConfiguracoesScoringRoute
   AppConfiguracoesSegurancaRoute: typeof AppConfiguracoesSegurancaRoute
   AppConfiguracoesWebhooksRoute: typeof AppConfiguracoesWebhooksRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
@@ -1437,15 +1555,18 @@ interface AppConfiguracoesRouteChildren {
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
   AppConfiguracoesApiRoute: AppConfiguracoesApiRoute,
   AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
+  AppConfiguracoesCadenciasRoute: AppConfiguracoesCadenciasRoute,
   AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
   AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
+  AppConfiguracoesFunisRoute: AppConfiguracoesFunisRoute,
   AppConfiguracoesGoliveRoute: AppConfiguracoesGoliveRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
   AppConfiguracoesImportarRoute: AppConfiguracoesImportarRoute,
   AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesNotificacoesRoute: AppConfiguracoesNotificacoesRoute,
   AppConfiguracoesPrivacidadeRoute: AppConfiguracoesPrivacidadeRoute,
+  AppConfiguracoesScoringRoute: AppConfiguracoesScoringRoute,
   AppConfiguracoesSegurancaRoute: AppConfiguracoesSegurancaRoute,
   AppConfiguracoesWebhooksRoute: AppConfiguracoesWebhooksRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
@@ -1479,6 +1600,7 @@ interface AppRouteChildren {
   AppContratosNovoRoute: typeof AppContratosNovoRoute
   AppCorretoresIdRoute: typeof AppCorretoresIdRoute
   AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
+  AppEmpreendimentosIdRoute: typeof AppEmpreendimentosIdRoute
   AppFinanceiroIdRoute: typeof AppFinanceiroIdRoute
   AppFinanceiroNovoRoute: typeof AppFinanceiroNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
@@ -1488,9 +1610,11 @@ interface AppRouteChildren {
   AppComissoesIndexRoute: typeof AppComissoesIndexRoute
   AppContratosIndexRoute: typeof AppContratosIndexRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
+  AppEmpreendimentosIndexRoute: typeof AppEmpreendimentosIndexRoute
   AppFinanceiroIndexRoute: typeof AppFinanceiroIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
   AppLeadsIndexRoute: typeof AppLeadsIndexRoute
+  AppLocacaoIndexRoute: typeof AppLocacaoIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -1506,6 +1630,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppContratosNovoRoute: AppContratosNovoRoute,
   AppCorretoresIdRoute: AppCorretoresIdRoute,
   AppCorretoresNovoRoute: AppCorretoresNovoRoute,
+  AppEmpreendimentosIdRoute: AppEmpreendimentosIdRoute,
   AppFinanceiroIdRoute: AppFinanceiroIdRoute,
   AppFinanceiroNovoRoute: AppFinanceiroNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
@@ -1515,9 +1640,11 @@ const AppRouteChildren: AppRouteChildren = {
   AppComissoesIndexRoute: AppComissoesIndexRoute,
   AppContratosIndexRoute: AppContratosIndexRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
+  AppEmpreendimentosIndexRoute: AppEmpreendimentosIndexRoute,
   AppFinanceiroIndexRoute: AppFinanceiroIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
   AppLeadsIndexRoute: AppLeadsIndexRoute,
+  AppLocacaoIndexRoute: AppLocacaoIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
