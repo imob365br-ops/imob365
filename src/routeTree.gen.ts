@@ -13,6 +13,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
@@ -119,6 +120,11 @@ const SignupRoute = SignupRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanosRoute = PlanosRouteImport.update({
@@ -582,6 +588,7 @@ export interface FileRoutesByFullPath {
   '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -673,6 +680,7 @@ export interface FileRoutesByTo {
   '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -766,6 +774,7 @@ export interface FileRoutesById {
   '/calculadoras': typeof CalculadorasRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -861,6 +870,7 @@ export interface FileRouteTypes {
     | '/calculadoras'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -952,6 +962,7 @@ export interface FileRouteTypes {
     | '/calculadoras'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -1044,6 +1055,7 @@ export interface FileRouteTypes {
     | '/calculadoras'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -1138,6 +1150,7 @@ export interface RootRouteChildren {
   CalculadorasRoute: typeof CalculadorasRoute
   LoginRoute: typeof LoginRoute
   PlanosRoute: typeof PlanosRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
@@ -1191,6 +1204,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/planos': {
@@ -1980,6 +2000,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalculadorasRoute: CalculadorasRoute,
   LoginRoute: LoginRoute,
   PlanosRoute: PlanosRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
