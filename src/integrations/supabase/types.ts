@@ -3443,13 +3443,18 @@ export type Database = {
           id: string
           imovel_id: string
           lead_id: string | null
+          lembrete_enviado_at: string | null
           nps_comentario: string | null
+          nps_enviado_at: string | null
           nps_respondido_at: string | null
           nps_score: number | null
           observacoes: string | null
           status: Database["public"]["Enums"]["visita_status"]
           tenant_id: string
           updated_at: string
+          visitante_email: string | null
+          visitante_nome: string | null
+          visitante_telefone: string | null
         }
         Insert: {
           checkin_at?: string | null
@@ -3462,13 +3467,18 @@ export type Database = {
           id?: string
           imovel_id: string
           lead_id?: string | null
+          lembrete_enviado_at?: string | null
           nps_comentario?: string | null
+          nps_enviado_at?: string | null
           nps_respondido_at?: string | null
           nps_score?: number | null
           observacoes?: string | null
           status?: Database["public"]["Enums"]["visita_status"]
           tenant_id: string
           updated_at?: string
+          visitante_email?: string | null
+          visitante_nome?: string | null
+          visitante_telefone?: string | null
         }
         Update: {
           checkin_at?: string | null
@@ -3481,13 +3491,18 @@ export type Database = {
           id?: string
           imovel_id?: string
           lead_id?: string | null
+          lembrete_enviado_at?: string | null
           nps_comentario?: string | null
+          nps_enviado_at?: string | null
           nps_respondido_at?: string | null
           nps_score?: number | null
           observacoes?: string | null
           status?: Database["public"]["Enums"]["visita_status"]
           tenant_id?: string
           updated_at?: string
+          visitante_email?: string | null
+          visitante_nome?: string | null
+          visitante_telefone?: string | null
         }
         Relationships: []
       }
@@ -3610,6 +3625,17 @@ export type Database = {
           _nome: string
           _telefone: string
           _tenant_slug: string
+        }
+        Returns: string
+      }
+      public_solicitar_visita: {
+        Args: {
+          _data_hora: string
+          _email: string
+          _imovel_id: string
+          _mensagem: string
+          _nome: string
+          _telefone: string
         }
         Returns: string
       }
