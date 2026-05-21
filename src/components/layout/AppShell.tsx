@@ -28,7 +28,6 @@ import {
   Flag,
   Gauge,
   ChevronRight,
-  MessageCircle,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/hooks/useAuth";
