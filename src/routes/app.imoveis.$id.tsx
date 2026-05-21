@@ -71,7 +71,7 @@ function EditarImovel() {
 
   useEffect(() => { load(); }, [id]);
 
-  async function save(data: ImovelFormData) {
+  async function save(data: ImovelFormData, action: "save" | "publish" | "unpublish" = "save") {
     setSaving(true);
     const newSlug = data.slug || slugify(data.titulo);
     const { error } = await supabase
@@ -88,7 +88,12 @@ function EditarImovel() {
     setSaving(false);
     if (error) { toast.error("Erro ao salvar: " + error.message); return; }
     setSlug(newSlug);
-    toast.success("Imóvel atualizado");
+    toast.success(
+      action === "publish" ? "Imóvel publicado no site"
+      : action === "unpublish" ? "Imóvel despublicado"
+      : "Alterações salvas"
+    );
+    load();
   }
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -193,7 +198,7 @@ function EditarImovel() {
         )}
       </section>
 
-      <ImovelForm initial={initial} onSubmit={save} submitLabel="Salvar alterações" submitting={saving} />
+      <ImovelForm initial={initial} onSubmit={save} submitLabel="Salvar alterações" submitting={saving} mode="edit" />
     </div>
   );
 }
