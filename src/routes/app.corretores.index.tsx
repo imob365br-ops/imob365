@@ -32,11 +32,12 @@ function CorretoresList() {
 
   async function load() {
     setLoading(true);
-    const { data, error } = await (supabase.from("corretores" as never) as never)
+    const { data, error } = await (supabase as any)
+      .from("corretores")
       .select("id,nome,email,telefone,creci,creci_uf,foto_url,slug,ativo,publico,cargo")
       .order("nome");
-    if (error) toast.error("Erro ao carregar: " + (error as Error).message);
-    setItems(((data as unknown) as Corretor[]) ?? []);
+    if (error) toast.error("Erro ao carregar: " + error.message);
+    setItems((data as Corretor[]) ?? []);
     setLoading(false);
   }
 
@@ -44,8 +45,8 @@ function CorretoresList() {
 
   async function remove(id: string) {
     if (!confirm("Excluir este corretor?")) return;
-    const { error } = await (supabase.from("corretores" as never) as never).delete().eq("id", id);
-    if (error) return toast.error((error as Error).message);
+    const { error } = await (supabase as any).from("corretores").delete().eq("id", id);
+    if (error) return toast.error(error.message);
     toast.success("Corretor excluído");
     load();
   }
