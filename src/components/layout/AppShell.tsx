@@ -33,6 +33,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { NotificationBell } from "@/components/layout/NotificationBell";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 
 type Item = { to: string; label: string; icon: typeof Building2 };
 type Module = { id: string; label: string; icon: typeof Building2; items: Item[] };
@@ -70,6 +71,8 @@ const tenantModules: Module[] = [
     items: [
       { to: "/app/financeiro", label: "Contas a pagar e receber", icon: Banknote },
       { to: "/app/comissoes", label: "Comissões", icon: Wallet },
+      { to: "/app/configuracoes/plano-contas", label: "Plano de contas", icon: FileText },
+      { to: "/app/configuracoes/centros-custo", label: "Centros de custo", icon: Building },
     ],
   },
   {
@@ -89,6 +92,7 @@ const tenantModules: Module[] = [
     icon: Settings,
     items: [
       { to: "/app/configuracoes", label: "Configurações gerais", icon: Settings },
+      { to: "/app/configuracoes/checklist", label: "Checklist de documentos", icon: CheckSquare },
     ],
   },
 ];
@@ -194,6 +198,7 @@ export function AppShell({ variant }: { variant: "tenant" | "admin" }) {
               </Link>
             )}
             <NotificationBell />
+            <ThemeToggle className="text-sidebar-foreground/80 hover:bg-sidebar-accent/60" />
             <div className="hidden truncate text-xs text-sidebar-foreground/70 md:block max-w-[140px]">
               {user.email}
             </div>
