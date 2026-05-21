@@ -59,6 +59,7 @@ import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.
 import { Route as AppContratosIndexRouteImport } from './routes/app.contratos.index'
 import { Route as AppConfiguracoesIndexRouteImport } from './routes/app.configuracoes.index'
 import { Route as AppComissoesIndexRouteImport } from './routes/app.comissoes.index'
+import { Route as ContaChatIdRouteImport } from './routes/conta.chat.$id'
 import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
@@ -356,6 +357,11 @@ const AppComissoesIndexRoute = AppComissoesIndexRouteImport.update({
   path: '/comissoes/',
   getParentRoute: () => AppRoute,
 } as any)
+const ContaChatIdRoute = ContaChatIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ContaChatRoute,
+} as any)
 const AppLeadsConfiguracaoRoute = AppLeadsConfiguracaoRouteImport.update({
   id: '/leads/configuracao',
   path: '/leads/configuracao',
@@ -636,7 +642,7 @@ export interface FileRoutesByFullPath {
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
-  '/conta/chat': typeof ContaChatRoute
+  '/conta/chat': typeof ContaChatRouteWithChildren
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -680,6 +686,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/conta/chat/$id': typeof ContaChatIdRoute
   '/app/comissoes/': typeof AppComissoesIndexRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
@@ -731,7 +738,7 @@ export interface FileRoutesByTo {
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
-  '/conta/chat': typeof ContaChatRoute
+  '/conta/chat': typeof ContaChatRouteWithChildren
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -775,6 +782,7 @@ export interface FileRoutesByTo {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/conta/chat/$id': typeof ContaChatIdRoute
   '/app/comissoes': typeof AppComissoesIndexRoute
   '/app/configuracoes': typeof AppConfiguracoesIndexRoute
   '/app/contratos': typeof AppContratosIndexRoute
@@ -830,7 +838,7 @@ export interface FileRoutesById {
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
   '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
-  '/conta/chat': typeof ContaChatRoute
+  '/conta/chat': typeof ContaChatRouteWithChildren
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -874,6 +882,7 @@ export interface FileRoutesById {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/conta/chat/$id': typeof ContaChatIdRoute
   '/app/comissoes/': typeof AppComissoesIndexRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
@@ -974,6 +983,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/conta/chat/$id'
     | '/app/comissoes/'
     | '/app/configuracoes/'
     | '/app/contratos/'
@@ -1069,6 +1079,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/conta/chat/$id'
     | '/app/comissoes'
     | '/app/configuracoes'
     | '/app/contratos'
@@ -1167,6 +1178,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/conta/chat/$id'
     | '/app/comissoes/'
     | '/app/configuracoes/'
     | '/app/contratos/'
@@ -1205,7 +1217,7 @@ export interface RootRouteChildren {
   StatusRoute: typeof StatusRoute
   TermosRoute: typeof TermosRoute
   AvaliacaoTenantSlugRoute: typeof AvaliacaoTenantSlugRoute
-  ContaChatRoute: typeof ContaChatRoute
+  ContaChatRoute: typeof ContaChatRouteWithChildren
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
@@ -1577,6 +1589,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/comissoes/'
       preLoaderRoute: typeof AppComissoesIndexRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/conta/chat/$id': {
+      id: '/conta/chat/$id'
+      path: '/$id'
+      fullPath: '/conta/chat/$id'
+      preLoaderRoute: typeof ContaChatIdRouteImport
+      parentRoute: typeof ContaChatRoute
     }
     '/app/leads/configuracao': {
       id: '/app/leads/configuracao'
@@ -2071,6 +2090,18 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface ContaChatRouteChildren {
+  ContaChatIdRoute: typeof ContaChatIdRoute
+}
+
+const ContaChatRouteChildren: ContaChatRouteChildren = {
+  ContaChatIdRoute: ContaChatIdRoute,
+}
+
+const ContaChatRouteWithChildren = ContaChatRoute._addFileChildren(
+  ContaChatRouteChildren,
+)
+
 interface SiteSlugRouteChildren {
   SiteSlugPPageSlugRoute: typeof SiteSlugPPageSlugRoute
 }
@@ -2098,7 +2129,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatusRoute: StatusRoute,
   TermosRoute: TermosRoute,
   AvaliacaoTenantSlugRoute: AvaliacaoTenantSlugRoute,
-  ContaChatRoute: ContaChatRoute,
+  ContaChatRoute: ContaChatRouteWithChildren,
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
@@ -2124,3 +2155,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
