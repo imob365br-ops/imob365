@@ -32,6 +32,12 @@ type Settings = {
   linkedin_url: string | null;
   cor_destaque: string | null;
   meta_description: string | null;
+  ga4_id: string | null;
+  gtm_id: string | null;
+  fb_pixel_id: string | null;
+  google_ads_id: string | null;
+  hotjar_id: string | null;
+  head_custom_html: string | null;
 };
 
 type Page = {
@@ -50,6 +56,7 @@ const EMPTY: Settings = {
   sobre_html: "", contato_telefone: "", contato_whatsapp: "", contato_email: "",
   endereco: "", instagram_url: "", facebook_url: "", youtube_url: "", linkedin_url: "",
   cor_destaque: "", meta_description: "",
+  ga4_id: "", gtm_id: "", fb_pixel_id: "", google_ads_id: "", hotjar_id: "", head_custom_html: "",
 };
 
 function SitePage() {
@@ -206,6 +213,42 @@ function SitePage() {
             <Field label="Facebook"><Input value={s.facebook_url ?? ""} onChange={(e) => set("facebook_url", e.target.value)} maxLength={255} /></Field>
             <Field label="YouTube"><Input value={s.youtube_url ?? ""} onChange={(e) => set("youtube_url", e.target.value)} maxLength={255} /></Field>
             <Field label="LinkedIn"><Input value={s.linkedin_url ?? ""} onChange={(e) => set("linkedin_url", e.target.value)} maxLength={255} /></Field>
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="mb-1 text-base font-semibold">Tracking e analytics</h2>
+          <p className="mb-4 text-xs text-muted-foreground">
+            Códigos injetados no &lt;head&gt; das páginas públicas do seu site e dos imóveis.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Field label="Google Analytics 4 (G-XXXX)">
+              <Input value={s.ga4_id ?? ""} onChange={(e) => set("ga4_id", e.target.value)} maxLength={40} placeholder="G-XXXXXXXXXX" />
+            </Field>
+            <Field label="Google Tag Manager (GTM-XXXX)">
+              <Input value={s.gtm_id ?? ""} onChange={(e) => set("gtm_id", e.target.value)} maxLength={40} placeholder="GTM-XXXXXXX" />
+            </Field>
+            <Field label="Google Ads (AW-XXXX)">
+              <Input value={s.google_ads_id ?? ""} onChange={(e) => set("google_ads_id", e.target.value)} maxLength={40} placeholder="AW-XXXXXXXXX" />
+            </Field>
+            <Field label="Meta Pixel (Facebook)">
+              <Input value={s.fb_pixel_id ?? ""} onChange={(e) => set("fb_pixel_id", e.target.value)} maxLength={40} placeholder="1234567890" />
+            </Field>
+            <Field label="Hotjar ID">
+              <Input value={s.hotjar_id ?? ""} onChange={(e) => set("hotjar_id", e.target.value)} maxLength={40} placeholder="1234567" />
+            </Field>
+          </div>
+          <div className="mt-4">
+            <Field label="HTML adicional no <head> (avançado)">
+              <Textarea
+                rows={4}
+                className="font-mono text-xs"
+                value={s.head_custom_html ?? ""}
+                onChange={(e) => set("head_custom_html", e.target.value)}
+                maxLength={5000}
+                placeholder="<!-- scripts ou meta tags adicionais -->"
+              />
+            </Field>
           </div>
         </section>
 

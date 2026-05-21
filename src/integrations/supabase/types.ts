@@ -1561,6 +1561,57 @@ export type Database = {
           },
         ]
       }
+      lead_tarefas: {
+        Row: {
+          concluida_em: string | null
+          created_at: string
+          created_by: string | null
+          descricao: string | null
+          id: string
+          lead_id: string
+          prazo: string | null
+          prioridade: string
+          responsavel_user_id: string | null
+          status: string
+          tenant_id: string
+          tipo: string
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          concluida_em?: string | null
+          created_at?: string
+          created_by?: string | null
+          descricao?: string | null
+          id?: string
+          lead_id: string
+          prazo?: string | null
+          prioridade?: string
+          responsavel_user_id?: string | null
+          status?: string
+          tenant_id: string
+          tipo?: string
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          concluida_em?: string | null
+          created_at?: string
+          created_by?: string | null
+          descricao?: string | null
+          id?: string
+          lead_id?: string
+          prazo?: string | null
+          prioridade?: string
+          responsavel_user_id?: string | null
+          status?: string
+          tenant_id?: string
+          tipo?: string
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       leads: {
         Row: {
           corretor_id: string | null
@@ -2471,9 +2522,15 @@ export type Database = {
           created_at: string
           endereco: string | null
           facebook_url: string | null
+          fb_pixel_id: string | null
+          ga4_id: string | null
+          google_ads_id: string | null
+          gtm_id: string | null
+          head_custom_html: string | null
           hero_cta_label: string | null
           hero_subtitulo: string | null
           hero_titulo: string | null
+          hotjar_id: string | null
           instagram_url: string | null
           linkedin_url: string | null
           meta_description: string | null
@@ -2491,9 +2548,15 @@ export type Database = {
           created_at?: string
           endereco?: string | null
           facebook_url?: string | null
+          fb_pixel_id?: string | null
+          ga4_id?: string | null
+          google_ads_id?: string | null
+          gtm_id?: string | null
+          head_custom_html?: string | null
           hero_cta_label?: string | null
           hero_subtitulo?: string | null
           hero_titulo?: string | null
+          hotjar_id?: string | null
           instagram_url?: string | null
           linkedin_url?: string | null
           meta_description?: string | null
@@ -2511,9 +2574,15 @@ export type Database = {
           created_at?: string
           endereco?: string | null
           facebook_url?: string | null
+          fb_pixel_id?: string | null
+          ga4_id?: string | null
+          google_ads_id?: string | null
+          gtm_id?: string | null
+          head_custom_html?: string | null
           hero_cta_label?: string | null
           hero_subtitulo?: string | null
           hero_titulo?: string | null
+          hotjar_id?: string | null
           instagram_url?: string | null
           linkedin_url?: string | null
           meta_description?: string | null

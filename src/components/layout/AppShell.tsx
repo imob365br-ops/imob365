@@ -19,6 +19,7 @@ import {
   Building,
   Home,
   Workflow,
+  CheckSquare,
   LogOut,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -34,6 +35,7 @@ const tenantNav: Item[] = [
   { to: "/app/imoveis", label: "Imóveis", icon: Building2 },
   { to: "/app/empreendimentos", label: "Empreendimentos", icon: Building },
   { to: "/app/leads", label: "Leads", icon: Users },
+  { to: "/app/tarefas", label: "Tarefas", icon: CheckSquare },
   { to: "/app/visitas", label: "Visitas", icon: Calendar },
   { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
   { to: "/app/contratos", label: "Jurídico", icon: FileText },

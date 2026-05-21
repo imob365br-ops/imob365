@@ -173,6 +173,52 @@ function RelatoriosPage() {
             />
           </div>
 
+          <div className="mt-8 rounded-xl border border-border bg-card p-5">
+            <h2 className="text-sm font-semibold">Funil de conversão</h2>
+            <p className="text-xs text-muted-foreground">
+              Conversão acumulada e taxa entre etapas (perdidos excluídos).
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-5">
+              {data.funil_conversao.map((f, idx) => (
+                <div key={f.etapa} className="rounded-lg border p-3">
+                  <div className="text-xs uppercase text-muted-foreground">{f.label}</div>
+                  <div className="mt-1 text-2xl font-bold">{f.count}</div>
+                  <div className="text-xs text-muted-foreground">{f.pct_acumulado}% do topo</div>
+                  {f.conversao_proxima !== null && (
+                    <div className="mt-2 text-[11px] text-emerald-600">
+                      → {f.conversao_proxima}% avançam
+                    </div>
+                  )}
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full bg-primary" style={{ width: `${f.pct_acumulado}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
+              <div className="rounded-lg border p-3">
+                <div className="text-xs text-muted-foreground">Tempo médio até primeiro contato</div>
+                <div className="mt-1 text-lg font-semibold">
+                  {data.tempo_medio_dias.ate_contato !== null ? `${data.tempo_medio_dias.ate_contato} dias` : "—"}
+                </div>
+              </div>
+              <div className="rounded-lg border p-3">
+                <div className="text-xs text-muted-foreground">Tempo médio até ganho</div>
+                <div className="mt-1 text-lg font-semibold">
+                  {data.tempo_medio_dias.ate_ganho !== null ? `${data.tempo_medio_dias.ate_ganho} dias` : "—"}
+                </div>
+              </div>
+              <div className="rounded-lg border p-3">
+                <div className="text-xs text-muted-foreground">Conversão final</div>
+                <div className="mt-1 text-lg font-semibold">
+                  {data.kpis.leads_total > 0
+                    ? `${Math.round((data.kpis.leads_ganhos / data.kpis.leads_total) * 100)}%`
+                    : "—"}
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             <div className="rounded-xl border border-border bg-card p-5">
               <h2 className="text-sm font-semibold">Leads por dia</h2>

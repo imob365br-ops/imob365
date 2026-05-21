@@ -24,7 +24,9 @@ import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
+import { Route as AvaliacaoTenantSlugRouteImport } from './routes/avaliacao.$tenantSlug'
 import { Route as AppVisitasRouteImport } from './routes/app.visitas'
+import { Route as AppTarefasRouteImport } from './routes/app.tarefas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
@@ -48,6 +50,7 @@ import { Route as AppComissoesIndexRouteImport } from './routes/app.comissoes.in
 import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
+import { Route as AppImoveisCompararRouteImport } from './routes/app.imoveis.comparar'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 import { Route as AppFinanceiroNovoRouteImport } from './routes/app.financeiro.novo'
 import { Route as AppFinanceiroIdRouteImport } from './routes/app.financeiro.$id'
@@ -161,9 +164,19 @@ const CorretorSlugRoute = CorretorSlugRouteImport.update({
   path: '/corretor/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AvaliacaoTenantSlugRoute = AvaliacaoTenantSlugRouteImport.update({
+  id: '/avaliacao/$tenantSlug',
+  path: '/avaliacao/$tenantSlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppVisitasRoute = AppVisitasRouteImport.update({
   id: '/visitas',
   path: '/visitas',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTarefasRoute = AppTarefasRouteImport.update({
+  id: '/tarefas',
+  path: '/tarefas',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSiteRoute = AppSiteRouteImport.update({
@@ -279,6 +292,11 @@ const AppLeadsIdRoute = AppLeadsIdRouteImport.update({
 const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
   id: '/imoveis/novo',
   path: '/imoveis/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppImoveisCompararRoute = AppImoveisCompararRouteImport.update({
+  id: '/imoveis/comparar',
+  path: '/imoveis/comparar',
   getParentRoute: () => AppRoute,
 } as any)
 const AppImoveisIdRoute = AppImoveisIdRouteImport.update({
@@ -502,7 +520,9 @@ export interface FileRoutesByFullPath {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -535,6 +555,7 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -577,7 +598,9 @@ export interface FileRoutesByTo {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -610,6 +633,7 @@ export interface FileRoutesByTo {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -656,7 +680,9 @@ export interface FileRoutesById {
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
+  '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -689,6 +715,7 @@ export interface FileRoutesById {
   '/app/financeiro/$id': typeof AppFinanceiroIdRoute
   '/app/financeiro/novo': typeof AppFinanceiroNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
+  '/app/imoveis/comparar': typeof AppImoveisCompararRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
@@ -736,7 +763,9 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -769,6 +798,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -811,7 +841,9 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -844,6 +876,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -889,7 +922,9 @@ export interface FileRouteTypes {
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
+    | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -922,6 +957,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/$id'
     | '/app/financeiro/novo'
     | '/app/imoveis/$id'
+    | '/app/imoveis/comparar'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
@@ -957,6 +993,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
+  AvaliacaoTenantSlugRoute: typeof AvaliacaoTenantSlugRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
@@ -1080,11 +1117,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CorretorSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/avaliacao/$tenantSlug': {
+      id: '/avaliacao/$tenantSlug'
+      path: '/avaliacao/$tenantSlug'
+      fullPath: '/avaliacao/$tenantSlug'
+      preLoaderRoute: typeof AvaliacaoTenantSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/app/visitas': {
       id: '/app/visitas'
       path: '/visitas'
       fullPath: '/app/visitas'
       preLoaderRoute: typeof AppVisitasRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tarefas': {
+      id: '/app/tarefas'
+      path: '/tarefas'
+      fullPath: '/app/tarefas'
+      preLoaderRoute: typeof AppTarefasRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/site': {
@@ -1246,6 +1297,13 @@ declare module '@tanstack/react-router' {
       path: '/imoveis/novo'
       fullPath: '/app/imoveis/novo'
       preLoaderRoute: typeof AppImoveisNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/imoveis/comparar': {
+      id: '/app/imoveis/comparar'
+      path: '/imoveis/comparar'
+      fullPath: '/app/imoveis/comparar'
+      preLoaderRoute: typeof AppImoveisCompararRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/imoveis/$id': {
@@ -1593,6 +1651,7 @@ interface AppRouteChildren {
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
   AppSiteRoute: typeof AppSiteRoute
+  AppTarefasRoute: typeof AppTarefasRoute
   AppVisitasRoute: typeof AppVisitasRoute
   AppIndexRoute: typeof AppIndexRoute
   AppContratosIdRoute: typeof AppContratosIdRouteWithChildren
@@ -1604,6 +1663,7 @@ interface AppRouteChildren {
   AppFinanceiroIdRoute: typeof AppFinanceiroIdRoute
   AppFinanceiroNovoRoute: typeof AppFinanceiroNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
+  AppImoveisCompararRoute: typeof AppImoveisCompararRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppLeadsIdRoute: typeof AppLeadsIdRoute
   AppLeadsConfiguracaoRoute: typeof AppLeadsConfiguracaoRoute
@@ -1623,6 +1683,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
   AppSiteRoute: AppSiteRoute,
+  AppTarefasRoute: AppTarefasRoute,
   AppVisitasRoute: AppVisitasRoute,
   AppIndexRoute: AppIndexRoute,
   AppContratosIdRoute: AppContratosIdRouteWithChildren,
@@ -1634,6 +1695,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppFinanceiroIdRoute: AppFinanceiroIdRoute,
   AppFinanceiroNovoRoute: AppFinanceiroNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
+  AppImoveisCompararRoute: AppImoveisCompararRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppLeadsIdRoute: AppLeadsIdRoute,
   AppLeadsConfiguracaoRoute: AppLeadsConfiguracaoRoute,
@@ -1671,6 +1733,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
+  AvaliacaoTenantSlugRoute: AvaliacaoTenantSlugRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
