@@ -6,6 +6,7 @@ export const Route = createFileRoute("/app/configuracoes")({
 
 const TABS = [
   { to: "/app/configuracoes/imobiliaria", label: "Imobiliária" },
+  { to: "/app/configuracoes/branding", label: "Marca & Domínio" },
   { to: "/app/configuracoes/equipe", label: "Equipe" },
   { to: "/app/configuracoes/modulos", label: "Módulos" },
 ];
