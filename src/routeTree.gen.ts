@@ -57,6 +57,7 @@ import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configu
 import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.configuracoes.dominios'
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
+import { Route as AppConfiguracoesApiRouteImport } from './routes/app.configuracoes.api'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -311,6 +312,11 @@ const AppConfiguracoesBrandingRoute =
     path: '/branding',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesApiRoute = AppConfiguracoesApiRouteImport.update({
+  id: '/api',
+  path: '/api',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const SiteSlugPPageSlugRoute = SiteSlugPPageSlugRouteImport.update({
   id: '/p/$pageSlug',
   path: '/p/$pageSlug',
@@ -386,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
@@ -442,6 +449,7 @@ export interface FileRoutesByTo {
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
@@ -502,6 +510,7 @@ export interface FileRoutesById {
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
   '/app/configuracoes/dominios': typeof AppConfiguracoesDominiosRoute
@@ -563,6 +572,7 @@ export interface FileRouteTypes {
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
@@ -619,6 +629,7 @@ export interface FileRouteTypes {
     | '/site/$slug'
     | '/admin'
     | '/app'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
@@ -678,6 +689,7 @@ export interface FileRouteTypes {
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
     | '/app/configuracoes/dominios'
@@ -1072,6 +1084,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesBrandingRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/configuracoes/api': {
+      id: '/app/configuracoes/api'
+      path: '/api'
+      fullPath: '/app/configuracoes/api'
+      preLoaderRoute: typeof AppConfiguracoesApiRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/site/$slug/p/$pageSlug': {
       id: '/site/$slug/p/$pageSlug'
       path: '/p/$pageSlug'
@@ -1161,6 +1180,7 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppConfiguracoesRouteChildren {
+  AppConfiguracoesApiRoute: typeof AppConfiguracoesApiRoute
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
   AppConfiguracoesCamposRoute: typeof AppConfiguracoesCamposRoute
   AppConfiguracoesDominiosRoute: typeof AppConfiguracoesDominiosRoute
@@ -1172,6 +1192,7 @@ interface AppConfiguracoesRouteChildren {
 }
 
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
+  AppConfiguracoesApiRoute: AppConfiguracoesApiRoute,
   AppConfiguracoesBrandingRoute: AppConfiguracoesBrandingRoute,
   AppConfiguracoesCamposRoute: AppConfiguracoesCamposRoute,
   AppConfiguracoesDominiosRoute: AppConfiguracoesDominiosRoute,
@@ -1288,3 +1309,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
