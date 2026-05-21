@@ -116,6 +116,8 @@ function ApiDocsPage() {
           <li>Webhooks: responda com 2xx em até 10s; falhas são re-tentadas.</li>
         </ul>
       </section>
+      </main>
+      <SiteFooter />
     </div>
   );
 }

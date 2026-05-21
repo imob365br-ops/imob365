@@ -65,6 +65,8 @@ function StatusPage() {
           <div className="text-right text-xs text-muted-foreground">Latência: {data.latency_ms}ms</div>
         </div>
       )}
+      </main>
+      <SiteFooter />
     </div>
   );
 }
