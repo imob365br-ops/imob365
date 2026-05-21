@@ -58,6 +58,39 @@ export type Database = {
           },
         ]
       }
+      buscas_salvas: {
+        Row: {
+          alerta_email: boolean
+          created_at: string
+          filtros: Json
+          id: string
+          nome: string
+          ultimo_envio: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          alerta_email?: boolean
+          created_at?: string
+          filtros?: Json
+          id?: string
+          nome: string
+          ultimo_envio?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          alerta_email?: boolean
+          created_at?: string
+          filtros?: Json
+          id?: string
+          nome?: string
+          ultimo_envio?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       cartorio_registros: {
         Row: {
           arquivo_url: string | null
@@ -1024,6 +1057,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      favoritos: {
+        Row: {
+          created_at: string
+          id: string
+          imovel_id: string
+          pasta: string | null
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          imovel_id: string
+          pasta?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          imovel_id?: string
+          pasta?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       global_settings: {
         Row: {
