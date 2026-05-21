@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignupRouteImport } from './routes/signup'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
@@ -56,12 +57,19 @@ import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/e
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
+import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
+import { Route as ApiPublicSitemapTenantSlugDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -299,6 +307,18 @@ const AppContratosIdImprimirRoute = AppContratosIdImprimirRouteImport.update({
   path: '/imprimir',
   getParentRoute: () => AppContratosIdRoute,
 } as any)
+const ApiPublicWebhooksDeliverRoute =
+  ApiPublicWebhooksDeliverRouteImport.update({
+    id: '/api/public/webhooks/deliver',
+    path: '/api/public/webhooks/deliver',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicSitemapTenantSlugDotxmlRoute =
+  ApiPublicSitemapTenantSlugDotxmlRouteImport.update({
+    id: '/api/public/sitemap/$tenantSlug.xml',
+    path: '/api/public/sitemap/$tenantSlug.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicFeedsTenantSlugVrsyncDotxmlRoute =
   ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport.update({
     id: '/api/public/feeds/$tenantSlug/vrsync.xml',
@@ -318,6 +338,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -355,6 +376,8 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
+  '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -367,6 +390,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -403,6 +427,8 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
+  '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -418,6 +444,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/login': typeof LoginRoute
+  '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
@@ -455,6 +482,8 @@ export interface FileRoutesById {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/sitemap/$tenantSlug.xml': typeof ApiPublicSitemapTenantSlugDotxmlRoute
+  '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -471,6 +500,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/login'
+    | '/robots.txt'
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
@@ -508,6 +538,8 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/sitemap/$tenantSlug.xml'
+    | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -520,6 +552,7 @@ export interface FileRouteTypes {
     | '/'
     | '/buscar'
     | '/login'
+    | '/robots.txt'
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
@@ -556,6 +589,8 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
+    | '/api/public/sitemap/$tenantSlug.xml'
+    | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -570,6 +605,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/login'
+    | '/robots.txt'
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
@@ -607,6 +643,8 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/sitemap/$tenantSlug.xml'
+    | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -622,10 +660,13 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   LoginRoute: typeof LoginRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  ApiPublicSitemapTenantSlugDotxmlRoute: typeof ApiPublicSitemapTenantSlugDotxmlRoute
+  ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
   LovableEmailQueueProcessRoute: typeof LovableEmailQueueProcessRoute
@@ -640,6 +681,13 @@ declare module '@tanstack/react-router' {
       path: '/signup'
       fullPath: '/signup'
       preLoaderRoute: typeof SignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -964,6 +1012,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppContratosIdImprimirRouteImport
       parentRoute: typeof AppContratosIdRoute
     }
+    '/api/public/webhooks/deliver': {
+      id: '/api/public/webhooks/deliver'
+      path: '/api/public/webhooks/deliver'
+      fullPath: '/api/public/webhooks/deliver'
+      preLoaderRoute: typeof ApiPublicWebhooksDeliverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/sitemap/$tenantSlug.xml': {
+      id: '/api/public/sitemap/$tenantSlug.xml'
+      path: '/api/public/sitemap/$tenantSlug.xml'
+      fullPath: '/api/public/sitemap/$tenantSlug.xml'
+      preLoaderRoute: typeof ApiPublicSitemapTenantSlugDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feeds/$tenantSlug/vrsync.xml': {
       id: '/api/public/feeds/$tenantSlug/vrsync.xml'
       path: '/api/public/feeds/$tenantSlug/vrsync.xml'
@@ -1102,10 +1164,13 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
   LoginRoute: LoginRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  ApiPublicSitemapTenantSlugDotxmlRoute: ApiPublicSitemapTenantSlugDotxmlRoute,
+  ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
   LovableEmailQueueProcessRoute: LovableEmailQueueProcessRoute,
