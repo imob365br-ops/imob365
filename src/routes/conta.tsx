@@ -14,14 +14,15 @@ export const Route = createFileRoute("/conta")({
   component: ContaLayout,
 });
 
-const NAV = [
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
+const NAV: NavItem[] = [
   { to: "/conta", label: "Painel", icon: LayoutDashboard, exact: true },
   { to: "/conta/favoritos", label: "Favoritos", icon: Heart },
   { to: "/conta/buscas", label: "Buscas salvas", icon: Bookmark },
   { to: "/conta/visitas", label: "Visitas", icon: Calendar },
   { to: "/conta/chat", label: "Conversas", icon: MessageCircle },
   { to: "/conta/perfil", label: "Perfil", icon: User },
-] as const;
+];
 
 function ContaLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -35,7 +36,7 @@ function ContaLayout() {
             return (
               <Link
                 key={item.to}
-                to={item.to}
+                to={item.to as any}
                 className={cn(
                   "flex items-center gap-2 rounded-md px-3 py-2 text-sm transition",
                   active
