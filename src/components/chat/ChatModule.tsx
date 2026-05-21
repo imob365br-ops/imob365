@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useMutation, useQuery, useServerFn } from "@tanstack/react-query";
-import { useServerFn as useStartServerFn } from "@tanstack/react-start";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { ShieldCheck, Send, Search, MessageCircle, ArrowLeft } from "lucide-react";
 import {
   getConversation,
@@ -108,7 +108,7 @@ export function ChatModule({
               Nenhuma conversa ainda.
             </p>
           )}
-          {convsQuery.data?.items.map((c) => {
+          {convsQuery.data?.items.map((c: any) => {
             const active = c.id === selectedId;
             const img = fotoUrl(c.imovel?.fotoPath ?? null);
             return (
@@ -174,10 +174,6 @@ export function ChatModule({
   );
 }
 
-function useServerFnQ<T extends (...args: any[]) => Promise<any>>(fn: T) {
-  return useStartServerFn(fn);
-}
-
 function ConversationView({
   id,
   role,
@@ -190,8 +186,8 @@ function ConversationView({
   const navigate = useNavigate();
   const getConv = useServerFn(getConversation);
   const getMsgs = useServerFn(getMessages);
-  const send = useServerFnQ(sendMessage);
-  const markReadFn = useServerFnQ(markRead);
+  const send = useServerFn(sendMessage);
+  const markReadFn = useServerFn(markRead);
 
   const convQuery = useQuery({
     queryKey: ["chat", "conversation", id],
@@ -276,7 +272,7 @@ function ConversationView({
 
         {/* Mensagens */}
         <div ref={scroller} className="flex-1 space-y-2 overflow-y-auto px-4 py-4">
-          {msgsQuery.data?.items.map((m) => {
+          {msgsQuery.data?.items.map((m: any) => {
             const mine =
               (role === "interessado" && m.sender_role === "interessado") ||
               (role === "corretor" && m.sender_role === "corretor");
@@ -314,7 +310,7 @@ function ConversationView({
         {/* Respostas rápidas (corretor) */}
         {role === "corretor" && quickQuery.data?.items && quickQuery.data.items.length > 0 && (
           <div className="flex flex-wrap gap-2 border-t border-border bg-card px-4 py-2">
-            {quickQuery.data.items.map((q) => (
+            {quickQuery.data.items.map((q: any) => (
               <button
                 key={q.id}
                 type="button"
