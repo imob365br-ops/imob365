@@ -6,24 +6,40 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
 import { MapPin, Bed, Bath, Maximize2, Car } from "lucide-react";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
-import { z } from "zod";
 
-const searchSchema = z.object({
-  q: fallback(z.string(), "").default(""),
-  finalidade: fallback(z.enum(["todos", "venda", "aluguel", "temporada"]), "todos").default("todos"),
-  tipo: fallback(z.string(), "").default(""),
-  bairro: fallback(z.string(), "").default(""),
-  quartos: fallback(z.string(), "").default(""),
-  banheiros: fallback(z.string(), "").default(""),
-  vagas: fallback(z.string(), "").default(""),
-  areaMin: fallback(z.string(), "").default(""),
-  precoMin: fallback(z.string(), "").default(""),
-  precoMax: fallback(z.string(), "").default(""),
-});
+type SearchParams = {
+  q: string;
+  finalidade: "todos" | "venda" | "aluguel" | "temporada";
+  tipo: string;
+  bairro: string;
+  quartos: string;
+  banheiros: string;
+  vagas: string;
+  areaMin: string;
+  precoMin: string;
+  precoMax: string;
+};
+
+function str(v: unknown): string {
+  return typeof v === "string" ? v : v == null ? "" : String(v);
+}
 
 export const Route = createFileRoute("/buscar")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: (raw: Record<string, unknown>): SearchParams => {
+    const fin = str(raw.finalidade);
+    return {
+      q: str(raw.q),
+      finalidade: (["venda", "aluguel", "temporada"].includes(fin) ? fin : "todos") as SearchParams["finalidade"],
+      tipo: str(raw.tipo),
+      bairro: str(raw.bairro),
+      quartos: str(raw.quartos),
+      banheiros: str(raw.banheiros),
+      vagas: str(raw.vagas),
+      areaMin: str(raw.areaMin),
+      precoMin: str(raw.precoMin),
+      precoMax: str(raw.precoMax),
+    };
+  },
   head: () => ({
     meta: [
       { title: "Buscar imóveis — imob365" },
