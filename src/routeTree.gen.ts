@@ -24,6 +24,7 @@ import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
+import { Route as AvaliacaoTenantSlugRouteImport } from './routes/avaliacao.$tenantSlug'
 import { Route as AppVisitasRouteImport } from './routes/app.visitas'
 import { Route as AppTarefasRouteImport } from './routes/app.tarefas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
@@ -161,6 +162,11 @@ const DocsApiRoute = DocsApiRouteImport.update({
 const CorretorSlugRoute = CorretorSlugRouteImport.update({
   id: '/corretor/$slug',
   path: '/corretor/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvaliacaoTenantSlugRoute = AvaliacaoTenantSlugRouteImport.update({
+  id: '/avaliacao/$tenantSlug',
+  path: '/avaliacao/$tenantSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppVisitasRoute = AppVisitasRouteImport.update({
@@ -516,6 +522,7 @@ export interface FileRoutesByFullPath {
   '/app/site': typeof AppSiteRoute
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -593,6 +600,7 @@ export interface FileRoutesByTo {
   '/app/site': typeof AppSiteRoute
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -674,6 +682,7 @@ export interface FileRoutesById {
   '/app/site': typeof AppSiteRoute
   '/app/tarefas': typeof AppTarefasRoute
   '/app/visitas': typeof AppVisitasRoute
+  '/avaliacao/$tenantSlug': typeof AvaliacaoTenantSlugRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
@@ -756,6 +765,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -833,6 +843,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -913,6 +924,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/app/tarefas'
     | '/app/visitas'
+    | '/avaliacao/$tenantSlug'
     | '/corretor/$slug'
     | '/docs/api'
     | '/imovel/$slug'
@@ -981,6 +993,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
+  AvaliacaoTenantSlugRoute: typeof AvaliacaoTenantSlugRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
@@ -1102,6 +1115,13 @@ declare module '@tanstack/react-router' {
       path: '/corretor/$slug'
       fullPath: '/corretor/$slug'
       preLoaderRoute: typeof CorretorSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avaliacao/$tenantSlug': {
+      id: '/avaliacao/$tenantSlug'
+      path: '/avaliacao/$tenantSlug'
+      fullPath: '/avaliacao/$tenantSlug'
+      preLoaderRoute: typeof AvaliacaoTenantSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/visitas': {
@@ -1713,6 +1733,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
+  AvaliacaoTenantSlugRoute: AvaliacaoTenantSlugRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
