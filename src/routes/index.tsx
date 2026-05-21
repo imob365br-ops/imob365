@@ -82,7 +82,7 @@ function Landing() {
       const { data: ts } = await supabase
         .from("tenants")
         .select("id,slug,nome")
-        .eq("status", "ativo")
+        .eq("status", "active")
         .limit(12);
       const ids = (ts ?? []).map((t: any) => t.id);
       let counts: Record<string, number> = {};
