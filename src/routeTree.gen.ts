@@ -9,11 +9,14 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LgpdRouteImport } from './routes/lgpd'
 import { Route as CalculadorasRouteImport } from './routes/calculadoras'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
@@ -100,6 +103,11 @@ import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './r
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
+const TermosRoute = TermosRouteImport.update({
+  id: '/termos',
+  path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
@@ -115,6 +123,11 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   path: '/robots.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
@@ -123,6 +136,11 @@ const PlanosRoute = PlanosRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LgpdRoute = LgpdRouteImport.update({
+  id: '/lgpd',
+  path: '/lgpd',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CalculadorasRoute = CalculadorasRouteImport.update({
@@ -574,11 +592,14 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -664,11 +685,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -756,11 +780,14 @@ export interface FileRoutesById {
   '/app': typeof AppRouteWithChildren
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
+  '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
   '/planos': typeof PlanosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
+  '/termos': typeof TermosRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/flags': typeof AdminFlagsRoute
@@ -850,11 +877,14 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/lgpd'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -940,11 +970,14 @@ export interface FileRouteTypes {
     | '/'
     | '/buscar'
     | '/calculadoras'
+    | '/lgpd'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -1031,11 +1064,14 @@ export interface FileRouteTypes {
     | '/app'
     | '/buscar'
     | '/calculadoras'
+    | '/lgpd'
     | '/login'
     | '/planos'
+    | '/privacidade'
     | '/robots.txt'
     | '/signup'
     | '/status'
+    | '/termos'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/flags'
@@ -1124,11 +1160,14 @@ export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   BuscarRoute: typeof BuscarRoute
   CalculadorasRoute: typeof CalculadorasRoute
+  LgpdRoute: typeof LgpdRoute
   LoginRoute: typeof LoginRoute
   PlanosRoute: typeof PlanosRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
+  TermosRoute: typeof TermosRoute
   AvaliacaoTenantSlugRoute: typeof AvaliacaoTenantSlugRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   DocsApiRoute: typeof DocsApiRoute
@@ -1152,6 +1191,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/termos': {
+      id: '/termos'
+      path: '/termos'
+      fullPath: '/termos'
+      preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/status': {
       id: '/status'
       path: '/status'
@@ -1173,6 +1219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RobotsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos': {
       id: '/planos'
       path: '/planos'
@@ -1185,6 +1238,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lgpd': {
+      id: '/lgpd'
+      path: '/lgpd'
+      fullPath: '/lgpd'
+      preLoaderRoute: typeof LgpdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/calculadoras': {
@@ -1958,11 +2018,14 @@ const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   BuscarRoute: BuscarRoute,
   CalculadorasRoute: CalculadorasRoute,
+  LgpdRoute: LgpdRoute,
   LoginRoute: LoginRoute,
   PlanosRoute: PlanosRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
+  TermosRoute: TermosRoute,
   AvaliacaoTenantSlugRoute: AvaliacaoTenantSlugRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   DocsApiRoute: DocsApiRoute,
