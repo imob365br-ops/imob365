@@ -3628,6 +3628,24 @@ export type Database = {
         }
         Returns: string
       }
+      public_minhas_visitas: {
+        Args: never
+        Returns: {
+          checkin_token: string
+          data_hora: string
+          id: string
+          imovel_endereco: string
+          imovel_id: string
+          imovel_slug: string
+          imovel_titulo: string
+          nps_score: number
+          observacoes: string
+          status: Database["public"]["Enums"]["visita_status"]
+          tenant_nome: string
+          visitante_nome: string
+          visitante_telefone: string
+        }[]
+      }
       public_solicitar_visita: {
         Args: {
           _data_hora: string
