@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { Bed, Bath, Car, Maximize2, MapPin, Home } from "lucide-react";
+import { Bed, Bath, Car, Maximize2, MapPin, Home, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
+import { waLink, imovelMessage } from "@/lib/whatsapp";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -36,6 +37,7 @@ type Imovel = {
   endereco_uf: string | null;
   mostrar_endereco_publico: boolean;
   tenant_id: string;
+  corretor_responsavel_id: string | null;
 };
 
 function ImovelDetail() {
@@ -43,6 +45,7 @@ function ImovelDetail() {
   const [imovel, setImovel] = useState<Imovel | null>(null);
   const [fotos, setFotos] = useState<{ storage_path: string; capa: boolean }[]>([]);
   const [tenantNome, setTenantNome] = useState<string>("");
+  const [corretor, setCorretor] = useState<{ nome: string; whatsapp: string | null; slug: string } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -56,12 +59,16 @@ function ImovelDetail() {
         .maybeSingle();
       if (!data) { setLoading(false); return; }
       setImovel(data as unknown as Imovel);
-      const [{ data: fotosData }, { data: tenant }] = await Promise.all([
+      const [{ data: fotosData }, { data: tenant }, { data: cor }] = await Promise.all([
         supabase.from("imovel_fotos").select("storage_path,capa").eq("imovel_id", data.id).order("capa", { ascending: false }).order("ordem"),
         supabase.from("tenants").select("nome").eq("id", data.tenant_id).maybeSingle(),
+        data.corretor_responsavel_id
+          ? (supabase as any).from("corretores").select("nome,whatsapp,slug").eq("id", data.corretor_responsavel_id).maybeSingle()
+          : Promise.resolve({ data: null }),
       ]);
       setFotos(fotosData ?? []);
       setTenantNome(tenant?.nome ?? "");
+      setCorretor(cor ?? null);
       setLoading(false);
     })();
   }, [slug]);
@@ -142,6 +149,15 @@ function ImovelDetail() {
             <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
               Anunciado por <span className="font-medium text-foreground">{tenantNome}</span>
             </div>
+            {corretor?.whatsapp && (() => {
+              const url = typeof window !== "undefined" ? window.location.href : undefined;
+              const link = waLink(corretor.whatsapp, imovelMessage({ titulo: imovel.titulo, url }));
+              return link ? (
+                <a href={link} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-md bg-emerald-600 px-3 py-2.5 text-sm font-medium text-white hover:bg-emerald-700">
+                  <MessageCircle className="h-4 w-4" /> Falar com {corretor.nome.split(" ")[0]} no WhatsApp
+                </a>
+              ) : null;
+            })()}
             <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
