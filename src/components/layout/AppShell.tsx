@@ -32,7 +32,7 @@ const tenantNav: Item[] = [
   { to: "/app/leads", label: "Leads", icon: Users },
   { to: "/app/visitas", label: "Visitas", icon: Calendar },
   { to: "/app/corretores", label: "Corretores", icon: UserCircle2 },
-  { to: "/app/contratos", label: "Contratos", icon: FileText },
+  { to: "/app/contratos", label: "Jurídico", icon: FileText },
   { to: "/app/cartorios", label: "Cartórios", icon: Landmark },
   { to: "/app/financeiro", label: "Financeiro", icon: Banknote },
   { to: "/app/comissoes", label: "Comissões", icon: Wallet },
