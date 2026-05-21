@@ -30,7 +30,7 @@ function AdminOverview() {
 
       const [t, ta, tm, lf, al, em, ur] = await Promise.all([
         supabase.from("tenants").select("id", { count: "exact", head: true }),
-        supabase.from("tenants").select("id,plano_slug", { count: "exact", head: true }).eq("status", "ativo"),
+        supabase.from("tenants").select("id,plano_slug", { count: "exact", head: true }).eq("status", "active"),
         supabase.from("tenant_modules").select("tenant_id", { count: "exact", head: true }).eq("enabled", true),
         supabase.from("lancamentos_financeiros").select("valor").eq("tipo", "receita").eq("status", "pago").gte("data_pagamento", inicio.toISOString().slice(0, 10)),
         supabase.from("audit_log").select("id", { count: "exact", head: true }).gte("created_at", inicio.toISOString()),
