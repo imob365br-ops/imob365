@@ -21,8 +21,10 @@ import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
+import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
+import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
@@ -88,6 +90,11 @@ const AdminPlanosRoute = AdminPlanosRouteImport.update({
   path: '/planos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AppLeadsIndexRoute = AppLeadsIndexRouteImport.update({
+  id: '/leads/',
+  path: '/leads/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   id: '/imoveis/',
   path: '/imoveis/',
@@ -96,6 +103,11 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
 const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
   id: '/corretores/',
   path: '/corretores/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLeadsIdRoute = AppLeadsIdRouteImport.update({
+  id: '/leads/$id',
+  path: '/leads/$id',
   getParentRoute: () => AppRoute,
 } as any)
 const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
@@ -136,8 +148,10 @@ export interface FileRoutesByFullPath {
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
+  '/app/leads/': typeof AppLeadsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -154,8 +168,10 @@ export interface FileRoutesByTo {
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
+  '/app/leads': typeof AppLeadsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -175,8 +191,10 @@ export interface FileRoutesById {
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
+  '/app/leads/': typeof AppLeadsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -197,8 +215,10 @@ export interface FileRouteTypes {
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/leads/$id'
     | '/app/corretores/'
     | '/app/imoveis/'
+    | '/app/leads/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -215,8 +235,10 @@ export interface FileRouteTypes {
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/leads/$id'
     | '/app/corretores'
     | '/app/imoveis'
+    | '/app/leads'
   id:
     | '__root__'
     | '/'
@@ -235,8 +257,10 @@ export interface FileRouteTypes {
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/leads/$id'
     | '/app/corretores/'
     | '/app/imoveis/'
+    | '/app/leads/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -336,6 +360,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPlanosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/app/leads/': {
+      id: '/app/leads/'
+      path: '/leads'
+      fullPath: '/app/leads/'
+      preLoaderRoute: typeof AppLeadsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/imoveis/': {
       id: '/app/imoveis/'
       path: '/imoveis'
@@ -348,6 +379,13 @@ declare module '@tanstack/react-router' {
       path: '/corretores'
       fullPath: '/app/corretores/'
       preLoaderRoute: typeof AppCorretoresIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/leads/$id': {
+      id: '/app/leads/$id'
+      path: '/leads/$id'
+      fullPath: '/app/leads/$id'
+      preLoaderRoute: typeof AppLeadsIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/imoveis/novo': {
@@ -401,8 +439,10 @@ interface AppRouteChildren {
   AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
+  AppLeadsIdRoute: typeof AppLeadsIdRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
+  AppLeadsIndexRoute: typeof AppLeadsIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -411,8 +451,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppCorretoresNovoRoute: AppCorretoresNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
+  AppLeadsIdRoute: AppLeadsIdRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
+  AppLeadsIndexRoute: AppLeadsIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
@@ -430,3 +472,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
