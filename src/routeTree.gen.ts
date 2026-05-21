@@ -26,6 +26,7 @@ import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContaIndexRouteImport } from './routes/conta.index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as VisitaCheckinTokenRouteImport } from './routes/visita-checkin.$token'
@@ -197,6 +198,11 @@ const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ContaIndexRoute = ContaIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ContaRoute,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
@@ -694,6 +700,7 @@ export interface FileRoutesByFullPath {
   '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/conta/': typeof ContaIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
@@ -758,7 +765,6 @@ export interface FileRoutesByTo {
   '/buscar': typeof BuscarRoute
   '/calculadoras': typeof CalculadorasRoute
   '/comparar': typeof CompararRoute
-  '/conta': typeof ContaRouteWithChildren
   '/favoritos': typeof FavoritosRoute
   '/lgpd': typeof LgpdRoute
   '/login': typeof LoginRoute
@@ -796,6 +802,7 @@ export interface FileRoutesByTo {
   '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/conta': typeof ContaIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
@@ -902,6 +909,7 @@ export interface FileRoutesById {
   '/visita-checkin/$token': typeof VisitaCheckinTokenRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/conta/': typeof ContaIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
   '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
@@ -1009,6 +1017,7 @@ export interface FileRouteTypes {
     | '/visita-checkin/$token'
     | '/admin/'
     | '/app/'
+    | '/conta/'
     | '/api/public/health'
     | '/app/chat/$id'
     | '/app/configuracoes/api'
@@ -1073,7 +1082,6 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/calculadoras'
     | '/comparar'
-    | '/conta'
     | '/favoritos'
     | '/lgpd'
     | '/login'
@@ -1111,6 +1119,7 @@ export interface FileRouteTypes {
     | '/visita-checkin/$token'
     | '/admin'
     | '/app'
+    | '/conta'
     | '/api/public/health'
     | '/app/chat/$id'
     | '/app/configuracoes/api'
@@ -1216,6 +1225,7 @@ export interface FileRouteTypes {
     | '/visita-checkin/$token'
     | '/admin/'
     | '/app/'
+    | '/conta/'
     | '/api/public/health'
     | '/app/chat/$id'
     | '/app/configuracoes/api'
@@ -1437,6 +1447,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/conta/': {
+      id: '/conta/'
+      path: '/'
+      fullPath: '/conta/'
+      preLoaderRoute: typeof ContaIndexRouteImport
+      parentRoute: typeof ContaRoute
     }
     '/app/': {
       id: '/app/'
@@ -2225,10 +2242,12 @@ const ContaChatRouteWithChildren = ContaChatRoute._addFileChildren(
 
 interface ContaRouteChildren {
   ContaChatRoute: typeof ContaChatRouteWithChildren
+  ContaIndexRoute: typeof ContaIndexRoute
 }
 
 const ContaRouteChildren: ContaRouteChildren = {
   ContaChatRoute: ContaChatRouteWithChildren,
+  ContaIndexRoute: ContaIndexRoute,
 }
 
 const ContaRouteWithChildren = ContaRoute._addFileChildren(ContaRouteChildren)
