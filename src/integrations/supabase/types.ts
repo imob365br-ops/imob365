@@ -58,6 +58,79 @@ export type Database = {
           },
         ]
       }
+      comissoes: {
+        Row: {
+          contrato_id: string | null
+          corretor_id: string
+          created_at: string
+          created_by: string | null
+          data_pagamento: string | null
+          data_prevista: string | null
+          id: string
+          lancamento_id: string | null
+          observacoes: string | null
+          percentual: number | null
+          status: Database["public"]["Enums"]["comissao_status"]
+          tenant_id: string
+          updated_at: string
+          valor: number
+        }
+        Insert: {
+          contrato_id?: string | null
+          corretor_id: string
+          created_at?: string
+          created_by?: string | null
+          data_pagamento?: string | null
+          data_prevista?: string | null
+          id?: string
+          lancamento_id?: string | null
+          observacoes?: string | null
+          percentual?: number | null
+          status?: Database["public"]["Enums"]["comissao_status"]
+          tenant_id: string
+          updated_at?: string
+          valor?: number
+        }
+        Update: {
+          contrato_id?: string | null
+          corretor_id?: string
+          created_at?: string
+          created_by?: string | null
+          data_pagamento?: string | null
+          data_prevista?: string | null
+          id?: string
+          lancamento_id?: string | null
+          observacoes?: string | null
+          percentual?: number | null
+          status?: Database["public"]["Enums"]["comissao_status"]
+          tenant_id?: string
+          updated_at?: string
+          valor?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comissoes_contrato_id_fkey"
+            columns: ["contrato_id"]
+            isOneToOne: false
+            referencedRelation: "contratos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissoes_corretor_id_fkey"
+            columns: ["corretor_id"]
+            isOneToOne: false
+            referencedRelation: "corretores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comissoes_lancamento_id_fkey"
+            columns: ["lancamento_id"]
+            isOneToOne: false
+            referencedRelation: "lancamentos_financeiros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contrato_partes: {
         Row: {
           contrato_id: string
@@ -1286,6 +1359,7 @@ export type Database = {
         | "juridico"
         | "financeiro"
         | "atendente"
+      comissao_status: "a_pagar" | "paga" | "cancelada"
       contrato_status: "rascunho" | "ativo" | "encerrado" | "cancelado"
       contrato_tipo: "venda" | "locacao" | "permuta" | "outro"
       financeiro_status: "pendente" | "pago" | "atrasado" | "cancelado"
@@ -1481,6 +1555,7 @@ export const Constants = {
         "financeiro",
         "atendente",
       ],
+      comissao_status: ["a_pagar", "paga", "cancelada"],
       contrato_status: ["rascunho", "ativo", "encerrado", "cancelado"],
       contrato_tipo: ["venda", "locacao", "permuta", "outro"],
       financeiro_status: ["pendente", "pago", "atrasado", "cancelado"],
