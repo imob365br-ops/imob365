@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Calendar, Plus, Trash2 } from "lucide-react";
+import { Calendar, List, Plus, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,65 @@ export const Route = createFileRoute("/app/visitas")({
   head: () => ({ meta: [{ title: "Visitas — imob365" }] }),
   component: VisitasPage,
 });
+
+function MonthView({ mesRef, onPrev, onNext, items }: {
+  mesRef: Date; onPrev: () => void; onNext: () => void; items: any[];
+}) {
+  const year = mesRef.getFullYear();
+  const month = mesRef.getMonth();
+  const firstDay = new Date(year, month, 1).getDay(); // 0=Dom
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells: ({ day: number; date: string } | null)[] = [];
+  for (let i = 0; i < firstDay; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d).toISOString().slice(0, 10);
+    cells.push({ day: d, date });
+  }
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  const byDate = new Map<string, any[]>();
+  for (const v of items) {
+    const k = new Date(v.data_hora).toISOString().slice(0, 10);
+    if (!byDate.has(k)) byDate.set(k, []);
+    byDate.get(k)!.push(v);
+  }
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const titulo = mesRef.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+  return (
+    <div className="rounded-xl border border-border bg-card p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <button onClick={onPrev} className="rounded px-3 py-1 text-sm hover:bg-muted">←</button>
+        <h2 className="text-sm font-semibold capitalize">{titulo}</h2>
+        <button onClick={onNext} className="rounded px-3 py-1 text-sm hover:bg-muted">→</button>
+      </div>
+      <div className="grid grid-cols-7 gap-1 text-center text-xs text-muted-foreground">
+        {["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"].map((d) => <div key={d} className="py-1 font-medium">{d}</div>)}
+      </div>
+      <div className="grid grid-cols-7 gap-1">
+        {cells.map((c, i) => {
+          if (!c) return <div key={i} className="aspect-square rounded-md bg-muted/30" />;
+          const vs = byDate.get(c.date) ?? [];
+          const isToday = c.date === todayKey;
+          return (
+            <div key={i} className={`aspect-square rounded-md border p-1 text-left text-xs ${isToday ? "border-primary bg-primary/5" : "border-border bg-background"}`}>
+              <div className={`text-[10px] ${isToday ? "font-bold text-primary" : "text-muted-foreground"}`}>{c.day}</div>
+              <div className="mt-0.5 space-y-0.5 overflow-hidden">
+                {vs.slice(0, 2).map((v) => (
+                  <div key={v.id} className="truncate rounded bg-primary/10 px-1 py-0.5 text-[10px] text-primary">
+                    {new Date(v.data_hora).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} {v.imovel?.titulo ?? ""}
+                  </div>
+                ))}
+                {vs.length > 2 && <div className="text-[9px] text-muted-foreground">+{vs.length - 2} mais</div>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 const STATUS_LABEL: Record<string, string> = {
   agendada: "Agendada",
@@ -44,6 +103,10 @@ function VisitasPage() {
   const [corretores, setCorretores] = useState<any[]>([]);
   const [leads, setLeads] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [view, setView] = useState<"lista" | "mes">("lista");
+  const [mesRef, setMesRef] = useState(() => {
+    const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1);
+  });
 
   const [form, setForm] = useState({
     imovel_id: "",
@@ -129,9 +192,21 @@ function VisitasPage() {
           <h1 className="text-3xl font-bold tracking-tight">Visitas</h1>
           <p className="mt-1 text-sm text-muted-foreground">Agenda de visitas aos imóveis.</p>
         </div>
-        <Button onClick={() => setShowForm((s) => !s)}>
-          <Plus className="mr-2 h-4 w-4" /> Nova visita
-        </Button>
+        <div className="flex items-center gap-2">
+          <div className="inline-flex rounded-md border border-border bg-card p-0.5">
+            <button onClick={() => setView("lista")}
+              className={`flex items-center gap-1 rounded px-3 py-1 text-xs ${view === "lista" ? "bg-muted font-medium" : "text-muted-foreground"}`}>
+              <List className="h-3.5 w-3.5" /> Lista
+            </button>
+            <button onClick={() => setView("mes")}
+              className={`flex items-center gap-1 rounded px-3 py-1 text-xs ${view === "mes" ? "bg-muted font-medium" : "text-muted-foreground"}`}>
+              <Calendar className="h-3.5 w-3.5" /> Mês
+            </button>
+          </div>
+          <Button onClick={() => setShowForm((s) => !s)}>
+            <Plus className="mr-2 h-4 w-4" /> Nova visita
+          </Button>
+        </div>
       </header>
 
       {showForm && (
@@ -193,6 +268,13 @@ function VisitasPage() {
 
       {loading ? (
         <div className="text-sm text-muted-foreground">Carregando…</div>
+      ) : view === "mes" ? (
+        <MonthView
+          mesRef={mesRef}
+          onPrev={() => setMesRef(new Date(mesRef.getFullYear(), mesRef.getMonth() - 1, 1))}
+          onNext={() => setMesRef(new Date(mesRef.getFullYear(), mesRef.getMonth() + 1, 1))}
+          items={items}
+        />
       ) : grouped.length === 0 ? (
         <div className="rounded-xl border border-dashed border-border p-12 text-center">
           <Calendar className="mx-auto h-10 w-10 text-muted-foreground/60" />

@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as LoginRouteImport } from './routes/login'
@@ -20,12 +21,14 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
+import { Route as DocsApiRouteImport } from './routes/docs.api'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as AppVisitasRouteImport } from './routes/app.visitas'
 import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
+import { Route as AppCartoriosRouteImport } from './routes/app.cartorios'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AdminModulosRouteImport } from './routes/admin.modulos'
@@ -61,6 +64,7 @@ import { Route as AppConfiguracoesDominiosRouteImport } from './routes/app.confi
 import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configuracoes.campos'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as AppConfiguracoesApiRouteImport } from './routes/app.configuracoes.api'
+import { Route as ApiPublicHealthRouteImport } from './routes/api.public.health'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -73,6 +77,11 @@ import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './r
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
 
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
   path: '/signup',
@@ -128,6 +137,11 @@ const ImovelSlugRoute = ImovelSlugRouteImport.update({
   path: '/imovel/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocsApiRoute = DocsApiRouteImport.update({
+  id: '/docs/api',
+  path: '/docs/api',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CorretorSlugRoute = CorretorSlugRouteImport.update({
   id: '/corretor/$slug',
   path: '/corretor/$slug',
@@ -156,6 +170,11 @@ const AppPortaisRoute = AppPortaisRouteImport.update({
 const AppConfiguracoesRoute = AppConfiguracoesRouteImport.update({
   id: '/configuracoes',
   path: '/configuracoes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCartoriosRoute = AppCartoriosRouteImport.update({
+  id: '/cartorios',
+  path: '/cartorios',
   getParentRoute: () => AppRoute,
 } as any)
 const AdminTenantsRoute = AdminTenantsRouteImport.update({
@@ -339,6 +358,11 @@ const AppConfiguracoesApiRoute = AppConfiguracoesApiRouteImport.update({
   path: '/api',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SiteSlugPPageSlugRoute = SiteSlugPPageSlugRouteImport.update({
   id: '/p/$pageSlug',
   path: '/p/$pageSlug',
@@ -408,22 +432,26 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
+  '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/app/cartorios': typeof AppCartoriosRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
+  '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
@@ -471,21 +499,25 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
+  '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/app/cartorios': typeof AppCartoriosRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
+  '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
@@ -536,22 +568,26 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
+  '/status': typeof StatusRoute
   '/admin/auditoria': typeof AdminAuditoriaRoute
   '/admin/emails': typeof AdminEmailsRoute
   '/admin/integracoes': typeof AdminIntegracoesRoute
   '/admin/modulos': typeof AdminModulosRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/app/cartorios': typeof AppCartoriosRoute
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
   '/app/site': typeof AppSiteRoute
   '/app/visitas': typeof AppVisitasRoute
   '/corretor/$slug': typeof CorretorSlugRoute
+  '/docs/api': typeof DocsApiRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/site/$slug': typeof SiteSlugRouteWithChildren
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/campos': typeof AppConfiguracoesCamposRoute
@@ -603,22 +639,26 @@ export interface FileRouteTypes {
     | '/login'
     | '/robots.txt'
     | '/signup'
+    | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/app/cartorios'
     | '/app/configuracoes'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
     | '/app/visitas'
     | '/corretor/$slug'
+    | '/docs/api'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
@@ -666,21 +706,25 @@ export interface FileRouteTypes {
     | '/login'
     | '/robots.txt'
     | '/signup'
+    | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/app/cartorios'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
     | '/app/visitas'
     | '/corretor/$slug'
+    | '/docs/api'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin'
     | '/app'
+    | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
@@ -730,22 +774,26 @@ export interface FileRouteTypes {
     | '/login'
     | '/robots.txt'
     | '/signup'
+    | '/status'
     | '/admin/auditoria'
     | '/admin/emails'
     | '/admin/integracoes'
     | '/admin/modulos'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/app/cartorios'
     | '/app/configuracoes'
     | '/app/portais'
     | '/app/relatorios'
     | '/app/site'
     | '/app/visitas'
     | '/corretor/$slug'
+    | '/docs/api'
     | '/imovel/$slug'
     | '/site/$slug'
     | '/admin/'
     | '/app/'
+    | '/api/public/health'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/campos'
@@ -796,9 +844,12 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
+  StatusRoute: typeof StatusRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
+  DocsApiRoute: typeof DocsApiRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
@@ -812,6 +863,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signup': {
       id: '/signup'
       path: '/signup'
@@ -889,6 +947,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImovelSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/docs/api': {
+      id: '/docs/api'
+      path: '/docs/api'
+      fullPath: '/docs/api'
+      preLoaderRoute: typeof DocsApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/corretor/$slug': {
       id: '/corretor/$slug'
       path: '/corretor/$slug'
@@ -929,6 +994,13 @@ declare module '@tanstack/react-router' {
       path: '/configuracoes'
       fullPath: '/app/configuracoes'
       preLoaderRoute: typeof AppConfiguracoesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cartorios': {
+      id: '/app/cartorios'
+      path: '/cartorios'
+      fullPath: '/app/cartorios'
+      preLoaderRoute: typeof AppCartoriosRouteImport
       parentRoute: typeof AppRoute
     }
     '/admin/tenants': {
@@ -1176,6 +1248,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesApiRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/site/$slug/p/$pageSlug': {
       id: '/site/$slug/p/$pageSlug'
       path: '/p/$pageSlug'
@@ -1324,6 +1403,7 @@ const AppContratosIdRouteWithChildren = AppContratosIdRoute._addFileChildren(
 )
 
 interface AppRouteChildren {
+  AppCartoriosRoute: typeof AppCartoriosRoute
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
@@ -1350,6 +1430,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppCartoriosRoute: AppCartoriosRoute,
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
@@ -1397,9 +1478,12 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
+  StatusRoute: StatusRoute,
   CorretorSlugRoute: CorretorSlugRoute,
+  DocsApiRoute: DocsApiRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
