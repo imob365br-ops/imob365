@@ -90,6 +90,7 @@ import { Route as AppConfiguracoesCamposRouteImport } from './routes/app.configu
 import { Route as AppConfiguracoesCadenciasRouteImport } from './routes/app.configuracoes.cadencias'
 import { Route as AppConfiguracoesBrandingRouteImport } from './routes/app.configuracoes.branding'
 import { Route as AppConfiguracoesApiRouteImport } from './routes/app.configuracoes.api'
+import { Route as AppChatIdRouteImport } from './routes/app.chat.$id'
 import { Route as ApiPublicHealthRouteImport } from './routes/api.public.health'
 import { Route as SiteSlugPPageSlugRouteImport } from './routes/site.$slug.p.$pageSlug'
 import { Route as LovableEmailQueueProcessRouteImport } from './routes/lovable/email/queue/process'
@@ -521,6 +522,11 @@ const AppConfiguracoesApiRoute = AppConfiguracoesApiRouteImport.update({
   path: '/api',
   getParentRoute: () => AppConfiguracoesRoute,
 } as any)
+const AppChatIdRoute = AppChatIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AppChatRoute,
+} as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
@@ -615,7 +621,7 @@ export interface FileRoutesByFullPath {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
-  '/app/chat': typeof AppChatRoute
+  '/app/chat': typeof AppChatRouteWithChildren
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
@@ -634,6 +640,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
@@ -709,7 +716,7 @@ export interface FileRoutesByTo {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
-  '/app/chat': typeof AppChatRoute
+  '/app/chat': typeof AppChatRouteWithChildren
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
@@ -727,6 +734,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
@@ -805,7 +813,7 @@ export interface FileRoutesById {
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/cartorios': typeof AppCartoriosRoute
-  '/app/chat': typeof AppChatRoute
+  '/app/chat': typeof AppChatRouteWithChildren
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/encurtador': typeof AppEncurtadorRoute
   '/app/portais': typeof AppPortaisRoute
@@ -824,6 +832,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/app/chat/$id': typeof AppChatIdRoute
   '/app/configuracoes/api': typeof AppConfiguracoesApiRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
   '/app/configuracoes/cadencias': typeof AppConfiguracoesCadenciasRoute
@@ -922,6 +931,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/app/'
     | '/api/public/health'
+    | '/app/chat/$id'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
@@ -1015,6 +1025,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/app'
     | '/api/public/health'
+    | '/app/chat/$id'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
@@ -1111,6 +1122,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/app/'
     | '/api/public/health'
+    | '/app/chat/$id'
     | '/app/configuracoes/api'
     | '/app/configuracoes/branding'
     | '/app/configuracoes/cadencias'
@@ -1770,6 +1782,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppConfiguracoesApiRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
+    '/app/chat/$id': {
+      id: '/app/chat/$id'
+      path: '/$id'
+      fullPath: '/app/chat/$id'
+      preLoaderRoute: typeof AppChatIdRouteImport
+      parentRoute: typeof AppChatRoute
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -1890,6 +1909,17 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface AppChatRouteChildren {
+  AppChatIdRoute: typeof AppChatIdRoute
+}
+
+const AppChatRouteChildren: AppChatRouteChildren = {
+  AppChatIdRoute: AppChatIdRoute,
+}
+
+const AppChatRouteWithChildren =
+  AppChatRoute._addFileChildren(AppChatRouteChildren)
+
 interface AppConfiguracoesRouteChildren {
   AppConfiguracoesApiRoute: typeof AppConfiguracoesApiRoute
   AppConfiguracoesBrandingRoute: typeof AppConfiguracoesBrandingRoute
@@ -1953,7 +1983,7 @@ const AppContratosIdRouteWithChildren = AppContratosIdRoute._addFileChildren(
 
 interface AppRouteChildren {
   AppCartoriosRoute: typeof AppCartoriosRoute
-  AppChatRoute: typeof AppChatRoute
+  AppChatRoute: typeof AppChatRouteWithChildren
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppEncurtadorRoute: typeof AppEncurtadorRoute
   AppPortaisRoute: typeof AppPortaisRoute
@@ -1987,7 +2017,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppCartoriosRoute: AppCartoriosRoute,
-  AppChatRoute: AppChatRoute,
+  AppChatRoute: AppChatRouteWithChildren,
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
   AppEncurtadorRoute: AppEncurtadorRoute,
   AppPortaisRoute: AppPortaisRoute,
