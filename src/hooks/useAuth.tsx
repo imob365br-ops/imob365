@@ -15,6 +15,7 @@ export function useAuth() {
   const [user, setUser] = useState<User | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [tenantId, setTenantId] = useState<string | null>(null);
+  const [profile, setProfile] = useState<{ nome: string | null; avatar_url: string | null } | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,6 +31,7 @@ export function useAuth() {
       } else {
         setRoles([]);
         setTenantId(null);
+        setProfile(null);
       }
     });
 
@@ -57,14 +59,15 @@ export function useAuth() {
   async function loadProfile(userId: string) {
     const { data } = await supabase
       .from("profiles")
-      .select("tenant_id")
+      .select("tenant_id, nome, avatar_url")
       .eq("id", userId)
       .maybeSingle();
     setTenantId(data?.tenant_id ?? null);
+    setProfile(data ? { nome: data.nome ?? null, avatar_url: (data as any).avatar_url ?? null } : null);
   }
 
   const isSuperAdmin = roles.includes("super_admin");
   const isAdmin = roles.includes("admin") || isSuperAdmin;
 
-  return { session, user, roles, tenantId, isSuperAdmin, isAdmin, loading };
+  return { session, user, roles, tenantId, profile, isSuperAdmin, isAdmin, loading };
 }
