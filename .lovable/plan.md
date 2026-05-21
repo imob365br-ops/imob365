@@ -190,3 +190,195 @@ Quando aprovar o plano, me diga:
 - Provedor de assinatura (Clicksign tem melhor custo no Brasil; D4Sign também).
 - Se quer Stripe ou Paddle para cobrar planos SaaS.
 - Se vamos seguir só web/PWA agora e adiar mobile nativo, ou já iniciar Capacitor.
+
+---
+
+## Benchmark competitivo — funcionalidades vistas em outras plataformas
+
+Levantamento a partir de Vista/Loft, Jetimob, Imobzi, Kenlo (Imob/Locação), Universal/Imoview, MIDAS, ImoFlow, Pilota, Cadimo, Immobile, BitChat, Loft Aluguel, Lofty (Chime), Follow Up Boss, kvCORE, BoomTown. Marcação: ✅ já existe no imob365 · 🟡 parcial · ❌ falta.
+
+### CRM & Leads
+- ✅ Funil único arrastável de leads
+- ❌ Múltiplos funis configuráveis (compra, locação, captação, lançamento)
+- ✅ Rodízio round-robin entre corretores
+- ❌ Redistribuição automática por SLA (lead sem resposta em X min)
+- ❌ Lead scoring / qualificação automática (regras + IA)
+- ❌ Tarefas com lembrete e cadência de follow-up (drip)
+- ❌ Power dialer / click-to-call com gravação
+- ❌ E-mail marketing nativo + sequências
+- ❌ Recuperação de leads frios automatizada
+- ❌ App mobile nativo do corretor (iOS/Android — Capacitor planejado para Fase C)
+
+### Imóveis & Catálogo
+- ✅ Cadastro completo com fotos, custom fields, slug público
+- ❌ Importação em massa (XML/CSV) — só esqueleto na rota `/importar`
+- ❌ Match automático imóvel↔cliente + alertas para o lead quando entra imóvel compatível
+- ❌ Reserva / placa virtual com bloqueio temporário
+- ❌ Histórico por imóvel (visitas, propostas, anúncios)
+- ❌ Tour 360°, vídeos, plantas interativas
+- ❌ Geração automática de placas/encartes/PDF/post para redes
+- 🟡 Selos visuais (novo, abaixou preço, exclusivo) — só `publicado/destaque`
+- ❌ Mapa com clusterização e busca por raio
+- ❌ Comparador de imóveis (lado a lado)
+
+### Portais & Marketing
+- ✅ Feed OLX/VivaReal/VRSync + Sitemap
+- ❌ Integração nativa com ZAP, ImovelWeb, Casa Mineira, Mercado Livre, ChavesNaMão
+- ❌ Estatística por portal (cliques, leads, custo por lead)
+- ❌ Anúncios pagos automatizados (Meta Ads / Google Ads)
+- ❌ Landing pages por imóvel/empreendimento com A/B
+- ❌ Pixel Meta, GA4, GTM configuráveis pelo painel
+- ❌ Captura por QR code em placa física
+- ❌ Marketplace de parceria entre imobiliárias (cross-sell / DOC)
+
+### Locação & Administração (gap grande)
+- ❌ Cadastro de proprietários, inquilinos, fiadores
+- ❌ Contrato de locação com reajuste IGPM/IPCA programado
+- ❌ Boleto bancário + PIX para aluguel
+- ❌ Repasse automático ao proprietário (split bancário)
+- ❌ Régua de cobrança (lembrete → vencimento → negativação)
+- ❌ Demonstrativo mensal proprietário/inquilino (PDF/e-mail)
+- ❌ Vistoria digital com fotos georreferenciadas + assinatura
+- ❌ Renovação automática de contrato
+- ❌ Garantias: fiador, seguro fiança, caução, título de capitalização
+- ❌ Multa/juros automáticos + acordos de dívida
+- ❌ Cálculo de IR e DIMOB (declaração à Receita) automatizada
+- ❌ Portal do inquilino e portal do proprietário (2ª via, extrato, chamados)
+- ❌ Ordem de serviço / manutenção
+- ❌ Histórico de inadimplência
+
+### Vendas
+- ✅ Contratos com partes, status, valor, comissão
+- ❌ Proposta digital (lance, contraproposta, contraoferta) com trilha
+- ❌ Tabela de comissão complexa (capitador + vendedor + gerente + split)
+- ❌ Checklist documental por etapa da venda
+- ❌ Análise de crédito + simulador de financiamento Caixa/BB/Itaú
+- ❌ Esteira de aprovação bancária integrada
+
+### Financeiro
+- ✅ Lançamentos, categorias, comissão a pagar/paga
+- ❌ DRE, fluxo de caixa projetado, conciliação bancária
+- ❌ Múltiplas contas / centros de custo / plano de contas
+- ❌ Emissão de NFS-e municipal
+- ❌ Boleto/PIX próprio (banco-as-a-service)
+- ❌ Conta digital integrada (Cora, Asaas, BTG Empresas)
+
+### Jurídico
+- ✅ Modelos de contrato + impressão + cartórios
+- ❌ Reajuste contratual programado (cron)
+- ❌ Workflow de inadimplência (notificação → cobrança → judicial)
+- ❌ Cadastro de processos judiciais
+- ❌ Assinatura ICP-Brasil + reconhecimento facial/biometria
+
+### IA & Automação
+- ✅ Geração de descrição, título e post de imóvel (Lovable AI)
+- ❌ IA SDR no WhatsApp (qualifica, agenda visita, responde 24/7)
+- ❌ Transcrição e sumário de ligações
+- ❌ IA precificadora (avaliação automática por comparáveis)
+- ❌ Matching preditivo imóvel↔lead
+- ❌ Busca semântica (vetorial) por descrição livre
+- ❌ Geração de e-mails/scripts personalizados
+- ❌ Tradução automática de anúncios (EN/ES)
+
+### Equipe & Gestão
+- ✅ Equipe, papéis (admin/agente/super_admin), permissões básicas, auditoria
+- ❌ Hierarquia broker > gerente > corretor > captador
+- ❌ Permissões granulares por equipe e por módulo
+- ❌ Metas + gamificação + ranking de corretores
+- ❌ Treinamento/onboarding gamificado
+- ❌ Dashboards de KPI por papel
+
+### Relatórios & BI
+- 🟡 Tela `app.relatorios` esquelética
+- ❌ Funil completo com conversão por etapa
+- ❌ ROI por canal / portal / anúncio
+- ❌ Performance por corretor (atividades, conversões, ticket)
+- ❌ Tempo médio até venda / até primeira resposta
+- ❌ Mapa de calor de buscas (bairros, faixa de preço)
+- ❌ Forecast de receita
+- ❌ Exportação Excel/PDF agendada
+
+### Comunicação Unificada
+- ✅ Chat interno tempo real corretor↔lead (Supabase Realtime)
+- ❌ Inbox omnichannel (WhatsApp + Instagram DM + Messenger + e-mail + Telegram + telefonia)
+- ❌ Histórico unificado por contato
+- ❌ Notas internas, menções `@`, áudio e anexos
+- ❌ VoIP integrada com gravação
+- ❌ Templates aprovados WhatsApp Business
+
+### Cliente final / Captação
+- ❌ Avaliação de imóvel online (lead magnet com IA)
+- ❌ Formulário "quero vender / alugar meu imóvel"
+- ❌ Plantão online / agendar visita pelo site público
+- ❌ Calculadora de ITBI, financiamento, custo de mudança
+- ❌ Alerta de novos imóveis por e-mail/WhatsApp para o lead
+
+### Operações & Visitas
+- 🟡 Tela `app.visitas` existe
+- ❌ Integração com Google Calendar / Outlook
+- ❌ Check-in por QR code na visita
+- ❌ Captura de feedback pós-visita (NPS curto)
+- ❌ Roteirização Google Maps para o corretor
+- ❌ Confirmação automática WhatsApp 1h antes
+- ❌ App offline para corretor em campo
+
+### Segurança / Compliance
+- ✅ MFA TOTP, LGPD portal, auditoria, RLS multi-tenant
+- ❌ SSO Google Workspace / Microsoft Entra
+- ❌ Backup/export agendado para storage externo
+- ❌ Mascaramento de PII em logs e exports
+- ❌ Trilha de consentimento LGPD por lead (opt-in/out)
+
+### Empreendimentos / Lançamentos (gap inteiro)
+- ❌ Cadastro de empreendimento (torres, plantas, espelho de vendas)
+- ❌ Tabela de preços por unidade + condições
+- ❌ Reserva online com bloqueio temporário
+- ❌ Comissionamento por unidade e por equipe
+- ❌ Distribuição de unidades por corretor/equipe
+
+### Marketplace & Comunidade (alinhado à visão "social" do plano)
+- ❌ Rede de parceiros entre imobiliárias (cross-sell, indicação)
+- ❌ Programa de afiliados / indicação de cliente
+- ❌ Feed social interno + stories
+- ❌ Ranking público de imobiliárias por região
+
+---
+
+## Re-priorização sugerida (acoplada ao roadmap original)
+
+**Fase A — terminar** (depende só de credenciais externas)
+- WhatsApp Cloud API (recebe + envia + templates)
+- Assinatura eletrônica nos contratos
+- Cobrança SaaS (Stripe/Paddle)
+
+**Fase A+ (novo, sem dependência externa)**
+- Múltiplos funis configuráveis
+- Lead scoring por regras + redistribuição SLA
+- Tarefas / lembretes / cadência de follow-up
+- Match automático imóvel↔lead + alerta para o lead
+- Importação em massa de imóveis (XML/CSV)
+- Comparador de imóveis e selos automáticos
+- Dashboard de funil com taxa de conversão e tempo médio
+
+**Fase B (diferenciação, parte planejada antes)**
+- IA SDR no WhatsApp + transcrição de ligações
+- Busca semântica (pgvector) + IA precificadora
+- Feed social interno + gamificação
+- Empreendimentos/lançamentos (cadastro + espelho de vendas)
+- Inbox omnichannel
+- Landing pages por imóvel + Pixel/GA/GTM
+- Avaliação online (lead magnet)
+
+**Fase C (locação, financeiro pesado, mobile)**
+- Módulo Locação completo (contrato, boleto/PIX, repasse, DIMOB, vistoria digital, portais do inquilino e proprietário)
+- Conta digital integrada (Cora/Asaas/BTG)
+- NFS-e municipal
+- Análise de crédito + simulador de financiamento (Caixa/BB/Itaú)
+- App nativo via Capacitor
+- SSO Google Workspace / Microsoft
+- Marketplace de parcerias entre imobiliárias
+
+**Fase D (escala / autonomia)**
+- Open Finance, tour 360°, agentes autônomos de marketing
+- Forecast preditivo, mapa de calor, BI exportável
+- Tradução automática + expansão LATAM
