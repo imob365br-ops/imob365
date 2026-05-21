@@ -17,6 +17,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as SiteSlugRouteImport } from './routes/site.$slug'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as AppSiteRouteImport } from './routes/app.site'
@@ -88,6 +89,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AdminRoute,
+} as any)
+const SiteSlugRoute = SiteSlugRouteImport.update({
+  id: '/site/$slug',
+  path: '/site/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ImovelSlugRoute = ImovelSlugRouteImport.update({
   id: '/imovel/$slug',
@@ -263,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/site/$slug': typeof SiteSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByTo {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/site/$slug': typeof SiteSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
+  '/site/$slug': typeof SiteSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
   '/app/configuracoes/branding': typeof AppConfiguracoesBrandingRoute
@@ -386,6 +395,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
+    | '/site/$slug'
     | '/admin/'
     | '/app/'
     | '/app/configuracoes/branding'
@@ -424,6 +434,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
+    | '/site/$slug'
     | '/admin'
     | '/app'
     | '/app/configuracoes/branding'
@@ -465,6 +476,7 @@ export interface FileRouteTypes {
     | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
+    | '/site/$slug'
     | '/admin/'
     | '/app/'
     | '/app/configuracoes/branding'
@@ -501,6 +513,7 @@ export interface RootRouteChildren {
   SignupRoute: typeof SignupRoute
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
+  SiteSlugRoute: typeof SiteSlugRoute
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute: typeof ApiPublicFeedsTenantSlugVrsyncDotxmlRoute
 }
 
@@ -561,6 +574,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/site/$slug': {
+      id: '/site/$slug'
+      path: '/site/$slug'
+      fullPath: '/site/$slug'
+      preLoaderRoute: typeof SiteSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/imovel/$slug': {
       id: '/imovel/$slug'
@@ -886,6 +906,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignupRoute: SignupRoute,
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
+  SiteSlugRoute: SiteSlugRoute,
   ApiPublicFeedsTenantSlugVrsyncDotxmlRoute:
     ApiPublicFeedsTenantSlugVrsyncDotxmlRoute,
 }

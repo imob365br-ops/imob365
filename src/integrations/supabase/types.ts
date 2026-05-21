@@ -1124,6 +1124,16 @@ export type Database = {
         }
         Returns: string
       }
+      public_create_tenant_lead: {
+        Args: {
+          _email: string
+          _mensagem: string
+          _nome: string
+          _telefone: string
+          _tenant_slug: string
+        }
+        Returns: string
+      }
       tenant_modules_quota: {
         Args: { _tenant_id: string }
         Returns: {
