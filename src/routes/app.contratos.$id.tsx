@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { ContratoForm } from "@/components/contratos/ContratoForm";
 import { PartesSection } from "@/components/contratos/PartesSection";
+import { ContratoChecklist } from "@/components/contratos/ContratoChecklist";
 
 export const Route = createFileRoute("/app/contratos/$id")({
   component: EditarContrato,
@@ -67,6 +68,12 @@ function EditarContrato() {
       <div className="max-w-4xl space-y-6">
         <ContratoForm contratoId={id} />
         <PartesSection contratoId={id} />
+        {tenantId && (
+          <section className="rounded-xl border bg-card p-6">
+            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Checklist de documentos</h2>
+            <ContratoChecklist contratoId={id} tenantId={tenantId} />
+          </section>
+        )}
       </div>
     </div>
   );
