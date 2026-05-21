@@ -8,6 +8,13 @@ const ThemeCtx = createContext<Ctx>({ theme: "system", setTheme: () => {}, resol
 
 function applyTheme(t: Theme): "light" | "dark" {
   if (typeof window === "undefined") return "light";
+  // Frontend público sempre em tema claro. Dark mode apenas no app interno (/app, /admin).
+  const path = window.location.pathname;
+  const isInternal = path.startsWith("/app") || path.startsWith("/admin");
+  if (!isInternal) {
+    document.documentElement.classList.remove("dark");
+    return "light";
+  }
   const sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   const r = t === "system" ? sys : t;
   document.documentElement.classList.toggle("dark", r === "dark");
