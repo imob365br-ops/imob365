@@ -128,7 +128,7 @@ export function ImovelForm({
   const isPublished = data.publicado && data.status === "ativo";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={(e) => submitWith(mode === "create" ? "save" : "save", e)} className="space-y-8">
       <Section title="Informações principais">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Título *">
