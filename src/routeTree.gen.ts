@@ -32,7 +32,9 @@ import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
 import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
 import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id'
+import { Route as AppConfiguracoesModulosRouteImport } from './routes/app.configuracoes.modulos'
 import { Route as AppConfiguracoesImobiliariaRouteImport } from './routes/app.configuracoes.imobiliaria'
+import { Route as AppConfiguracoesEquipeRouteImport } from './routes/app.configuracoes.equipe'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -149,12 +151,22 @@ const AppCorretoresIdRoute = AppCorretoresIdRouteImport.update({
   path: '/corretores/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppConfiguracoesModulosRoute = AppConfiguracoesModulosRouteImport.update({
+  id: '/modulos',
+  path: '/modulos',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 const AppConfiguracoesImobiliariaRoute =
   AppConfiguracoesImobiliariaRouteImport.update({
     id: '/imobiliaria',
     path: '/imobiliaria',
     getParentRoute: () => AppConfiguracoesRoute,
   } as any)
+const AppConfiguracoesEquipeRoute = AppConfiguracoesEquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => AppConfiguracoesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -170,7 +182,9 @@ export interface FileRoutesByFullPath {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -193,7 +207,9 @@ export interface FileRoutesByTo {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -220,7 +236,9 @@ export interface FileRoutesById {
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/configuracoes/equipe': typeof AppConfiguracoesEquipeRoute
   '/app/configuracoes/imobiliaria': typeof AppConfiguracoesImobiliariaRoute
+  '/app/configuracoes/modulos': typeof AppConfiguracoesModulosRoute
   '/app/corretores/$id': typeof AppCorretoresIdRoute
   '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
@@ -248,7 +266,9 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/modulos'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
@@ -271,7 +291,9 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin'
     | '/app'
+    | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/modulos'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
@@ -297,7 +319,9 @@ export interface FileRouteTypes {
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/configuracoes/equipe'
     | '/app/configuracoes/imobiliaria'
+    | '/app/configuracoes/modulos'
     | '/app/corretores/$id'
     | '/app/corretores/novo'
     | '/app/imoveis/$id'
@@ -484,11 +508,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCorretoresIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/configuracoes/modulos': {
+      id: '/app/configuracoes/modulos'
+      path: '/modulos'
+      fullPath: '/app/configuracoes/modulos'
+      preLoaderRoute: typeof AppConfiguracoesModulosRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
     '/app/configuracoes/imobiliaria': {
       id: '/app/configuracoes/imobiliaria'
       path: '/imobiliaria'
       fullPath: '/app/configuracoes/imobiliaria'
       preLoaderRoute: typeof AppConfiguracoesImobiliariaRouteImport
+      parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/configuracoes/equipe': {
+      id: '/app/configuracoes/equipe'
+      path: '/equipe'
+      fullPath: '/app/configuracoes/equipe'
+      preLoaderRoute: typeof AppConfiguracoesEquipeRouteImport
       parentRoute: typeof AppConfiguracoesRoute
     }
   }
@@ -509,12 +547,16 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppConfiguracoesRouteChildren {
+  AppConfiguracoesEquipeRoute: typeof AppConfiguracoesEquipeRoute
   AppConfiguracoesImobiliariaRoute: typeof AppConfiguracoesImobiliariaRoute
+  AppConfiguracoesModulosRoute: typeof AppConfiguracoesModulosRoute
   AppConfiguracoesIndexRoute: typeof AppConfiguracoesIndexRoute
 }
 
 const AppConfiguracoesRouteChildren: AppConfiguracoesRouteChildren = {
+  AppConfiguracoesEquipeRoute: AppConfiguracoesEquipeRoute,
   AppConfiguracoesImobiliariaRoute: AppConfiguracoesImobiliariaRoute,
+  AppConfiguracoesModulosRoute: AppConfiguracoesModulosRoute,
   AppConfiguracoesIndexRoute: AppConfiguracoesIndexRoute,
 }
 
