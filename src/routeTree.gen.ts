@@ -67,6 +67,7 @@ import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/em
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as AppContratosIdImprimirRouteImport } from './routes/app.contratos.$id.imprimir'
 import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.public.webhooks.deliver'
+import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -369,6 +370,11 @@ const ApiPublicWebhooksDeliverRoute =
     path: '/api/public/webhooks/deliver',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicV1ImoveisRoute = ApiPublicV1ImoveisRouteImport.update({
+  id: '/api/public/v1/imoveis',
+  path: '/api/public/v1/imoveis',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
   ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
     id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
@@ -441,6 +447,7 @@ export interface FileRoutesByFullPath {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -501,6 +508,7 @@ export interface FileRoutesByTo {
   '/app/financeiro': typeof AppFinanceiroIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -565,6 +573,7 @@ export interface FileRoutesById {
   '/app/financeiro/': typeof AppFinanceiroIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
+  '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/webhooks/deliver': typeof ApiPublicWebhooksDeliverRoute
   '/app/contratos/$id/imprimir': typeof AppContratosIdImprimirRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
@@ -630,6 +639,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/v1/imoveis'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -690,6 +700,7 @@ export interface FileRouteTypes {
     | '/app/financeiro'
     | '/app/imoveis'
     | '/app/leads'
+    | '/api/public/v1/imoveis'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -753,6 +764,7 @@ export interface FileRouteTypes {
     | '/app/financeiro/'
     | '/app/imoveis/'
     | '/app/leads/'
+    | '/api/public/v1/imoveis'
     | '/api/public/webhooks/deliver'
     | '/app/contratos/$id/imprimir'
     | '/lovable/email/auth/preview'
@@ -775,6 +787,7 @@ export interface RootRouteChildren {
   CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
+  ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicWebhooksDeliverRoute: typeof ApiPublicWebhooksDeliverRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -1192,6 +1205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicWebhooksDeliverRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/imoveis': {
+      id: '/api/public/v1/imoveis'
+      path: '/api/public/v1/imoveis'
+      fullPath: '/api/public/v1/imoveis'
+      preLoaderRoute: typeof ApiPublicV1ImoveisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sitemap/$tenantSlug/sitemap.xml': {
       id: '/api/public/sitemap/$tenantSlug/sitemap.xml'
       path: '/api/public/sitemap/$tenantSlug/sitemap.xml'
@@ -1360,6 +1380,7 @@ const rootRouteChildren: RootRouteChildren = {
   CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
   SiteSlugRoute: SiteSlugRouteWithChildren,
+  ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicWebhooksDeliverRoute: ApiPublicWebhooksDeliverRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,
