@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { Bed, Bath, Car, Maximize2, MapPin, Home, MessageCircle } from "lucide-react";
+import { Bed, Bath, Car, Maximize2, MapPin, Home, MessageCircle, Share2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
 import { waLink, imovelMessage } from "@/lib/whatsapp";
@@ -13,6 +13,11 @@ import { TrackingPixels } from "@/components/site/TrackingPixels";
 import { useServerFn } from "@tanstack/react-start";
 import { startConversationFromImovel } from "@/lib/chat.functions";
 import { SiteHeader, SiteFooter } from "@/routes/index";
+import { FavoritoButton } from "@/components/FavoritoButton";
+import { CompararCheckbox } from "@/components/CompararSelector";
+import { SimuladorFinanciamento } from "@/components/imovel/SimuladorFinanciamento";
+import { HistoricoPreco } from "@/components/imovel/HistoricoPreco";
+import { ImoveisSimilares } from "@/components/imovel/ImoveisSimilares";
 
 export const Route = createFileRoute("/imovel/$slug")({
   component: ImovelDetail,
@@ -128,6 +133,26 @@ function ImovelDetail() {
               </p>
             )}
 
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <FavoritoButton imovelId={imovel.id} size="md" />
+              <CompararCheckbox imovelId={imovel.id} />
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = typeof window !== "undefined" ? window.location.href : "";
+                  if (navigator.share) {
+                    try { await navigator.share({ title: imovel.titulo, url }); } catch {}
+                  } else {
+                    await navigator.clipboard.writeText(url);
+                    toast.success("Link copiado!");
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/90 px-2.5 py-1 text-xs hover:bg-background"
+              >
+                <Share2 className="h-3.5 w-3.5" /> Compartilhar
+              </button>
+            </div>
+
             <div className="mt-6 flex flex-wrap gap-6 border-y border-border py-4 text-sm">
               {imovel.quartos != null && <Spec icon={Bed} label={`${imovel.quartos} quartos`} />}
               {imovel.banheiros != null && <Spec icon={Bath} label={`${imovel.banheiros} banheiros`} />}
@@ -141,6 +166,9 @@ function ImovelDetail() {
                 {imovel.descricao}
               </div>
             )}
+
+            {imovel.finalidade === "venda" && <SimuladorFinanciamento preco={imovel.preco} />}
+            <HistoricoPreco imovelId={imovel.id} precoAtual={imovel.preco} />
           </div>
 
           <aside className="h-fit rounded-xl border border-border bg-card p-6">
@@ -166,6 +194,14 @@ function ImovelDetail() {
             <LeadForm imovelId={imovel.id} titulo={imovel.titulo} />
           </aside>
         </div>
+
+        <ImoveisSimilares
+          imovelId={imovel.id}
+          tipo={imovel.tipo}
+          finalidade={imovel.finalidade}
+          preco={imovel.preco}
+          cidade={imovel.endereco_cidade}
+        />
       </main>
       <SiteFooter />
     </div>
