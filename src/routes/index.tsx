@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { formatBRL, FINALIDADE_LABEL, TIPO_LABEL } from "@/lib/format";
+import { HeaderUserMenu } from "@/components/layout/HeaderUserMenu";
 
 export const Route = createFileRoute("/")({
   component: Landing,
@@ -113,6 +114,28 @@ function Landing() {
         (ts ?? []).map((t: any) => ({ id: t.id, slug: t.slug, nome: t.nome, total: counts[t.id] ?? 0 })),
       );
     })();
+  }, []);
+
+  // Auto-logout: mantém o usuário logado por apenas 5 minutos na home
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const schedule = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(async () => {
+        await supabase.auth.signOut();
+      }, 5 * 60 * 1000);
+    };
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) schedule();
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
+      if (s) schedule();
+      else if (timer) clearTimeout(timer);
+    });
+    return () => {
+      if (timer) clearTimeout(timer);
+      subscription.unsubscribe();
+    };
   }, []);
 
   function publicUrl(path: string | null) {
@@ -537,14 +560,7 @@ function _SiteHeader() {
           <Link to="/planos" className="text-foreground/80 hover:text-foreground">Planos</Link>
           <a href="/#parceiros" className="text-foreground/80 hover:text-foreground">Parceiros</a>
         </nav>
-        <div className="flex items-center gap-2">
-          <Link to="/login">
-            <Button variant="ghost" size="sm">Entrar</Button>
-          </Link>
-          <Link to="/signup">
-            <Button size="sm">Anunciar imóvel</Button>
-          </Link>
-        </div>
+        <HeaderUserMenu />
       </div>
     </header>
   );
