@@ -106,6 +106,7 @@ import { Route as ApiPublicWebhooksDeliverRouteImport } from './routes/api.publi
 import { Route as ApiPublicV1LeadsRouteImport } from './routes/api.public.v1.leads'
 import { Route as ApiPublicV1ImoveisRouteImport } from './routes/api.public.v1.imoveis'
 import { Route as ApiPublicCronSnapshotRouteImport } from './routes/api/public/cron.snapshot'
+import { Route as ApiPublicCronBuscasAlertasRouteImport } from './routes/api.public.cron.buscas-alertas'
 import { Route as ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport } from './routes/api.public.sitemap.$tenantSlug.sitemap[.]xml'
 import { Route as ApiPublicFeedsTenantSlugVrsyncDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.vrsync[.]xml'
 import { Route as ApiPublicFeedsTenantSlugOlxDotxmlRouteImport } from './routes/api.public.feeds.$tenantSlug.olx[.]xml'
@@ -609,6 +610,12 @@ const ApiPublicCronSnapshotRoute = ApiPublicCronSnapshotRouteImport.update({
   path: '/api/public/cron/snapshot',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCronBuscasAlertasRoute =
+  ApiPublicCronBuscasAlertasRouteImport.update({
+    id: '/api/public/cron/buscas-alertas',
+    path: '/api/public/cron/buscas-alertas',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSitemapTenantSlugSitemapDotxmlRoute =
   ApiPublicSitemapTenantSlugSitemapDotxmlRouteImport.update({
     id: '/api/public/sitemap/$tenantSlug/sitemap.xml',
@@ -717,6 +724,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -816,6 +824,7 @@ export interface FileRoutesByTo {
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
   '/app/locacao': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -919,6 +928,7 @@ export interface FileRoutesById {
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
   '/app/locacao/': typeof AppLocacaoIndexRoute
+  '/api/public/cron/buscas-alertas': typeof ApiPublicCronBuscasAlertasRoute
   '/api/public/cron/snapshot': typeof ApiPublicCronSnapshotRoute
   '/api/public/v1/imoveis': typeof ApiPublicV1ImoveisRoute
   '/api/public/v1/leads': typeof ApiPublicV1LeadsRoute
@@ -1023,6 +1033,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1122,6 +1133,7 @@ export interface FileRouteTypes {
     | '/app/imoveis'
     | '/app/leads'
     | '/app/locacao'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1224,6 +1236,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/'
     | '/app/leads/'
     | '/app/locacao/'
+    | '/api/public/cron/buscas-alertas'
     | '/api/public/cron/snapshot'
     | '/api/public/v1/imoveis'
     | '/api/public/v1/leads'
@@ -1265,6 +1278,7 @@ export interface RootRouteChildren {
   SiteSlugRoute: typeof SiteSlugRouteWithChildren
   VisitaCheckinTokenRoute: typeof VisitaCheckinTokenRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
+  ApiPublicCronBuscasAlertasRoute: typeof ApiPublicCronBuscasAlertasRoute
   ApiPublicCronSnapshotRoute: typeof ApiPublicCronSnapshotRoute
   ApiPublicV1ImoveisRoute: typeof ApiPublicV1ImoveisRoute
   ApiPublicV1LeadsRoute: typeof ApiPublicV1LeadsRoute
@@ -1958,6 +1972,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCronSnapshotRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/cron/buscas-alertas': {
+      id: '/api/public/cron/buscas-alertas'
+      path: '/api/public/cron/buscas-alertas'
+      fullPath: '/api/public/cron/buscas-alertas'
+      preLoaderRoute: typeof ApiPublicCronBuscasAlertasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sitemap/$tenantSlug/sitemap.xml': {
       id: '/api/public/sitemap/$tenantSlug/sitemap.xml'
       path: '/api/public/sitemap/$tenantSlug/sitemap.xml'
@@ -2201,6 +2222,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteSlugRoute: SiteSlugRouteWithChildren,
   VisitaCheckinTokenRoute: VisitaCheckinTokenRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
+  ApiPublicCronBuscasAlertasRoute: ApiPublicCronBuscasAlertasRoute,
   ApiPublicCronSnapshotRoute: ApiPublicCronSnapshotRoute,
   ApiPublicV1ImoveisRoute: ApiPublicV1ImoveisRoute,
   ApiPublicV1LeadsRoute: ApiPublicV1LeadsRoute,
