@@ -176,10 +176,35 @@ function ImovelDetail() {
   );
 }
 
-function StartChatButton({ imovelId, titulo }: { imovelId: string; titulo: string }) {
+function StartChatButton({
+  imovelId,
+  titulo,
+  tenantId,
+}: {
+  imovelId: string;
+  titulo: string;
+  tenantId: string;
+}) {
   const navigate = useNavigate();
   const startFn = useServerFn(startConversationFromImovel);
   const [sending, setSending] = useState(false);
+  const [isMember, setIsMember] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) return;
+      const { data: roles } = await supabase
+        .from("user_roles")
+        .select("tenant_id")
+        .eq("user_id", u.user.id)
+        .eq("tenant_id", tenantId)
+        .limit(1);
+      setIsMember((roles ?? []).length > 0);
+    })();
+  }, [tenantId]);
+
+  if (isMember) return null;
 
   async function onClick() {
     const { data } = await supabase.auth.getUser();
@@ -198,7 +223,8 @@ function StartChatButton({ imovelId, titulo }: { imovelId: string; titulo: strin
       });
       navigate({ to: "/conta/chat/$id", params: { id: res.id } });
     } catch (e: any) {
-      toast.error(e?.message ?? "Não foi possível iniciar a conversa");
+      const msg = e?.message || e?.toString?.() || "Não foi possível iniciar a conversa";
+      toast.error(msg);
     } finally {
       setSending(false);
     }
