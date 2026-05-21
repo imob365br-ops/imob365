@@ -19,6 +19,7 @@ import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
 import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
+import { Route as AppSiteRouteImport } from './routes/app.site'
 import { Route as AppRelatoriosRouteImport } from './routes/app.relatorios'
 import { Route as AppPortaisRouteImport } from './routes/app.portais'
 import { Route as AppConfiguracoesRouteImport } from './routes/app.configuracoes'
@@ -97,6 +98,11 @@ const CorretorSlugRoute = CorretorSlugRouteImport.update({
   id: '/corretor/$slug',
   path: '/corretor/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppSiteRoute = AppSiteRouteImport.update({
+  id: '/site',
+  path: '/site',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppRelatoriosRoute = AppRelatoriosRouteImport.update({
   id: '/relatorios',
@@ -254,6 +260,7 @@ export interface FileRoutesByFullPath {
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByTo {
   '/admin/tenants': typeof AdminTenantsRoute
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
@@ -332,6 +340,7 @@ export interface FileRoutesById {
   '/app/configuracoes': typeof AppConfiguracoesRouteWithChildren
   '/app/portais': typeof AppPortaisRoute
   '/app/relatorios': typeof AppRelatoriosRoute
+  '/app/site': typeof AppSiteRoute
   '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
@@ -374,6 +383,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes'
     | '/app/portais'
     | '/app/relatorios'
+    | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin/'
@@ -411,6 +421,7 @@ export interface FileRouteTypes {
     | '/admin/tenants'
     | '/app/portais'
     | '/app/relatorios'
+    | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin'
@@ -451,6 +462,7 @@ export interface FileRouteTypes {
     | '/app/configuracoes'
     | '/app/portais'
     | '/app/relatorios'
+    | '/app/site'
     | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin/'
@@ -563,6 +575,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/corretor/$slug'
       preLoaderRoute: typeof CorretorSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/app/site': {
+      id: '/app/site'
+      path: '/site'
+      fullPath: '/app/site'
+      preLoaderRoute: typeof AppSiteRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/relatorios': {
       id: '/app/relatorios'
@@ -812,6 +831,7 @@ interface AppRouteChildren {
   AppConfiguracoesRoute: typeof AppConfiguracoesRouteWithChildren
   AppPortaisRoute: typeof AppPortaisRoute
   AppRelatoriosRoute: typeof AppRelatoriosRoute
+  AppSiteRoute: typeof AppSiteRoute
   AppIndexRoute: typeof AppIndexRoute
   AppContratosIdRoute: typeof AppContratosIdRouteWithChildren
   AppContratosModelosRoute: typeof AppContratosModelosRoute
@@ -835,6 +855,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppConfiguracoesRoute: AppConfiguracoesRouteWithChildren,
   AppPortaisRoute: AppPortaisRoute,
   AppRelatoriosRoute: AppRelatoriosRoute,
+  AppSiteRoute: AppSiteRoute,
   AppIndexRoute: AppIndexRoute,
   AppContratosIdRoute: AppContratosIdRouteWithChildren,
   AppContratosModelosRoute: AppContratosModelosRoute,
@@ -871,3 +892,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
