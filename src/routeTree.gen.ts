@@ -24,6 +24,7 @@ import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AppLeadsIndexRouteImport } from './routes/app.leads.index'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
+import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
@@ -105,6 +106,11 @@ const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
   path: '/corretores/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLeadsConfiguracaoRoute = AppLeadsConfiguracaoRouteImport.update({
+  id: '/leads/configuracao',
+  path: '/leads/configuracao',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLeadsIdRoute = AppLeadsIdRouteImport.update({
   id: '/leads/$id',
   path: '/leads/$id',
@@ -149,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
+  '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
+  '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
   '/app/leads': typeof AppLeadsIndexRoute
@@ -192,6 +200,7 @@ export interface FileRoutesById {
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
+  '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
   '/app/leads/': typeof AppLeadsIndexRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
+    | '/app/leads/configuracao'
     | '/app/corretores/'
     | '/app/imoveis/'
     | '/app/leads/'
@@ -236,6 +246,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
+    | '/app/leads/configuracao'
     | '/app/corretores'
     | '/app/imoveis'
     | '/app/leads'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
     | '/app/leads/$id'
+    | '/app/leads/configuracao'
     | '/app/corretores/'
     | '/app/imoveis/'
     | '/app/leads/'
@@ -381,6 +393,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCorretoresIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/leads/configuracao': {
+      id: '/app/leads/configuracao'
+      path: '/leads/configuracao'
+      fullPath: '/app/leads/configuracao'
+      preLoaderRoute: typeof AppLeadsConfiguracaoRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/leads/$id': {
       id: '/app/leads/$id'
       path: '/leads/$id'
@@ -440,6 +459,7 @@ interface AppRouteChildren {
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppLeadsIdRoute: typeof AppLeadsIdRoute
+  AppLeadsConfiguracaoRoute: typeof AppLeadsConfiguracaoRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
   AppLeadsIndexRoute: typeof AppLeadsIndexRoute
@@ -452,6 +472,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppLeadsIdRoute: AppLeadsIdRoute,
+  AppLeadsConfiguracaoRoute: AppLeadsConfiguracaoRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
   AppLeadsIndexRoute: AppLeadsIndexRoute,
