@@ -40,7 +40,7 @@ function AppDashboard() {
       const [im, lf, ct, lr, recent] = await Promise.all([
         supabase.from("imoveis").select("id", { count: "exact", head: true }).eq("tenant_id", tenantId).eq("status", "ativo"),
         supabase.from("leads").select("id", { count: "exact", head: true }).eq("tenant_id", tenantId).not("status", "in", "(ganho,perdido)"),
-        supabase.from("contratos").select("id", { count: "exact", head: true }).eq("tenant_id", tenantId).in("status", ["rascunho", "assinado", "ativo"]),
+        supabase.from("contratos").select("id", { count: "exact", head: true }).eq("tenant_id", tenantId).in("status", ["rascunho", "ativo"]),
         supabase.from("lancamentos_financeiros").select("valor").eq("tenant_id", tenantId).eq("tipo", "receita").eq("status", "pago").gte("data_pagamento", inicioMes.toISOString().slice(0, 10)),
         supabase.from("leads").select("id,nome,status,created_at").eq("tenant_id", tenantId).order("created_at", { ascending: false }).limit(5),
       ]);
