@@ -17,8 +17,8 @@ export const Route = createFileRoute("/conta")({
 type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; exact?: boolean };
 const NAV: NavItem[] = [
   { to: "/conta", label: "Painel", icon: LayoutDashboard, exact: true },
-  { to: "/conta/favoritos", label: "Favoritos", icon: Heart },
-  { to: "/conta/buscas", label: "Buscas salvas", icon: Bookmark },
+  { to: "/favoritos", label: "Favoritos", icon: Heart },
+  { to: "/minhas-buscas", label: "Buscas salvas", icon: Bookmark },
   { to: "/conta/visitas", label: "Visitas", icon: Calendar },
   { to: "/conta/chat", label: "Conversas", icon: MessageCircle },
   { to: "/conta/perfil", label: "Perfil", icon: User },
