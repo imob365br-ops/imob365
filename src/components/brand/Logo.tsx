@@ -1,7 +1,21 @@
-import logo from "@/assets/logo-imob365.svg";
+import logoDark from "@/assets/logo-imob365.png";
+import logoWhite from "@/assets/logo-imob365-white.png";
 
-export function Logo({ className = "h-10 w-auto" }: { className?: string }) {
-  return <img src={logo} alt="imob365" className={className} loading="lazy" />;
+export function Logo({
+  className = "h-9 w-auto",
+  variant = "dark",
+}: {
+  className?: string;
+  variant?: "dark" | "white";
+}) {
+  return (
+    <img
+      src={variant === "white" ? logoWhite : logoDark}
+      alt="imoB365"
+      className={className}
+      loading="lazy"
+    />
+  );
 }
 
 export function LogoMark({ className = "h-7 w-auto font-display font-extrabold tracking-tight text-foreground" }: { className?: string }) {

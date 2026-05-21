@@ -73,7 +73,7 @@ function PlanosPage() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/"><Logo className="h-7 w-auto" /></Link>
+          <Link to="/"><Logo className="h-9 w-auto" /></Link>
           <nav className="hidden items-center gap-8 text-sm md:flex">
             <Link to="/" hash="recursos" className="text-muted-foreground hover:text-foreground">Recursos</Link>
             <Link to="/" hash="modulos" className="text-muted-foreground hover:text-foreground">Módulos</Link>
@@ -160,7 +160,7 @@ function PlanosPage() {
       <footer className="border-t border-border bg-secondary text-secondary-foreground">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-10 md:flex-row md:items-center">
           <div>
-            <Logo className="h-7 w-auto brightness-0 invert" />
+            <Logo className="h-9 w-auto" variant="white" />
             <p className="mt-2 text-sm opacity-70">© {new Date().getFullYear()} imob365. Todos os direitos reservados.</p>
           </div>
           <nav className="flex flex-wrap gap-6 text-sm opacity-80">
