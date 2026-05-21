@@ -11,7 +11,11 @@ const TABS = [
   { to: "/app/configuracoes/modulos", label: "Módulos" },
   { to: "/app/configuracoes/campos", label: "Campos personalizados" },
   { to: "/app/configuracoes/webhooks", label: "Webhooks" },
+  { to: "/app/configuracoes/api", label: "API" },
+  { to: "/app/configuracoes/notificacoes", label: "Notificações" },
+  { to: "/app/configuracoes/importar", label: "Importar" },
   { to: "/app/configuracoes/dominios", label: "Domínios" },
+  { to: "/app/configuracoes/golive", label: "Go-live" },
 ];
 
 function ConfiguracoesLayout() {
