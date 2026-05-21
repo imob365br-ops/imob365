@@ -20,6 +20,9 @@ import {
   Instagram,
   Facebook,
   Linkedin,
+  SlidersHorizontal,
+  ChevronDown,
+  Car,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
@@ -59,6 +62,17 @@ function Landing() {
   const [tenants, setTenants] = useState<TenantCard[]>([]);
   const [busca, setBusca] = useState("");
   const [finalidade, setFinalidade] = useState<"venda" | "aluguel">("venda");
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [adv, setAdv] = useState({
+    tipo: "",
+    quartos: "",
+    banheiros: "",
+    vagas: "",
+    precoMin: "",
+    precoMax: "",
+    areaMin: "",
+    bairro: "",
+  });
 
   useEffect(() => {
     (async () => {
@@ -144,22 +158,148 @@ function Landing() {
             <form
               action="/buscar"
               method="get"
-              className="flex flex-col gap-2 rounded-xl bg-background p-3 md:flex-row md:items-center"
+              className="rounded-xl bg-background p-3"
             >
-              <div className="flex flex-1 items-center gap-2 rounded-md border border-border bg-background px-3 py-2">
-                <MapPin className="h-4 w-4 text-muted-foreground" />
-                <Input
-                  name="q"
-                  value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
-                  placeholder="Cidade, bairro ou referência (ex: Pinheiros, São Paulo)"
-                  className="h-9 border-0 p-0 shadow-none focus-visible:ring-0"
-                />
+              <div className="flex flex-col gap-2 md:flex-row md:items-center">
+                <div className="flex flex-1 items-center gap-2 rounded-md border border-border bg-background px-3 py-2">
+                  <MapPin className="h-4 w-4 text-muted-foreground" />
+                  <Input
+                    name="q"
+                    value={busca}
+                    onChange={(e) => setBusca(e.target.value)}
+                    placeholder="Cidade, bairro ou referência (ex: Pinheiros, São Paulo)"
+                    className="h-9 border-0 p-0 shadow-none focus-visible:ring-0"
+                  />
+                </div>
+                <input type="hidden" name="finalidade" value={finalidade} />
+                <Button type="submit" size="lg" className="md:w-44">
+                  <Search className="mr-2 h-4 w-4" /> Buscar imóveis
+                </Button>
               </div>
-              <input type="hidden" name="finalidade" value={finalidade} />
-              <Button type="submit" size="lg" className="md:w-44">
-                <Search className="mr-2 h-4 w-4" /> Buscar imóveis
-              </Button>
+
+              <button
+                type="button"
+                onClick={() => setShowAdvanced((v) => !v)}
+                className="mt-3 flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                aria-expanded={showAdvanced}
+                aria-controls="busca-avancada"
+              >
+                <SlidersHorizontal className="h-4 w-4" />
+                Pesquisa avançada
+                <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? "rotate-180" : ""}`} />
+              </button>
+
+              {showAdvanced && (
+                <div
+                  id="busca-avancada"
+                  className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+                >
+                  <Field label="Bairro">
+                    <Input name="bairro" value={adv.bairro} onChange={(e) => setAdv({ ...adv, bairro: e.target.value })} placeholder="Ex: Moema" />
+                  </Field>
+                  <Field label="Tipo de imóvel">
+                    <select
+                      name="tipo"
+                      value={adv.tipo}
+                      onChange={(e) => setAdv({ ...adv, tipo: e.target.value })}
+                      className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                    >
+                      <option value="">Qualquer</option>
+                      <option value="apartamento">Apartamento</option>
+                      <option value="casa">Casa</option>
+                      <option value="cobertura">Cobertura</option>
+                      <option value="terreno">Terreno</option>
+                      <option value="comercial">Comercial</option>
+                      <option value="rural">Rural</option>
+                    </select>
+                  </Field>
+                  <Field label="Quartos" icon={<Bed className="h-3.5 w-3.5" />}>
+                    <select
+                      name="quartos"
+                      value={adv.quartos}
+                      onChange={(e) => setAdv({ ...adv, quartos: e.target.value })}
+                      className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                    >
+                      <option value="">Qualquer</option>
+                      <option value="1">1+</option>
+                      <option value="2">2+</option>
+                      <option value="3">3+</option>
+                      <option value="4">4+</option>
+                    </select>
+                  </Field>
+                  <Field label="Banheiros" icon={<Bath className="h-3.5 w-3.5" />}>
+                    <select
+                      name="banheiros"
+                      value={adv.banheiros}
+                      onChange={(e) => setAdv({ ...adv, banheiros: e.target.value })}
+                      className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                    >
+                      <option value="">Qualquer</option>
+                      <option value="1">1+</option>
+                      <option value="2">2+</option>
+                      <option value="3">3+</option>
+                    </select>
+                  </Field>
+                  <Field label="Vagas de garagem" icon={<Car className="h-3.5 w-3.5" />}>
+                    <select
+                      name="vagas"
+                      value={adv.vagas}
+                      onChange={(e) => setAdv({ ...adv, vagas: e.target.value })}
+                      className="h-9 w-full rounded-md border border-input bg-background px-2 text-sm"
+                    >
+                      <option value="">Qualquer</option>
+                      <option value="1">1+</option>
+                      <option value="2">2+</option>
+                      <option value="3">3+</option>
+                    </select>
+                  </Field>
+                  <Field label="Área mín. (m²)" icon={<Maximize2 className="h-3.5 w-3.5" />}>
+                    <Input
+                      type="number"
+                      name="areaMin"
+                      value={adv.areaMin}
+                      onChange={(e) => setAdv({ ...adv, areaMin: e.target.value })}
+                      placeholder="Ex: 60"
+                      min={0}
+                    />
+                  </Field>
+                  <Field label="Valor mínimo (R$)">
+                    <Input
+                      type="number"
+                      name="precoMin"
+                      value={adv.precoMin}
+                      onChange={(e) => setAdv({ ...adv, precoMin: e.target.value })}
+                      placeholder="0"
+                      min={0}
+                    />
+                  </Field>
+                  <Field label="Valor máximo (R$)">
+                    <Input
+                      type="number"
+                      name="precoMax"
+                      value={adv.precoMax}
+                      onChange={(e) => setAdv({ ...adv, precoMax: e.target.value })}
+                      placeholder="Sem limite"
+                      min={0}
+                    />
+                  </Field>
+
+                  <div className="flex items-end gap-2 sm:col-span-2 md:col-span-3 lg:col-span-4">
+                    <Button type="submit" className="flex-1 md:flex-none">
+                      <Search className="mr-2 h-4 w-4" /> Aplicar filtros
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() =>
+                        setAdv({ tipo: "", quartos: "", banheiros: "", vagas: "", precoMin: "", precoMax: "", areaMin: "", bairro: "" })
+                      }
+                    >
+                      Limpar
+                    </Button>
+                  </div>
+                </div>
+              )}
             </form>
           </div>
 
