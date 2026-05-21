@@ -936,6 +936,7 @@ export type Database = {
           created_by: string | null
           custom_data: Json
           descricao: string | null
+          destaque: boolean
           endereco_bairro: string | null
           endereco_cep: string | null
           endereco_cidade: string | null
@@ -978,6 +979,7 @@ export type Database = {
           created_by?: string | null
           custom_data?: Json
           descricao?: string | null
+          destaque?: boolean
           endereco_bairro?: string | null
           endereco_cep?: string | null
           endereco_cidade?: string | null
@@ -1020,6 +1022,7 @@ export type Database = {
           created_by?: string | null
           custom_data?: Json
           descricao?: string | null
+          destaque?: boolean
           endereco_bairro?: string | null
           endereco_cep?: string | null
           endereco_cidade?: string | null
@@ -3075,6 +3078,7 @@ export type Database = {
       }
       tenant_usage_snapshots: {
         Row: {
+          contratos_ativos: number
           created_at: string
           id: string
           imoveis_count: number
@@ -3085,6 +3089,7 @@ export type Database = {
           usuarios_count: number
         }
         Insert: {
+          contratos_ativos?: number
           created_at?: string
           id?: string
           imoveis_count?: number
@@ -3095,6 +3100,7 @@ export type Database = {
           usuarios_count?: number
         }
         Update: {
+          contratos_ativos?: number
           created_at?: string
           id?: string
           imoveis_count?: number
