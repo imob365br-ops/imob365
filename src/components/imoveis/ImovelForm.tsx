@@ -7,6 +7,8 @@ import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FINALIDADE_LABEL, STATUS_LABEL, TIPO_LABEL, slugify } from "@/lib/format";
 import { CheckCircle2, FileText, Globe } from "lucide-react";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export type ImovelFormData = {
   titulo: string;
@@ -36,6 +38,7 @@ export type ImovelFormData = {
   aceita_financiamento: boolean;
   aceita_permuta: boolean;
   publicado: boolean;
+  corretor_responsavel_id: string | null;
 };
 
 export const emptyImovel: ImovelFormData = {
@@ -66,6 +69,7 @@ export const emptyImovel: ImovelFormData = {
   aceita_financiamento: false,
   aceita_permuta: false,
   publicado: false,
+  corretor_responsavel_id: null,
 };
 
 function num(v: string): number | null {
@@ -89,6 +93,18 @@ export function ImovelForm({
 }) {
   const [data, setData] = useState<ImovelFormData>({ ...emptyImovel, ...initial });
   const [pendingAction, setPendingAction] = useState<"save" | "publish" | "unpublish" | null>(null);
+  const [corretores, setCorretores] = useState<{ id: string; nome: string }[]>([]);
+
+  useEffect(() => {
+    (async () => {
+      const { data: list } = await (supabase as any)
+        .from("corretores")
+        .select("id,nome")
+        .eq("ativo", true)
+        .order("nome");
+      setCorretores((list as { id: string; nome: string }[]) ?? []);
+    })();
+  }, []);
 
   function update<K extends keyof ImovelFormData>(k: K, v: ImovelFormData[K]) {
     setData((d) => ({ ...d, [k]: v }));
@@ -236,6 +252,28 @@ export function ImovelForm({
           <Toggle label="Aceita financiamento" checked={data.aceita_financiamento} onChange={(v) => update("aceita_financiamento", v)} />
           <Toggle label="Aceita permuta" checked={data.aceita_permuta} onChange={(v) => update("aceita_permuta", v)} />
         </div>
+      </Section>
+
+      <Section title="Corretor responsável">
+        <Field label="Corretor">
+          <Select
+            value={data.corretor_responsavel_id ?? "__none__"}
+            onValueChange={(v) => update("corretor_responsavel_id", v === "__none__" ? null : v)}
+          >
+            <SelectTrigger><SelectValue placeholder="Sem corretor responsável" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">Sem corretor responsável</SelectItem>
+              {corretores.map((c) => (
+                <SelectItem key={c.id} value={c.id}>{c.nome}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {corretores.length === 0 && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              Nenhum corretor cadastrado ainda. Cadastre em <span className="font-medium">Corretores</span> para vincular.
+            </p>
+          )}
+        </Field>
       </Section>
 
       <Section title="Situação do imóvel">

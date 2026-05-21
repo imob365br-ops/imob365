@@ -64,6 +64,7 @@ function EditarImovel() {
       aceita_financiamento: imovel.aceita_financiamento,
       aceita_permuta: imovel.aceita_permuta,
       publicado: imovel.publicado,
+      corretor_responsavel_id: imovel.corretor_responsavel_id,
     });
     setFotos((fotosData as Foto[]) ?? []);
     setLoading(false);

@@ -58,6 +58,69 @@ export type Database = {
           },
         ]
       }
+      corretores: {
+        Row: {
+          ativo: boolean
+          bio: string | null
+          cargo: string | null
+          comissao_padrao: number | null
+          created_at: string
+          creci: string | null
+          creci_uf: string | null
+          email: string | null
+          foto_url: string | null
+          id: string
+          nome: string
+          publico: boolean
+          slug: string
+          telefone: string | null
+          tenant_id: string
+          updated_at: string
+          user_id: string | null
+          whatsapp: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          bio?: string | null
+          cargo?: string | null
+          comissao_padrao?: number | null
+          created_at?: string
+          creci?: string | null
+          creci_uf?: string | null
+          email?: string | null
+          foto_url?: string | null
+          id?: string
+          nome: string
+          publico?: boolean
+          slug: string
+          telefone?: string | null
+          tenant_id: string
+          updated_at?: string
+          user_id?: string | null
+          whatsapp?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          bio?: string | null
+          cargo?: string | null
+          comissao_padrao?: number | null
+          created_at?: string
+          creci?: string | null
+          creci_uf?: string | null
+          email?: string | null
+          foto_url?: string | null
+          id?: string
+          nome?: string
+          publico?: boolean
+          slug?: string
+          telefone?: string | null
+          tenant_id?: string
+          updated_at?: string
+          user_id?: string | null
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
       global_settings: {
         Row: {
           key: string

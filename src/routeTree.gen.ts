@@ -18,11 +18,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppIndexRouteImport } from './routes/app.index'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as ImovelSlugRouteImport } from './routes/imovel.$slug'
+import { Route as CorretorSlugRouteImport } from './routes/corretor.$slug'
 import { Route as AdminTenantsRouteImport } from './routes/admin.tenants'
 import { Route as AdminPlanosRouteImport } from './routes/admin.planos'
 import { Route as AppImoveisIndexRouteImport } from './routes/app.imoveis.index'
+import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
 import { Route as AppImoveisIdRouteImport } from './routes/app.imoveis.$id'
+import { Route as AppCorretoresNovoRouteImport } from './routes/app.corretores.novo'
+import { Route as AppCorretoresIdRouteImport } from './routes/app.corretores.$id'
 
 const SignupRoute = SignupRouteImport.update({
   id: '/signup',
@@ -69,6 +73,11 @@ const ImovelSlugRoute = ImovelSlugRouteImport.update({
   path: '/imovel/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CorretorSlugRoute = CorretorSlugRouteImport.update({
+  id: '/corretor/$slug',
+  path: '/corretor/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminTenantsRoute = AdminTenantsRouteImport.update({
   id: '/tenants',
   path: '/tenants',
@@ -84,6 +93,11 @@ const AppImoveisIndexRoute = AppImoveisIndexRouteImport.update({
   path: '/imoveis/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCorretoresIndexRoute = AppCorretoresIndexRouteImport.update({
+  id: '/corretores/',
+  path: '/corretores/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
   id: '/imoveis/novo',
   path: '/imoveis/novo',
@@ -92,6 +106,16 @@ const AppImoveisNovoRoute = AppImoveisNovoRouteImport.update({
 const AppImoveisIdRoute = AppImoveisIdRouteImport.update({
   id: '/imoveis/$id',
   path: '/imoveis/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCorretoresNovoRoute = AppCorretoresNovoRouteImport.update({
+  id: '/corretores/novo',
+  path: '/corretores/novo',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCorretoresIdRoute = AppCorretoresIdRouteImport.update({
+  id: '/corretores/$id',
+  path: '/corretores/$id',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -104,11 +128,15 @@ export interface FileRoutesByFullPath {
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/corretores/$id': typeof AppCorretoresIdRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesByTo {
@@ -118,11 +146,15 @@ export interface FileRoutesByTo {
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin': typeof AdminIndexRoute
   '/app': typeof AppIndexRoute
+  '/app/corretores/$id': typeof AppCorretoresIdRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores': typeof AppCorretoresIndexRoute
   '/app/imoveis': typeof AppImoveisIndexRoute
 }
 export interface FileRoutesById {
@@ -135,11 +167,15 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/admin/planos': typeof AdminPlanosRoute
   '/admin/tenants': typeof AdminTenantsRoute
+  '/corretor/$slug': typeof CorretorSlugRoute
   '/imovel/$slug': typeof ImovelSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/app/': typeof AppIndexRoute
+  '/app/corretores/$id': typeof AppCorretoresIdRoute
+  '/app/corretores/novo': typeof AppCorretoresNovoRoute
   '/app/imoveis/$id': typeof AppImoveisIdRoute
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
+  '/app/corretores/': typeof AppCorretoresIndexRoute
   '/app/imoveis/': typeof AppImoveisIndexRoute
 }
 export interface FileRouteTypes {
@@ -153,11 +189,15 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/corretores/$id'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores/'
     | '/app/imoveis/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -167,11 +207,15 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin'
     | '/app'
+    | '/app/corretores/$id'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores'
     | '/app/imoveis'
   id:
     | '__root__'
@@ -183,11 +227,15 @@ export interface FileRouteTypes {
     | '/signup'
     | '/admin/planos'
     | '/admin/tenants'
+    | '/corretor/$slug'
     | '/imovel/$slug'
     | '/admin/'
     | '/app/'
+    | '/app/corretores/$id'
+    | '/app/corretores/novo'
     | '/app/imoveis/$id'
     | '/app/imoveis/novo'
+    | '/app/corretores/'
     | '/app/imoveis/'
   fileRoutesById: FileRoutesById
 }
@@ -198,6 +246,7 @@ export interface RootRouteChildren {
   BuscarRoute: typeof BuscarRoute
   LoginRoute: typeof LoginRoute
   SignupRoute: typeof SignupRoute
+  CorretorSlugRoute: typeof CorretorSlugRoute
   ImovelSlugRoute: typeof ImovelSlugRoute
 }
 
@@ -266,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImovelSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/corretor/$slug': {
+      id: '/corretor/$slug'
+      path: '/corretor/$slug'
+      fullPath: '/corretor/$slug'
+      preLoaderRoute: typeof CorretorSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/tenants': {
       id: '/admin/tenants'
       path: '/tenants'
@@ -287,6 +343,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppImoveisIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/corretores/': {
+      id: '/app/corretores/'
+      path: '/corretores'
+      fullPath: '/app/corretores/'
+      preLoaderRoute: typeof AppCorretoresIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/imoveis/novo': {
       id: '/app/imoveis/novo'
       path: '/imoveis/novo'
@@ -299,6 +362,20 @@ declare module '@tanstack/react-router' {
       path: '/imoveis/$id'
       fullPath: '/app/imoveis/$id'
       preLoaderRoute: typeof AppImoveisIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/corretores/novo': {
+      id: '/app/corretores/novo'
+      path: '/corretores/novo'
+      fullPath: '/app/corretores/novo'
+      preLoaderRoute: typeof AppCorretoresNovoRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/corretores/$id': {
+      id: '/app/corretores/$id'
+      path: '/corretores/$id'
+      fullPath: '/app/corretores/$id'
+      preLoaderRoute: typeof AppCorretoresIdRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -320,15 +397,21 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppCorretoresIdRoute: typeof AppCorretoresIdRoute
+  AppCorretoresNovoRoute: typeof AppCorretoresNovoRoute
   AppImoveisIdRoute: typeof AppImoveisIdRoute
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
+  AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
   AppImoveisIndexRoute: typeof AppImoveisIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppCorretoresIdRoute: AppCorretoresIdRoute,
+  AppCorretoresNovoRoute: AppCorretoresNovoRoute,
   AppImoveisIdRoute: AppImoveisIdRoute,
   AppImoveisNovoRoute: AppImoveisNovoRoute,
+  AppCorretoresIndexRoute: AppCorretoresIndexRoute,
   AppImoveisIndexRoute: AppImoveisIndexRoute,
 }
 
@@ -341,6 +424,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuscarRoute: BuscarRoute,
   LoginRoute: LoginRoute,
   SignupRoute: SignupRoute,
+  CorretorSlugRoute: CorretorSlugRoute,
   ImovelSlugRoute: ImovelSlugRoute,
 }
 export const routeTree = rootRouteImport
