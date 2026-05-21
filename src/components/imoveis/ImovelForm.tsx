@@ -39,6 +39,7 @@ export type ImovelFormData = {
   aceita_permuta: boolean;
   publicado: boolean;
   corretor_responsavel_id: string | null;
+  custom_data: Record<string, any>;
 };
 
 export const emptyImovel: ImovelFormData = {
@@ -70,6 +71,7 @@ export const emptyImovel: ImovelFormData = {
   aceita_permuta: false,
   publicado: false,
   corretor_responsavel_id: null,
+  custom_data: {},
 };
 
 function num(v: string): number | null {
@@ -94,6 +96,7 @@ export function ImovelForm({
   const [data, setData] = useState<ImovelFormData>({ ...emptyImovel, ...initial });
   const [pendingAction, setPendingAction] = useState<"save" | "publish" | "unpublish" | null>(null);
   const [corretores, setCorretores] = useState<{ id: string; nome: string }[]>([]);
+  const [customFields, setCustomFields] = useState<any[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -103,6 +106,12 @@ export function ImovelForm({
         .eq("ativo", true)
         .order("nome");
       setCorretores((list as { id: string; nome: string }[]) ?? []);
+      const { data: cf } = await (supabase as any)
+        .from("tenant_custom_fields")
+        .select("*")
+        .eq("entidade", "imovel")
+        .order("ordem").order("created_at");
+      setCustomFields(cf ?? []);
     })();
   }, []);
 
@@ -275,6 +284,41 @@ export function ImovelForm({
           )}
         </Field>
       </Section>
+
+      {customFields.length > 0 && (
+        <Section title="Campos personalizados">
+          <div className="grid gap-4 md:grid-cols-2">
+            {customFields.map((f) => {
+              const val = data.custom_data?.[f.chave];
+              const setVal = (v: any) =>
+                update("custom_data", { ...(data.custom_data ?? {}), [f.chave]: v });
+              return (
+                <Field key={f.id} label={f.rotulo + (f.obrigatorio ? " *" : "")}>
+                  {f.tipo === "boolean" ? (
+                    <div className="flex items-center justify-between rounded-lg border border-border bg-background px-3 py-2">
+                      <span className="text-sm">Sim</span>
+                      <Switch checked={!!val} onCheckedChange={setVal} />
+                    </div>
+                  ) : f.tipo === "select" ? (
+                    <Select value={val ?? ""} onValueChange={setVal}>
+                      <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                      <SelectContent>
+                        {(f.opcoes ?? []).map((o: string) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <Input
+                      type={f.tipo === "numero" ? "number" : f.tipo === "data" ? "date" : "text"}
+                      value={val ?? ""}
+                      onChange={(e) => setVal(e.target.value)}
+                    />
+                  )}
+                </Field>
+              );
+            })}
+          </div>
+        </Section>
+      )}
 
       <Section title="Situação do imóvel">
         <div className="flex items-center gap-3 rounded-lg border border-border bg-background p-3">

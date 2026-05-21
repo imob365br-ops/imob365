@@ -65,6 +65,7 @@ function EditarImovel() {
       aceita_permuta: imovel.aceita_permuta,
       publicado: imovel.publicado,
       corretor_responsavel_id: imovel.corretor_responsavel_id,
+      custom_data: (imovel as any).custom_data ?? {},
     });
     setFotos((fotosData as Foto[]) ?? []);
     setLoading(false);
