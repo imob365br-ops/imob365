@@ -986,6 +986,13 @@ export type Database = {
         }
         Returns: string
       }
+      tenant_modules_quota: {
+        Args: { _tenant_id: string }
+        Returns: {
+          quota: number
+          used: number
+        }[]
+      }
     }
     Enums: {
       app_role:
