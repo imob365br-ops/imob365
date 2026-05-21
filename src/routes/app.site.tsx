@@ -216,6 +216,42 @@ function SitePage() {
           </div>
         </section>
 
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="mb-1 text-base font-semibold">Tracking e analytics</h2>
+          <p className="mb-4 text-xs text-muted-foreground">
+            Códigos injetados no &lt;head&gt; das páginas públicas do seu site e dos imóveis.
+          </p>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Field label="Google Analytics 4 (G-XXXX)">
+              <Input value={s.ga4_id ?? ""} onChange={(e) => set("ga4_id", e.target.value)} maxLength={40} placeholder="G-XXXXXXXXXX" />
+            </Field>
+            <Field label="Google Tag Manager (GTM-XXXX)">
+              <Input value={s.gtm_id ?? ""} onChange={(e) => set("gtm_id", e.target.value)} maxLength={40} placeholder="GTM-XXXXXXX" />
+            </Field>
+            <Field label="Google Ads (AW-XXXX)">
+              <Input value={s.google_ads_id ?? ""} onChange={(e) => set("google_ads_id", e.target.value)} maxLength={40} placeholder="AW-XXXXXXXXX" />
+            </Field>
+            <Field label="Meta Pixel (Facebook)">
+              <Input value={s.fb_pixel_id ?? ""} onChange={(e) => set("fb_pixel_id", e.target.value)} maxLength={40} placeholder="1234567890" />
+            </Field>
+            <Field label="Hotjar ID">
+              <Input value={s.hotjar_id ?? ""} onChange={(e) => set("hotjar_id", e.target.value)} maxLength={40} placeholder="1234567" />
+            </Field>
+          </div>
+          <div className="mt-4">
+            <Field label="HTML adicional no <head> (avançado)">
+              <Textarea
+                rows={4}
+                className="font-mono text-xs"
+                value={s.head_custom_html ?? ""}
+                onChange={(e) => set("head_custom_html", e.target.value)}
+                maxLength={5000}
+                placeholder="<!-- scripts ou meta tags adicionais -->"
+              />
+            </Field>
+          </div>
+        </section>
+
         <div className="flex justify-end gap-2">
           <Button type="submit" disabled={saving}>{saving ? "Salvando…" : "Salvar configurações"}</Button>
         </div>
