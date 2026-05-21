@@ -372,6 +372,101 @@ export type Database = {
           },
         ]
       }
+      lead_interacoes: {
+        Row: {
+          conteudo: string | null
+          created_at: string
+          id: string
+          lead_id: string
+          metadata: Json
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["lead_interacao_tipo"]
+          user_id: string | null
+        }
+        Insert: {
+          conteudo?: string | null
+          created_at?: string
+          id?: string
+          lead_id: string
+          metadata?: Json
+          tenant_id: string
+          tipo: Database["public"]["Enums"]["lead_interacao_tipo"]
+          user_id?: string | null
+        }
+        Update: {
+          conteudo?: string | null
+          created_at?: string
+          id?: string
+          lead_id?: string
+          metadata?: Json
+          tenant_id?: string
+          tipo?: Database["public"]["Enums"]["lead_interacao_tipo"]
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_interacoes_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      leads: {
+        Row: {
+          corretor_id: string | null
+          created_at: string
+          email: string | null
+          id: string
+          imovel_id: string | null
+          ip: string | null
+          mensagem: string | null
+          nome: string
+          origem: Database["public"]["Enums"]["lead_origem"]
+          perdido_motivo: string | null
+          status: Database["public"]["Enums"]["lead_status"]
+          telefone: string | null
+          tenant_id: string
+          updated_at: string
+          user_agent: string | null
+        }
+        Insert: {
+          corretor_id?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          imovel_id?: string | null
+          ip?: string | null
+          mensagem?: string | null
+          nome: string
+          origem?: Database["public"]["Enums"]["lead_origem"]
+          perdido_motivo?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          telefone?: string | null
+          tenant_id: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Update: {
+          corretor_id?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          imovel_id?: string | null
+          ip?: string | null
+          mensagem?: string | null
+          nome?: string
+          origem?: Database["public"]["Enums"]["lead_origem"]
+          perdido_motivo?: string | null
+          status?: Database["public"]["Enums"]["lead_status"]
+          telefone?: string | null
+          tenant_id?: string
+          updated_at?: string
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       modules: {
         Row: {
           core: boolean
@@ -495,6 +590,27 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      tenant_lead_settings: {
+        Row: {
+          last_assigned_corretor_id: string | null
+          round_robin_enabled: boolean
+          tenant_id: string
+          updated_at: string
+        }
+        Insert: {
+          last_assigned_corretor_id?: string | null
+          round_robin_enabled?: boolean
+          tenant_id: string
+          updated_at?: string
+        }
+        Update: {
+          last_assigned_corretor_id?: string | null
+          round_robin_enabled?: boolean
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       tenant_modules: {
         Row: {
@@ -625,6 +741,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assign_lead_round_robin: { Args: { _tenant_id: string }; Returns: string }
       current_tenant_id: { Args: { _user_id: string }; Returns: string }
       has_role: {
         Args: {
@@ -644,6 +761,16 @@ export type Database = {
       is_member_of_tenant: {
         Args: { _tenant_id: string; _user_id: string }
         Returns: boolean
+      }
+      public_create_lead: {
+        Args: {
+          _email: string
+          _imovel_id: string
+          _mensagem: string
+          _nome: string
+          _telefone: string
+        }
+        Returns: string
       }
     }
     Enums: {
@@ -679,6 +806,28 @@ export type Database = {
         | "comercial_galpao"
         | "comercial_predio"
         | "outro"
+      lead_interacao_tipo:
+        | "nota"
+        | "ligacao"
+        | "whatsapp"
+        | "email"
+        | "visita"
+        | "mudanca_etapa"
+        | "atribuicao"
+      lead_origem:
+        | "site"
+        | "whatsapp"
+        | "portal"
+        | "indicacao"
+        | "manual"
+        | "outro"
+      lead_status:
+        | "novo"
+        | "contato"
+        | "visita"
+        | "proposta"
+        | "ganho"
+        | "perdido"
       tenant_status: "trial" | "active" | "suspended" | "cancelled"
     }
     CompositeTypes: {
@@ -841,6 +990,31 @@ export const Constants = {
         "comercial_galpao",
         "comercial_predio",
         "outro",
+      ],
+      lead_interacao_tipo: [
+        "nota",
+        "ligacao",
+        "whatsapp",
+        "email",
+        "visita",
+        "mudanca_etapa",
+        "atribuicao",
+      ],
+      lead_origem: [
+        "site",
+        "whatsapp",
+        "portal",
+        "indicacao",
+        "manual",
+        "outro",
+      ],
+      lead_status: [
+        "novo",
+        "contato",
+        "visita",
+        "proposta",
+        "ganho",
+        "perdido",
       ],
       tenant_status: ["trial", "active", "suspended", "cancelled"],
     },
