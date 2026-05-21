@@ -32,6 +32,7 @@ import { Route as AppFinanceiroIndexRouteImport } from './routes/app.financeiro.
 import { Route as AppCorretoresIndexRouteImport } from './routes/app.corretores.index'
 import { Route as AppContratosIndexRouteImport } from './routes/app.contratos.index'
 import { Route as AppConfiguracoesIndexRouteImport } from './routes/app.configuracoes.index'
+import { Route as AppComissoesIndexRouteImport } from './routes/app.comissoes.index'
 import { Route as AppLeadsConfiguracaoRouteImport } from './routes/app.leads.configuracao'
 import { Route as AppLeadsIdRouteImport } from './routes/app.leads.$id'
 import { Route as AppImoveisNovoRouteImport } from './routes/app.imoveis.novo'
@@ -169,6 +170,11 @@ const AppConfiguracoesIndexRoute = AppConfiguracoesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AppConfiguracoesRoute,
+} as any)
+const AppComissoesIndexRoute = AppComissoesIndexRouteImport.update({
+  id: '/comissoes/',
+  path: '/comissoes/',
+  getParentRoute: () => AppRoute,
 } as any)
 const AppLeadsConfiguracaoRoute = AppLeadsConfiguracaoRouteImport.update({
   id: '/leads/configuracao',
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/app/comissoes/': typeof AppComissoesIndexRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
@@ -363,6 +370,7 @@ export interface FileRoutesByTo {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/app/comissoes': typeof AppComissoesIndexRoute
   '/app/configuracoes': typeof AppConfiguracoesIndexRoute
   '/app/contratos': typeof AppContratosIndexRoute
   '/app/corretores': typeof AppCorretoresIndexRoute
@@ -411,6 +419,7 @@ export interface FileRoutesById {
   '/app/imoveis/novo': typeof AppImoveisNovoRoute
   '/app/leads/$id': typeof AppLeadsIdRoute
   '/app/leads/configuracao': typeof AppLeadsConfiguracaoRoute
+  '/app/comissoes/': typeof AppComissoesIndexRoute
   '/app/configuracoes/': typeof AppConfiguracoesIndexRoute
   '/app/contratos/': typeof AppContratosIndexRoute
   '/app/corretores/': typeof AppCorretoresIndexRoute
@@ -460,6 +469,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/app/comissoes/'
     | '/app/configuracoes/'
     | '/app/contratos/'
     | '/app/corretores/'
@@ -504,6 +514,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/app/comissoes'
     | '/app/configuracoes'
     | '/app/contratos'
     | '/app/corretores'
@@ -551,6 +562,7 @@ export interface FileRouteTypes {
     | '/app/imoveis/novo'
     | '/app/leads/$id'
     | '/app/leads/configuracao'
+    | '/app/comissoes/'
     | '/app/configuracoes/'
     | '/app/contratos/'
     | '/app/corretores/'
@@ -745,6 +757,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/configuracoes/'
       preLoaderRoute: typeof AppConfiguracoesIndexRouteImport
       parentRoute: typeof AppConfiguracoesRoute
+    }
+    '/app/comissoes/': {
+      id: '/app/comissoes/'
+      path: '/comissoes'
+      fullPath: '/app/comissoes/'
+      preLoaderRoute: typeof AppComissoesIndexRouteImport
+      parentRoute: typeof AppRoute
     }
     '/app/leads/configuracao': {
       id: '/app/leads/configuracao'
@@ -965,6 +984,7 @@ interface AppRouteChildren {
   AppImoveisNovoRoute: typeof AppImoveisNovoRoute
   AppLeadsIdRoute: typeof AppLeadsIdRoute
   AppLeadsConfiguracaoRoute: typeof AppLeadsConfiguracaoRoute
+  AppComissoesIndexRoute: typeof AppComissoesIndexRoute
   AppContratosIndexRoute: typeof AppContratosIndexRoute
   AppCorretoresIndexRoute: typeof AppCorretoresIndexRoute
   AppFinanceiroIndexRoute: typeof AppFinanceiroIndexRoute
@@ -989,6 +1009,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppImoveisNovoRoute: AppImoveisNovoRoute,
   AppLeadsIdRoute: AppLeadsIdRoute,
   AppLeadsConfiguracaoRoute: AppLeadsConfiguracaoRoute,
+  AppComissoesIndexRoute: AppComissoesIndexRoute,
   AppContratosIndexRoute: AppContratosIndexRoute,
   AppCorretoresIndexRoute: AppCorretoresIndexRoute,
   AppFinanceiroIndexRoute: AppFinanceiroIndexRoute,
