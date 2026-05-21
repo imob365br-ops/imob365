@@ -382,3 +382,106 @@ Levantamento a partir de Vista/Loft, Jetimob, Imobzi, Kenlo (Imob/Locação), Un
 - Open Finance, tour 360°, agentes autônomos de marketing
 - Forecast preditivo, mapa de calor, BI exportável
 - Tradução automática + expansão LATAM
+
+---
+
+## 7. Revisão final — tópicos adicionais identificados
+
+Revisão complementar para garantir cobertura total. Itens novos (não citados antes) marcados com ➕.
+
+### CRM & Atendimento
+- ➕ ❌ Histórico de timeline unificado por lead (todos os toques: e-mail, ligação, visita, msg)
+- ➕ ❌ Detecção de lead duplicado (merge inteligente por telefone/e-mail/CPF)
+- ➕ ❌ Blacklist / lista de bloqueio de leads (spam, concorrente)
+- ➕ ❌ Origem UTM completa (source/medium/campaign/content/term) por lead
+- ➕ ❌ Webhook de entrada para captação (Facebook Lead Ads, Google Forms, RD)
+- ➕ ❌ Resposta automática "primeiro contato" em < 1 min (SLA)
+
+### Imóveis
+- ➕ ❌ Versionamento / histórico de alterações do imóvel (preço, status, fotos)
+- ➕ ❌ Watermark automático nas fotos com logo da imobiliária
+- ➕ ❌ Reordenação drag-and-drop de fotos + foto de capa
+- ➕ ❌ Detecção de fotos duplicadas / baixa qualidade (IA)
+- ➕ ❌ Geocodificação automática a partir do endereço (mapa)
+- ➕ ❌ Endereço aproximado público (privacidade do proprietário)
+- ➕ ❌ Captação compartilhada (DOC) entre imobiliárias com split de comissão
+
+### Locação (complementos)
+- ➕ ❌ Reserva de áreas comuns (salão, churrasqueira) para condomínios geridos
+- ➕ ❌ Gestão de chaves físicas (controle de retirada/devolução)
+- ➕ ❌ Seguro incêndio obrigatório (cobrança e renovação automática)
+- ➕ ❌ Rescisão antecipada com cálculo de multa proporcional
+
+### Vendas (complementos)
+- ➕ ❌ Workflow de aprovação interna de proposta (gerente assina antes do cliente)
+- ➕ ❌ Permuta (imóvel + dinheiro / FGTS / financiamento misto)
+- ➕ ❌ Cálculo de ITBI municipal por cidade
+
+### Financeiro (complementos)
+- ➕ ❌ Conciliação de extrato bancário (OFX/CNAB)
+- ➕ ❌ Antecipação de comissão (adiantamento ao corretor)
+- ➕ ❌ Provisão de comissão pendente vs realizada
+
+### Marketing (complementos)
+- ➕ 🟡 Pixels (GA4/GTM/Meta/Hotjar) — já configurável no painel
+- ➕ ❌ Encurtador de URL próprio com tracking (bit.ly interno)
+- ➕ ❌ Geração de QR Code para placa física + tracking
+- ➕ ❌ Agendador de posts (Instagram, Facebook, LinkedIn) via Meta Graph
+- ➕ ❌ Banco de criativos/templates de post compartilhado
+
+### Comunicação
+- ➕ ❌ Horário comercial / mensagens de ausência automáticas
+- ➕ ❌ Roteamento por skill (idioma, região, tipo de imóvel)
+- ➕ ❌ Avaliação CSAT pós-atendimento
+
+### Empreendimentos (complementos)
+- ➕ ✅ Cadastro de empreendimento (já existe em `app.empreendimentos.*`)
+- ➕ ❌ Espelho de vendas tempo real (bloqueio otimista por unidade)
+- ➕ ❌ Simulador de financiamento por unidade (CEF Casa Verde, SBPE)
+- ➕ ❌ Integração com incorporadora (importação de tabela de preços)
+
+### Mobile / PWA
+- ➕ 🟡 PWA (manifest + SW) — instalado
+- ➕ ❌ Push notifications web (VAPID) — só infra parcial
+- ➕ ❌ Captura de foto direto do app durante visita
+- ➕ ❌ Modo offline com sync (visitas em campo sem internet)
+
+### Acessibilidade & i18n
+- ➕ ❌ Contraste AA/AAA validado, navegação por teclado
+- ➕ ❌ Internacionalização (pt-BR / en / es) para LATAM
+- ➕ ❌ Modo escuro completo
+
+### DevOps / Observabilidade
+- ➕ ❌ Sentry / monitoramento de erros runtime
+- ➕ ❌ Status page público (`/status` existe — falta uptime real)
+- ➕ ❌ Feature flags por tenant (rollout gradual)
+- ➕ ❌ A/B testing nativo
+
+### Integrações ecossistema imobiliário brasileiro
+- ➕ ❌ CRECI (validação de corretor por nº de registro)
+- ➕ ❌ Receita Federal (consulta CPF/CNPJ)
+- ➕ ❌ Serasa / SPC / Boa Vista (análise de inquilino)
+- ➕ ❌ Correios (CEP, frete para mudança parceira)
+- ➕ ❌ ChatGPT / Claude / Gemini direto para o cliente (já temos AI Gateway)
+
+### Governança SaaS (super-admin)
+- ➕ 🟡 Planos e módulos por tenant (existe)
+- ➕ ❌ Métricas de uso por tenant (MRR, churn, NPS interno)
+- ➕ ❌ Impersonate (super-admin "entra como" tenant para suporte)
+- ➕ ❌ Limites por plano (qtd imóveis, usuários, msg/mês) com paywall
+- ➕ ❌ Marketplace de apps/integrações por tenant
+
+---
+
+### Conclusão da revisão
+
+Principais blocos ainda **não citados** no roadmap original e que valem ser priorizados em **Fase A+ / B**:
+1. Histórico/timeline unificada do lead + dedupe + UTM completo
+2. Versionamento de imóvel + geocodificação + watermark
+3. Encurtador + QR + agendador de posts (fecha o ciclo de marketing)
+4. Impersonate + limites por plano + métricas SaaS (necessários antes de cobrar)
+5. Sentry + feature flags (antes de escalar tenants reais)
+6. Push notifications web (PWA já está pronto para receber)
+7. Integrações CRECI / Receita / Serasa (compliance e qualificação)
+
+Os demais itens encaixam nas Fases C/D já planejadas.
