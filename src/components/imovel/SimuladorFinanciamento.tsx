@@ -62,12 +62,31 @@ export function SimuladorFinanciamento({ preco }: { preco: number }) {
         </div>
         <div>
           <Label className="text-xs">Prazo (meses)</Label>
-          <Input type="number" value={prazo} min={12} max={420} onChange={(e) => setPrazo(Number(e.target.value) || 0)} />
+          <Input
+            type="number"
+            value={prazo}
+            min={12}
+            max={420}
+            onChange={(e) => {
+              const v = Number(e.target.value) || 0;
+              setPrazo(Math.min(Math.max(v, 12), 420));
+            }}
+          />
           <p className="mt-1 text-xs text-muted-foreground">{(prazo / 12).toFixed(0)} anos</p>
         </div>
         <div>
           <Label className="text-xs">Juros a.a. (%)</Label>
-          <Input type="number" step="0.1" value={juros} onChange={(e) => setJuros(Number(e.target.value) || 0)} />
+          <Input
+            type="number"
+            step="0.1"
+            min={0.1}
+            max={30}
+            value={juros}
+            onChange={(e) => {
+              const v = Number(e.target.value) || 0;
+              setJuros(Math.min(Math.max(v, 0.1), 30));
+            }}
+          />
         </div>
         <div className="md:col-span-2">
           <Label className="text-xs">Sistema de amortização</Label>

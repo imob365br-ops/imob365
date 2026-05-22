@@ -35,13 +35,17 @@ function npsHtml(opts: { nome: string; titulo: string; link: string }) {
 export const Route = createFileRoute("/api/public/cron/visitas-notificacoes")({
   server: {
     handlers: {
-      POST: async () => {
+      POST: async ({ request }) => {
+        const apikey = request.headers.get("apikey") ?? "";
+        const expected = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY ?? "";
+        if (!expected || apikey !== expected) {
+          return new Response("Unauthorized", { status: 401 });
+        }
         const baseUrl = process.env.SITE_URL || "https://project--e7dbc678-9151-4590-925f-3c3929336975.lovable.app";
         let lembretes = 0;
         let nps = 0;
 
         // === Lembretes 24h antes ===
-        const inicio = new Date();
         const fim = new Date(Date.now() + 26 * 60 * 60 * 1000);
         const min = new Date(Date.now() + 22 * 60 * 60 * 1000);
 

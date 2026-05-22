@@ -120,8 +120,9 @@ export const Route = createFileRoute("/api/public/cron/buscas-alertas")({
           return new Response("Unauthorized", { status: 401 });
         }
         const origin = new URL(request.url).origin;
+        const siteUrl = process.env.SITE_URL || origin;
         try {
-          const res = await processarBuscas(origin);
+          const res = await processarBuscas(siteUrl);
           return Response.json({ ok: true, ...res });
         } catch (e: any) {
           return new Response(e?.message ?? "error", { status: 500 });
@@ -133,7 +134,8 @@ export const Route = createFileRoute("/api/public/cron/buscas-alertas")({
         const expected = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_ANON_KEY ?? "";
         if (!expected || apikey !== expected) return new Response("Unauthorized", { status: 401 });
         const origin = new URL(request.url).origin;
-        const res = await processarBuscas(origin);
+        const siteUrl = process.env.SITE_URL || origin;
+        const res = await processarBuscas(siteUrl);
         return Response.json({ ok: true, ...res });
       },
     },

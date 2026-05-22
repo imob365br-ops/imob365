@@ -13,10 +13,26 @@ type Props = {
   size?: "sm" | "md";
 };
 
-// Module-level cache to avoid refetching across cards
+// Module-level cache to avoid refetching across cards (per user)
 let cachedIds: Set<string> | null = null;
+let cachedUserId: string | null = null;
 const listeners = new Set<() => void>();
 function notify() { listeners.forEach((l) => l()); }
+
+export function invalidateFavoritosCache() {
+  cachedIds = null;
+  cachedUserId = null;
+  notify();
+}
+export function addToFavoritosCache(imovelId: string) {
+  cachedIds = cachedIds ?? new Set();
+  cachedIds.add(imovelId);
+  notify();
+}
+export function removeFromFavoritosCache(imovelId: string) {
+  cachedIds?.delete(imovelId);
+  notify();
+}
 
 export function FavoritoButton({ imovelId, className, size = "md" }: Props) {
   const { user } = useAuth();
@@ -28,7 +44,19 @@ export function FavoritoButton({ imovelId, className, size = "md" }: Props) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!user) { setFavorito(false); return; }
+    if (!user) {
+      if (cachedUserId !== null) {
+        cachedIds = null;
+        cachedUserId = null;
+      }
+      setFavorito(false);
+      return;
+    }
+    // Reset cache if user changed
+    if (cachedUserId !== user.id) {
+      cachedIds = null;
+      cachedUserId = user.id;
+    }
     const sync = () => setFavorito(cachedIds?.has(imovelId) ?? false);
     listeners.add(sync);
     if (cachedIds) {

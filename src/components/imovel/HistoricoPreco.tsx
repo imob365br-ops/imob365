@@ -10,13 +10,7 @@ export function HistoricoPreco({ imovelId, precoAtual }: { imovelId: string; pre
 
   useEffect(() => {
     (async () => {
-      const { data } = await (supabase as any)
-        .from("imovel_historico")
-        .select("valor_anterior,valor_novo,created_at")
-        .eq("imovel_id", imovelId)
-        .eq("campo", "preco")
-        .order("created_at", { ascending: false })
-        .limit(10);
+      const { data } = await (supabase.rpc as any)("public_historico_preco", { _imovel_id: imovelId });
       setItems((data as Item[]) ?? []);
     })();
   }, [imovelId]);

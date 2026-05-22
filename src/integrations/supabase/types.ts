@@ -3628,6 +3628,14 @@ export type Database = {
         }
         Returns: string
       }
+      public_historico_preco: {
+        Args: { _imovel_id: string }
+        Returns: {
+          created_at: string
+          valor_anterior: string
+          valor_novo: string
+        }[]
+      }
       public_minhas_visitas: {
         Args: never
         Returns: {

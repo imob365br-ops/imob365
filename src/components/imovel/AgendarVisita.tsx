@@ -13,6 +13,8 @@ function defaultDate() {
   return d.toISOString().slice(0, 16); // YYYY-MM-DDTHH:mm
 }
 
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function AgendarVisita({ imovelId, titulo }: { imovelId: string; titulo: string }) {
   const [open, setOpen] = useState(false);
   const [nome, setNome] = useState("");
@@ -27,6 +29,7 @@ export function AgendarVisita({ imovelId, titulo }: { imovelId: string; titulo: 
     e.preventDefault();
     if (nome.trim().length < 2) return toast.error("Informe seu nome");
     if (!email.trim() && !telefone.trim()) return toast.error("Informe e-mail ou telefone");
+    if (email.trim() && !EMAIL_RE.test(email.trim())) return toast.error("E-mail inválido");
     setSending(true);
     const { error } = await (supabase as any).rpc("public_solicitar_visita", {
       _imovel_id: imovelId,

@@ -48,7 +48,7 @@ export function ImoveisSimilares({
         .gte("preco", min)
         .lte("preco", max)
         .limit(6);
-      if (cidade) q = q.eq("endereco_cidade", cidade);
+      if (cidade) q = q.ilike("endereco_cidade", cidade.trim());
       const { data } = await q;
       const mapped: Similar[] = (data ?? []).map((i: any) => {
         const capa = (i.imovel_fotos ?? []).sort((a: any, b: any) => Number(b.capa) - Number(a.capa) || (a.ordem ?? 0) - (b.ordem ?? 0))[0];

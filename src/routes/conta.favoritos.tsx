@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { listarFavoritos, removerFavorito } from "@/lib/favoritos.functions";
+import { removeFromFavoritosCache } from "@/components/FavoritoButton";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ function FavoritosPage() {
     try {
       await remover({ data: { imovel_id: imovelId } });
       setItems((prev) => prev.filter((f) => f.imovel_id !== imovelId));
+      removeFromFavoritosCache(imovelId);
       toast.success("Removido dos favoritos");
     } catch (e: any) {
       toast.error(e?.message ?? "Erro");
