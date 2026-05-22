@@ -1,92 +1,76 @@
-## Plano: Funcionalidades estilo grandes portais imobiliários
 
-Implementação em **6 fases incrementais**. Cada fase entrega valor isolado e pode ser aprovada/pausada independentemente.
+# Revisão QA — Fases 1 a 4
 
----
+Revisei todas as funções implementadas nas últimas fases (favoritos, buscas salvas, comparador, alertas, simulador, histórico de preços, agendamento de visitas, notificações, área `/conta`). Abaixo está o roadmap de correções classificadas por severidade. Quando você liberar créditos, executo tudo na ordem listada.
 
-### Fase 1 — Busca e Descoberta (alta prioridade)
-Foco no que mais converte visitante em lead.
+## 🔴 Críticos (segurança / bugs que quebram fluxo do usuário)
 
-- **Busca por mapa** em `/buscar` com Leaflet + OpenStreetMap (gratuito), clusters via `leaflet.markercluster`, e desenho de área (polígono/raio) com `leaflet-draw`
-- **Filtros avançados** expandidos: faixa de preço, m², quartos, suítes, vagas, aceita pet, mobiliado, condomínio, IPTU, características (piscina, churrasqueira, etc.)
-- **Autocomplete de bairros/cidades** ao digitar (lookup em `imoveis` agrupado)
-- **Buscas salvas + alertas** por e-mail: nova tabela `buscas_salvas` + cron diário que dispara e-mail quando há match
-- **Comparador de imóveis** público (até 3) em `/comparar` — versão pública do `app.imoveis.comparar` já existente
+**1. Endpoint cron de visitas sem autenticação**
+`src/routes/api.public.cron.visitas-notificacoes.ts` aceita `POST` público sem header `apikey`. Qualquer pessoa pode disparar envios de e-mail. O endpoint de buscas-alertas já valida — replicar o mesmo padrão (checar `apikey` contra `SUPABASE_PUBLISHABLE_KEY`).
 
-### Fase 2 — Página do Imóvel enriquecida
-Aumentar tempo de permanência e conversão no anúncio.
+**2. Histórico de preço invisível para visitantes anônimos**
+`imovel_historico` tem RLS que só permite leitura por membros do tenant. Em `/imovel/$slug` (página pública), `HistoricoPreco` sempre renderiza vazio para quem não está logado no tenant. Corrigir criando RPC `SECURITY DEFINER` `public_historico_preco(imovel_id)` que retorna apenas variações de preço de imóveis publicados/ativos.
 
-- **Galeria com vídeo** + suporte a YouTube/Vimeo (já tem fotos)
-- **Tour virtual 360°** via embed (Matterport/Kuula URL no cadastro)
-- **Planta baixa** como imagem destacada
-- **Calculadora de financiamento** embarcada no anúncio (reusa `/calculadoras`)
-- **Simulador de aluguel** (parcela + condomínio + IPTU)
-- **Imóveis similares** na sidebar (mesma região + faixa de preço)
-- **Histórico de preço** do anúncio (já há `imovel_historico` — exibir gráfico)
-- **Score do bairro** (mock inicial com dados estáticos por bairro, sem API externa)
+**3. Reset de senha aponta para rota inexistente**
+`conta.perfil.tsx` chama `resetPasswordForEmail` com `redirectTo: /reset-password`, mas o arquivo `src/routes/reset-password.tsx` não existe → 404 ao clicar no e-mail. Criar a rota com formulário de nova senha (`supabase.auth.updateUser({ password })`).
 
-### Fase 3 — Comunicação e Visitas
-Fechar o ciclo lead → visita → proposta.
+**4. Cache de favoritos não invalida em logout/troca de usuário**
+`FavoritoButton.tsx` mantém `cachedIds` em módulo-level. Quando o usuário faz logout e outro faz login, o coração aparece preenchido errado. Também, ao remover favorito em `/conta/favoritos`, o cache não é atualizado. Solução: resetar cache quando `user?.id` muda e expor função `invalidate()` chamada por `conta.favoritos`.
 
-- **Chat em tempo real** com Supabase Realtime (já existe `chat_conversations` — adicionar indicador online/digitando)
-- **Agendamento de visita público** com slots de disponibilidade do corretor (reusa `visitas`)
-- **WhatsApp direto** com mensagem pré-formatada (link `wa.me`)
-- **Notificações push** via Web Push API para corretor receber lead instantaneamente
+## 🟡 Importantes (UX / consistência de dados)
 
-### Fase 4 — Área do Visitante logado
-Já temos auth — falta o "espaço pessoal".
+**5. `ImoveisSimilares` usa `eq("endereco_cidade", cidade)` case-sensitive**
+Pequenas variações ("São Paulo" vs "sao paulo") quebram o match. Trocar por `ilike` ou normalizar no insert.
 
-- **Favoritos com pastas** (nova tabela `favoritos` + `favoritos_pastas`)
-- **Comparações salvas**
-- **Alertas personalizados** vinculados a buscas salvas (e-mail + push)
-- **Histórico de visitas** agendadas pelo próprio usuário
-- **Perfil público** mínimo (avatar, nome, preferências)
+**6. Cron de alertas usa origin da requisição como URL do site**
+`buscas-alertas` constrói links com `new URL(request.url).origin` → quando pg_cron chama o sandbox, e-mails saem com domínio temporário. Usar `process.env.SITE_URL` como `visitas-notificacoes` já faz, com fallback para origin.
 
-### Fase 5 — Para Corretores/Imobiliárias (CRM++)
-Aproveitar a base multi-tenant existente.
+**7. `AgendarVisita` aceita e-mail sem validar formato**
+Campo é `type="email"` no HTML mas, no submit, só valida `trim().length`. Pessoa pode enviar "abc" e a fila tentará entregar. Adicionar regex simples e bloquear envio.
 
-- **Dashboard de leads em funil Kanban** (já há `lead_funis`/`lead_funil_etapas` — falta UI Kanban com drag-drop)
-- **Estatísticas por anúncio**: views, contatos, favoritados, posição na busca (nova tabela `imovel_metricas_diarias`)
-- **Destaque pago** (campo `destaque_ate` + ordenação na busca + cobrança via Stripe)
-- **Selo de verificação** da imobiliária (campo `tenants.verificado` + processo manual no admin)
-- **Importação XML em massa** (já há feeds OLX/VRSync — adicionar importador inverso)
+**8. Sem proteção contra spam em `public_solicitar_visita`**
+Mesmo e-mail/telefone pode agendar N visitas seguidas. Adicionar rate-limit no RPC (máx. 3 visitas pendentes por e-mail nas últimas 24h).
 
-### Fase 6 — Confiança, SEO e Performance
-Polimento e escala.
+## 🟢 Polimento
 
-- **Verificação de anúncio** (selo "Verificado" + workflow no admin)
-- **Avaliações de corretores** (estrelas + comentários — nova tabela `corretor_avaliacoes`)
-- **Denúncia de anúncio** (nova tabela `denuncias`)
-- **PWA**: manifest + service worker para "instalar app"
-- **Schema.org RealEstateListing** completo em `/imovel/$slug` (JSON-LD)
-- **Sitemap dinâmico** por cidade/bairro (já há sitemap por tenant — expandir)
+**9. `SimuladorFinanciamento` não trava valores extremos**
+Input de prazo aceita 0/negativos (a função guarda contra divisão, mas a UI fica estranha). Forçar `clamp` no `onChange`.
+
+**10. Janela de lembrete (22h–26h) pode pular agendamentos do mesmo dia**
+Visita criada com <22h de antecedência nunca recebe lembrete. Aceitável, mas pode-se acionar lembrete imediato no `public_solicitar_visita` quando `data_hora - now() < 24h`.
+
+**11. `conta.index` Card usa `to: string` com `as any`**
+Perde type-safety dos links. Tipar como `LinkProps["to"]`.
 
 ---
 
-### Sugestão de ordem de execução
+## Plano de execução (quando os créditos liberarem)
 
-Recomendo começar pela **Fase 1** (busca por mapa + filtros + buscas salvas) — é a maior alavanca de conversão e dá um salto perceptível de "portal profissional".
+```text
+Etapa 1 — Segurança
+  1.1 Adicionar auth ao cron de visitas-notificacoes
+  1.2 Criar rota /reset-password com formulário de nova senha
+  1.3 Rate-limit no RPC public_solicitar_visita
 
-Depois **Fase 2 + Fase 4** juntas (página rica + favoritos) porque uma sustenta a outra.
+Etapa 2 — Dados públicos
+  2.1 Migration: RPC public_historico_preco + ajustar HistoricoPreco
+  2.2 Migration: índice e normalização em ImoveisSimilares (ilike)
 
-**Fases 3, 5, 6** podem rodar em paralelo conforme prioridade comercial.
+Etapa 3 — Estado do cliente
+  3.1 Refatorar FavoritoButton para invalidar cache no logout
+  3.2 Sincronizar /conta/favoritos com o cache compartilhado
 
----
+Etapa 4 — Polimento
+  4.1 SITE_URL em buscas-alertas
+  4.2 Validação de e-mail em AgendarVisita
+  4.3 Clamp de inputs no SimuladorFinanciamento
+  4.4 Type-safety de links em conta.index
+  4.5 Lembrete imediato para visitas < 24h
+```
 
-### Observações técnicas
+### Detalhes técnicos relevantes
+- Migrations necessárias: 1 nova RPC `public_historico_preco`, 1 nova RPC ou ajuste em `public_solicitar_visita` para rate-limit. Sem mudanças destrutivas em tabelas.
+- Sem novas dependências npm.
+- Estimativa: ~9 arquivos editados, 2 criados (`reset-password.tsx` + migração), 1 RPC nova.
 
-- Mapa: usar **Leaflet** (gratuito, sem API key) em vez de Mapbox para evitar custo
-- Realtime: usar Supabase Realtime que já está disponível
-- Push: Web Push API nativa (sem Firebase)
-- Pagamento de destaque: Stripe Checkout (Lovable Payments)
-- Todas tabelas novas com RLS por tenant
-- Cron jobs (alertas, métricas diárias) via `pg_cron` chamando rotas `/api/public/cron/*` com HMAC
-
----
-
-### Aprovação
-
-Confirme:
-1. **Aprovar plano completo** e começar pela Fase 1?
-2. **Implementar só uma fase específica?** (qual?)
-3. **Reordenar prioridades?**
+Posso executar este roadmap assim que você liberar créditos?
