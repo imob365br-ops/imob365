@@ -13,6 +13,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as MinhasBuscasRouteImport } from './routes/minhas-buscas'
@@ -136,6 +137,11 @@ const SignupRoute = SignupRouteImport.update({
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -692,6 +698,7 @@ export interface FileRoutesByFullPath {
   '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -799,6 +806,7 @@ export interface FileRoutesByTo {
   '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -909,6 +917,7 @@ export interface FileRoutesById {
   '/minhas-buscas': typeof MinhasBuscasRoute
   '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/signup': typeof SignupRoute
   '/status': typeof StatusRoute
@@ -1021,6 +1030,7 @@ export interface FileRouteTypes {
     | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
+    | '/reset-password'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -1128,6 +1138,7 @@ export interface FileRouteTypes {
     | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
+    | '/reset-password'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -1237,6 +1248,7 @@ export interface FileRouteTypes {
     | '/minhas-buscas'
     | '/planos'
     | '/privacidade'
+    | '/reset-password'
     | '/robots.txt'
     | '/signup'
     | '/status'
@@ -1348,6 +1360,7 @@ export interface RootRouteChildren {
   MinhasBuscasRoute: typeof MinhasBuscasRoute
   PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SignupRoute: typeof SignupRoute
   StatusRoute: typeof StatusRoute
@@ -1403,6 +1416,13 @@ declare module '@tanstack/react-router' {
       path: '/robots.txt'
       fullPath: '/robots.txt'
       preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -2362,6 +2382,7 @@ const rootRouteChildren: RootRouteChildren = {
   MinhasBuscasRoute: MinhasBuscasRoute,
   PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SignupRoute: SignupRoute,
   StatusRoute: StatusRoute,
