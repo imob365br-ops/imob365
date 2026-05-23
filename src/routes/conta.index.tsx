@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Heart, Bookmark, Calendar, MessageCircle, ArrowRight } from "lucide-react";
 import { useServerFn } from "@tanstack/react-start";
@@ -25,7 +25,7 @@ function DashboardConta() {
     if (!user) return;
     listarIds().then((r) => setFavoritos((r.ids ?? []).length)).catch(() => {});
     listarBuscasFn().then((r) => setBuscas((r.buscas ?? []).length)).catch(() => {});
-    (supabase.rpc as any)("public_minhas_visitas").then(({ data }: any) => setVisitas((data ?? []).length));
+    supabase.rpc("public_minhas_visitas").then(({ data }) => setVisitas((data ?? []).length));
     supabase.from("chat_conversations").select("id", { count: "exact", head: true }).eq("interessado_user_id", user.id)
       .then(({ count }) => setConversas(count ?? 0));
   }, [user, listarIds, listarBuscasFn]);
@@ -54,9 +54,9 @@ function DashboardConta() {
   );
 }
 
-function Card({ to, icon: Icon, label, value }: { to: string; icon: typeof Heart; label: string; value: number }) {
+function Card({ to, icon: Icon, label, value }: { to: LinkProps["to"]; icon: typeof Heart; label: string; value: number }) {
   return (
-    <Link to={to as any} className="group rounded-xl border border-border bg-card p-5 transition hover:shadow-md hover:border-primary/30">
+    <Link to={to} className="group rounded-xl border border-border bg-card p-5 transition hover:shadow-md hover:border-primary/30">
       <div className="flex items-center justify-between">
         <Icon className="h-5 w-5 text-primary" />
         <ArrowRight className="h-4 w-4 text-muted-foreground transition group-hover:translate-x-1" />
